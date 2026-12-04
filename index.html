@@ -143,7 +143,7 @@ header.fqm #fqdone{display:inline-flex}header.crm>*:not(#crdone):not(span){displ
 #dlgl,#wrnl,#uidl{padding:14px 16px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
 #dlgf,#wrnf,#uidf{display:flex;justify-content:flex-end;padding:10px 12px;border-top:1px solid var(--ln);flex:none}#dlgf button,#wrnf button,#uidf button{min-width:96px}#uidin{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}#uidin:focus{outline:none;border-color:var(--ac)}
 .dlr{display:flex;flex-direction:column;gap:6px}.dlr>span{color:var(--mu);font-size:13px}.dlr .ddb{width:100%;min-height:44px}
-#dlname{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}#dlname:focus{outline:none;border-color:var(--ac)}
+#dlname,#dlpn{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}#dlname:focus,#dlpn:focus{outline:none;border-color:var(--ac)}
 #empty{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(320px,86%);padding:0}
 .dz{width:100%;min-height:96px;border:2px dashed #5a5a62;border-radius:14px;background:none;color:var(--tx);font-size:16px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .dz:hover,.dz:active,#wrap.dragover .dz{border-color:var(--ac);color:var(--ac);background:rgba(108,184,255,.06)}
@@ -312,7 +312,7 @@ body.chcl #chbar #chh{left:100%}
 <button id="mvb" aria-label="切換遮罩顯示方式" title="切換遮罩顯示方式"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><canvas id="hist" width="110" height="40"></canvas><div id="zc"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="zfit" aria-label="符合畫面">1×</button></div><button id="cvhm" aria-label="開關兩側手柄"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18C9 18 9 6 21 6"/><circle cx="3" cy="18" r="1.5" fill="currentColor"/><circle cx="21" cy="6" r="1.5" fill="currentColor"/></svg><span>兩側手柄</span></button><div id="cvw"><canvas id="cvc"></canvas></div><div id="cui"><svg id="cfs"></svg><canvas id="cdial"></canvas><div id="cbt"><div class="cg"><button id="cb90" aria-label="向右轉90度"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M4 15v5h5M20 15v5h-5"/><path d="M14 4h3a3 3 0 0 1 3 3v2M18 7l2 2 2-2"/></svg></button><button id="cblk" aria-label="鎖定比例"></button></div><div class="cg"><button id="cbsw" aria-label="橫直比例交換"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="8" rx="1.5"/><rect x="15" y="13" width="7" height="10" rx="1.5"/><path d="M17 4h1.5a2.5 2.5 0 0 1 2.5 2.5V10M19.5 8.5 21 10l1.5-1.5"/><path d="M13 18H8.5A2.5 2.5 0 0 1 6 15.5V13M4.5 14.5 6 13l1.5 1.5"/></svg></button><button id="cbmo" aria-label="翻轉"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button></div><div id="cfm"><button data-f="v">垂直翻轉</button><button data-f="h">水平翻轉</button></div></div></div><div id="hint">在照片上拖曳建立遮罩</div></div>
 <div id="side"><button id="grip" aria-label="收合或展開調整面板"><b></b></button>
 <div id="chbar"><div id="chips"></div><div id="chlab"></div><button id="chtg" aria-label="收起或展開遮罩圖層列" aria-expanded="true"><b></b></button></div>
-<div id="tabs"><button data-t="light" class="on"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>光線</span></button><button data-t="color"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 11v7" stroke-width="1.3"/><circle cx="12" cy="18.3" r="2.3" fill="currentColor" stroke="none"/></svg><span>顏色</span></button><button data-t="mask"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="2.6 2.6"/><circle cx="12" cy="12" r="4"/></svg><span>遮罩</span></button><button data-t="ef"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="6"/></svg><span>效果</span></button><button data-t="fn"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>功能</span></button></div>
+<div id="tabs"><button data-t="pre"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>預設集</span></button><button data-t="light" class="on"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>光線</span></button><button data-t="color"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 11v7" stroke-width="1.3"/><circle cx="12" cy="18.3" r="2.3" fill="currentColor" stroke="none"/></svg><span>顏色</span></button><button data-t="mask"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="2.6 2.6"/><circle cx="12" cy="12" r="4"/></svg><span>遮罩</span></button><button data-t="ef"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="6"/></svg><span>效果</span></button><button data-t="fn"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>功能</span></button></div>
 <div id="panel">
 <div class="hid" id="cst"><button data-s="base" class="on">基礎</button><button data-s="hsl">HSL 混色</button><button data-s="cg">色彩分級</button></div>
 <div id="p-light"><div class="bar"><button id="cvb" style="flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21C10 21 10 3 21 3"/></svg><span>曲線</span></button></div></div><div id="p-color" class="hid"><div class="bar" id="wb"><button id="wbe" title="吸管取中性色" aria-label="吸管取中性色"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5a2.1 2.1 0 0 0-3 0l-3 3-1-1-2 2 1 1-7 7V19h4.5l7-7 1 1 2-2-1-1 3-3a2.1 2.1 0 0 0 0-3z"/></svg></button><button id="wba" title="自動" aria-label="自動"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></div></div>
@@ -354,6 +354,7 @@ body.chcl #chbar #chh{left:100%}
 <p class="note sh" style="margin:28px 0 10px"><b>色彩向量示波器</b></p>
 <canvas id="hvc" width="800" height="800" style="width:min(100%,340px);height:auto;aspect-ratio:1;display:block;margin:0 auto;border-radius:12px;background:#000"></canvas>
 </div></div>
+<div id="p-pre" class="hid"><input id="pf2" type="file" accept=".zip,application/zip" multiple hidden><p class="note" id="prnote"></p><p class="note hid" id="prnone">還沒有導入過的預設集。按「導入預設集」選擇預設集檔案（_preset.zip），之後會保留在這裡。</p><div id="prgrid"></div></div>
 <div id="p-mask" class="hid">
 <p class="note sh" style="margin-top:0"><b>新建遮罩</b></p>
 <div class="bar" id="mmode"><button data-m="new" class="on" title="新增圖層" aria-label="新增圖層"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>新增圖層</span></button><button data-m="sub" title="相減" aria-label="相減"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M15 5h6"/></svg><span>相減</span></button><button data-m="add" title="相加" aria-label="相加"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M18 2v6M15 5h6"/></svg><span>相加</span></button><button data-m="int" title="交集" aria-label="交集"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 10.1a5 5 0 0 1 0 7.8a5 5 0 0 1 0-7.8z" fill="currentColor"/></svg><span>交集</span></button></div>
@@ -422,8 +423,8 @@ float cvk(float x,int i,int k){vec4 s=textureLod(cu,vec2((clamp(x,0.,1.)*255.+.5
 vec3 sp(vec3 c,float e){return sign(c)*pow(abs(c),vec3(e));}
 vec3 adj(vec3 c,int i){vec4 A=u0[i],B=u1[i],C=u2[i];
 if(cuf[i]>.5){vec3 cc0=clamp(c,0.,1.),rs0=hdr==1?c-cc0:vec3(0.);c=cc0;c=vec3(cvk(c.r,i,3),cvk(c.g,i,3),cvk(c.b,i,3));c=vec3(cvk(c.r,i,0),cvk(c.g,i,1),cvk(c.b,i,2));c=hdr==1?c+rs0:gm(c,vec3(.299,.587,.114),true);}
-c=hdr==1?sp(c,2.2):pow(max(c,0.),vec3(2.2));c*=exp2(A.x/50.);
-float T=B.z/100.,I=B.w/100.;c*=vec3((1.+.35*T)*(1.+.12*I),(1.+.08*T)*(1.-.25*I),(1.-.45*T)*(1.+.12*I));{vec3 g_=hdr==1?c:gm(c,vec3(.2126,.7152,.0722),A.x!=0.||T!=0.||I!=0.);c=hdr==1?sp(g_,1./2.2):pow(g_,vec3(1./2.2));}if(hdr==1&&u1[i].y>0.)c=wexh(c,u1[i].y);else{vec3 cw=hdr==1?clamp(c,0.,1.):c;c=wex(cw,u1[i].y)+(hdr==1?c-cw:vec3(0.));}
+c=hdr==1?sp(c,2.2):pow(max(c,0.),vec3(2.2));c*=exp2(A.x/50.+(B.y<0.?B.y:B.y*.35));
+float T=B.z/100.,I=B.w/100.;c*=vec3((1.+.35*T)*(1.+.12*I),(1.+.08*T)*(1.-.25*I),(1.-.45*T)*(1.+.12*I));{vec3 g_=hdr==1?c:gm(c,vec3(.2126,.7152,.0722),A.x!=0.||B.y!=0.||T!=0.||I!=0.);c=hdr==1?sp(g_,1./2.2):pow(g_,vec3(1./2.2));}if(B.y>0.){c+=B.y*.11;if(hdr==0)c=gmk(c,vec3(.299,.587,.114),true,false);}
 float L=dot(c,vec3(.299,.587,.114));
 if(hdr==0)c=clamp(c,0.,1.);c=c*(1.+B.x/100.)+A.z/100.*.3*(1.-c);c=hdr==1?sp(c,exp2(-A.w/100.)):pow(max(c,0.),vec3(exp2(-A.w/100.)));
 c=(c-.5)*(1.+A.y/100.)+.5;if(hdr==0)c=gmk(c,vec3(.299,.587,.114),B.x!=0.||A.y!=0.||A.z!=0.||A.w!=0.,!(cuf[i]>.5));vec3 rsd=vec3(0.);if(hdr==1){rsd=c-clamp(c,0.,1.);c-=rsd;}
@@ -1038,7 +1039,7 @@ const i=d.querySelector('input'),v=d.querySelector('.v'),fmt=x=>step?(+x).toFixe
 if(cls)i.classList.add(cls);i.oninput=()=>{set(+i.value);v.textContent=fmt(i.value);window.vkOnSet&&vkOnSet(d);render()};i.onchange=commit;
 d.ondblclick=()=>{set(typeof def=='function'?def():def);sync();window.vkOnSet&&vkOnSet(d);render();commit()};d._sy=sync;(reg||S).push(sync);sync();return{d,i,sync}}
 const P=(k)=>[()=>cL().p[k],v=>cL().p[k]=v];
-slider($('#p-light'),'wexp','曝光',-3,3,0,()=>cL().p.wexp||0,v=>cL().p.wexp=v,null,null,null,null,.01);
+slider($('#p-light'),'wexp','曝光',-5,5,0,()=>cL().p.wexp||0,v=>cL().p.wexp=v,null,null,null,null,.01);
 [['exposure','明度'],['contrast','對比'],['lift','陰影'],['gamma','中間調'],['gain','亮部']].forEach(([k,n])=>slider($('#p-light'),k,n,-100,100,0,...P(k)));
 slider($('#p-light'),'whiteness','偏移',-100,100,0,...P('whiteness'));
 [['temp','色溫'],['tint','色調'],['vibrance','自然飽和度'],['saturation','飽和度']].forEach(([k,n])=>slider($('#p-color'),k,n,-100,100,0,...P(k)));
@@ -1273,8 +1274,8 @@ function go(d){if(d<0){if(hi<=0)return;applyOps(baseS,hist[hi-1].b);hi--}else{if
 $('#undo').onclick=()=>go(-1);$('#redo').onclick=()=>go(1);
 $('#rst').onclick=()=>{uiConfirm('清除全部調整與遮罩？',{title:'全部重設',ok:'清除'}).then(y=>{if(y){L=[mk('全圖')];cur=0;band=0;pend=null;clearMods();modRender();commit();chips();syncAll();rebuildBrush();drawOv();render()}})};
 // 按鈕
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const pv=tab;tab=b.dataset.t;$('#side').classList.toggle('nochip',tab=='fn');chips();if(pv=='crop'&&tab!='crop')cropLeave();focusPick=null;fqCA=null;$('#side').classList.remove('col');if(tab=='crop'){zm.z=1;zm.x=zm.y=0}zApply();document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x==b));
-fadeSwap(()=>{wfClose();['light','mask','ef','fn','crop'].forEach(t=>$('#p-'+t).classList.toggle('hid',t!=tab));panelsApply();$('#panel').scrollTop=0},pv==tab&&!$('#side').classList.contains('wf'));render()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const pv=tab;tab=b.dataset.t;$('#side').classList.toggle('nochip',tab=='fn'||tab=='pre');chips();if(pv=='crop'&&tab!='crop')cropLeave();focusPick=null;fqCA=null;$('#side').classList.remove('col');if(tab=='crop'){zm.z=1;zm.x=zm.y=0}zApply();document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x==b));
+fadeSwap(()=>{wfClose();['light','mask','ef','fn','crop','pre'].forEach(t=>$('#p-'+t).classList.toggle('hid',t!=tab));panelsApply();$('#panel').scrollTop=0;if(tab=='pre')preShow()},pv==tab&&!$('#side').classList.contains('wf'));render()});
 
 let sub='base';
 function panelsApply(){const c=tab=='color';$('#cst').classList.toggle('hid',!c);$('#p-color').classList.toggle('hid',!(c&&sub=='base'));$('#p-hsl').classList.toggle('hid',!(c&&sub!='base'));
@@ -1864,9 +1865,9 @@ while(sw>tw){const nw=Math.max(tw,Math.ceil(sw/2)),nh=nw==tw?th:Math.max(th,Math
 if(t=='png'&&!VX.on&&srcAlpha()){try{cv=alphaComp(cv)}catch(e){console.warn(e)}}cv.toBlob(bl=>{o.style.display='none';if(px)useBmp(BP,1);draw(false);if(!bl){uiAlert('輸出失敗，可能是圖片太大，請試著降低解析度。');return}{const fn=(dlName||'New_Project')+(t=='png'?'.png':'.jpg');saveBlob(bl,fn,'image/'+t).then(ok=>{if(ok){savedSig=sig();uiAlert('「'+fn+'」已儲存。','儲存成功')}})}},'image/'+t,.92)},50)};
 
 // 下載對話框
-{const d=document.createElement('div');d.id='dlg';d.innerHTML='<div id="dlgc" role="dialog" aria-modal="true" aria-label="下載"><div id="dlgh"><b>下載</b><button id="dlgx" aria-label="關閉">✕</button></div><div id="dlgl"><div class="dlr"><span>檔名（不含副檔名）</span><input id="dlname" type="text" value="New_Project" maxlength="80" autocomplete="off" spellcheck="false"></div><div class="dlr"><span>檔案格式</span><select id="dlfmt"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="png16">PNG 16-bit（Log 建議）</option><option value="project">專案（ZIP，含照片與設定）</option><option value="preset">預設集（_preset.zip，只含調整參數）</option></select></div><div class="dlr" id="dlsr"><span>解析度</span><select id="dlres"><option value="1">1.0x</option><option value="0.75">0.75x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select><p class="note" id="dlsz" style="margin:2px 0 0"></p></div></div><div id="dlgf"><button id="dlgo" class="pri">下載</button></div></div>';document.body.appendChild(d);
+{const d=document.createElement('div');d.id='dlg';d.innerHTML='<div id="dlgc" role="dialog" aria-modal="true" aria-label="下載"><div id="dlgh"><b>下載</b><button id="dlgx" aria-label="關閉">✕</button></div><div id="dlgl"><div class="dlr"><span>檔名（不含副檔名）</span><input id="dlname" type="text" value="New_Project" maxlength="80" autocomplete="off" spellcheck="false"></div><div class="dlr"><span>檔案格式</span><select id="dlfmt"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="png16">PNG 16-bit（Log 建議）</option><option value="project">專案（ZIP，含照片與設定）</option><option value="preset">預設集（_preset.zip，只含調整參數）</option></select></div><div class="dlr hid" id="dlpr"><span>預設集名稱（留空則導入時使用檔名）</span><input id="dlpn" type="text" value="" maxlength="30" autocomplete="off" spellcheck="false" placeholder="例如：暖色人像"></div><div class="dlr" id="dlsr"><span>解析度</span><select id="dlres"><option value="1">1.0x</option><option value="0.75">0.75x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select><p class="note" id="dlsz" style="margin:2px 0 0"></p></div></div><div id="dlgf"><button id="dlgo" class="pri">下載</button></div></div>';document.body.appendChild(d);
 const dims=()=>{const sc=+$('#dlres').value*vhsS(mods),geo=bmp&&!cropIdent(),pk=bmp?FW/iw:1,pl=bmp?FH/ih:1,W=bmp?(geo?Math.max(2,Math.round(crop.hw*2*pk)):Math.round(iw*pk)):0,H=bmp?(geo?Math.max(2,Math.round(crop.hh*2*pl)):Math.round(ih*pl)):0;return bmp?`輸出尺寸：${Math.max(1,Math.round(W*sc))} × ${Math.max(1,Math.round(H*sc))} px`:'開啟照片後才能輸出圖片'};
-const sync=()=>{const p=['project','preset','png16'].includes($('#dlfmt').value);$('#dlsr').classList.toggle('hid',p);$('#dlsz').textContent=dims()};
+const sync=()=>{const p=['project','preset','png16'].includes($('#dlfmt').value);$('#dlsr').classList.toggle('hid',p);$('#dlpr').classList.toggle('hid',$('#dlfmt').value!='preset');$('#dlsz').textContent=dims()};
 $('#dlb').onclick=()=>{sync();$('#dlg').classList.add('on')};
 $('#dlgx').onclick=()=>$('#dlg').classList.remove('on');
 $('#dlfmt').addEventListener('change',sync);$('#dlres').addEventListener('change',sync);
@@ -2093,12 +2094,15 @@ function pxUI(){const b=$('#pxb');b.classList.toggle('hid',!BP);b.classList.togg
 $('#pxb').onclick=()=>{if(!BP)return;proxyOn=!proxyOn;useBmp(proxyOn?BP:BF);pxUI();hint(proxyOn?'Proxy 預覽：開（'+iw+'×'+ih+'）':'Proxy 預覽：關（原圖 '+iw+'×'+ih+'）');setTimeout(()=>hint(''),1800)};
 // 啟動
 // ---- 預設集（Preset）：只存滑桿／選項調整，不含照片、遮罩、需深度圖的效果 ----
-const PRE_T=['r2l','cst','glare','vig','ca','grain','lim','ramp','cmatch','vhs','clarity','sharp'];
+const PRE_T=['r2l','cst','glare','vig','ca','grain','lim','ramp','cmatch','vhs','clarity','sharp','lut','dehaze'];
+const preOk=m=>PRE_T.includes(m.type)&&!needsD(m)&&!needsN(m),preOkX=x=>!!x&&PRE_T.includes(x.type)&&!(x.type=='dehaze'&&x.dm==1)&&!(x.type=='ramp'&&x.src>=2);
 async function dlPreset(){try{const g=cp(L[0]);
-const glob={p:g.p,hsl:g.hsl,hx:g.hx,cgb:g.cgb,cgr:g.cgr,cg:g.cg,cv:g.cv};
-const pm=mods.filter(m=>PRE_T.includes(m.type)).map(m=>{const o=cp(m);delete o.id;delete o.open;return o});
-const proj={app:'lr5',kind:'preset',version:1,global:glob,mods:pm};
-const files=[{name:'preset.json',data:new TextEncoder().encode(JSON.stringify(proj,null,1))}];
+const glob={p:g.p,hsl:g.hsl,hx:g.hx,cgb:g.cgb,cgr:g.cgr,cg:g.cg,cv:g.cv},files=[],pm=[];
+for(const m of mods){if(!preOk(m))continue;const o=cp(m);delete o.id;delete o.open;o.mkOn=0;o.mk=0;
+if(m.type=='lut'){o.lv=0;const lf=LF.get(m.id);if(lf){o.lf='lut_'+pm.length+'.cube';files.push({name:o.lf,data:new Uint8Array(await lf.arrayBuffer())})}}
+pm.push(o)}
+const proj={app:'lr5',kind:'preset',version:1,name:($('#dlpn').value||'').trim().slice(0,30),global:glob,mods:pm};
+files.unshift({name:'preset.json',data:new TextEncoder().encode(JSON.stringify(proj,null,1))});
 const fn=(dlName||'New_Project')+'_preset.zip';
 if(await saveBlob(zipMake(files),fn,'application/zip'))uiAlert('「'+fn+'」已儲存。','儲存成功')}catch(err){uiAlert('無法建立預設集：'+err.message)}}
 async function importPreset(f){if(!f)return;
@@ -2107,13 +2111,7 @@ if(!bmp){uiAlert('請先開啟照片，再匯入預設集');return}
 try{const z=await zipRead(new Uint8Array(await f.arrayBuffer()));if(!z['preset.json'])throw new Error('找不到 preset.json');
 const d=JSON.parse(new TextDecoder().decode(z['preset.json']));
 if(!d||d.app!='lr5'||d.kind!='preset'||!d.global)throw new Error('不是有效的預設集檔案');
-const g=clean(d.global,0);g.name=L[0].name;L[0]=g;
-for(let i=mods.length-1;i>=0;i--)if(PRE_T.includes(mods[i].type)){delDepth(mods[i]);mods.splice(i,1)}
-(Array.isArray(d.mods)?d.mods:[]).slice(0,12).forEach(x=>{if(!x||!PRE_T.includes(x.type))return;const m=newMod(x.type),df=MD[x.type]();
-Object.keys(df).forEach(k=>{if(k!='A'&&k!='lights'&&k!='stops')m[k]=num(x[k],df[k],-100,360)});
-if(m.mode!==undefined)m.mode=Math.round(cl(m.mode,0,5));if(m.kind!==undefined)m.kind=Math.round(cl(m.kind,0,3));if(x.type=='ramp'){m.stops=rampClean(x.stops);m.src=Math.round(cl(m.src,0,5));m.ip=Math.round(cl(m.ip,0,4))}if(x.type=='vhs')vhsStr(m,x);if(x.type=='cmatch'){m.cs=csClean(x.cs);m.ct=(typeof x.ct=='string'&&x.ct.startsWith('data:image/')&&x.ct.length<200000)?x.ct:''}
-if(typeof x.name=='string'&&x.name)m.name=x.name.slice(0,20);m.inv=x.inv?1:0;m.on=x.on===0?0:1;m.fix=(x.fix||x.pre)?1:0;m.at=x.fix?num(x.at,0,0,200):0;mods.push(m)});
-modRender();syncAll();drawOv();render();commit();uiAlert('已套用預設集「'+f.name+'」。','已套用')}catch(err){uiAlert('無法匯入預設集：'+err.message)}}
+await preApplyItem({d,files:z});uiAlert('已套用預設集「'+f.name+'」。','已套用')}catch(err){uiAlert('無法匯入預設集：'+err.message)}}
 $('#pf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
 if(await fileKind(f)=='project'){uiAlert('所選檔案「'+f.name+'」為專案檔案，不是預設集。\n請選擇檔名以 _preset.zip 結尾的預設集檔案。若要開啟專案，請使用「開啟專案」。','檔案類型不符');return}
 await importPreset(f)};
@@ -2769,6 +2767,101 @@ if(msg)uiAlert(msg);else if(done)uiAlert(done,'儲存成功')}})();
 <script>
 window.hdrUI=function(){const c=$('#hdrsw');if(c)c.checked=!!HDR};
 $('#hdrsw').onchange=e=>{if(e.target.checked&&!GF){e.target.checked=false;uiAlert('這個瀏覽器不支援浮點渲染，無法使用 HDR 模式');return}HDR=e.target.checked?1:0;render()};
+</script>
+<style>
+#p-pre{padding-bottom:12px}
+#prgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prt{position:relative;border:1px solid var(--ln);border-radius:12px;background:var(--bg);overflow:hidden;cursor:pointer}
+.prt:active{border-color:var(--ac)}
+.prh{width:100%;aspect-ratio:1;background:#000;display:flex;align-items:center;justify-content:center;color:var(--mu)}
+.prh img{width:100%;height:100%;object-fit:cover;display:block}
+.prn{padding:6px 8px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prim{border-style:dashed;border-color:#5a5a62}.prim .prh{background:none}.prim .prn{text-align:center;color:var(--tx)}.prim:active{border-color:var(--ac);color:var(--ac)}
+#tabs button[data-t=pre]{position:relative;margin-right:6px}#tabs button[data-t=pre]::after{content:'';position:absolute;right:-4px;top:16%;bottom:16%;width:1px;background:#4a4a50}
+.prx{position:absolute;top:3px;right:3px;width:26px;height:26px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center}
+.prx svg{width:15px;height:15px}
+</style>
+<script>
+/* ===== 預設集分頁：導入、保存（Cache API）、縮圖＝目前照片套上預設集後的樣子 ===== */
+(function(){
+const PRE_P='https://lr-gallery.local/pre_';
+let preTok=0,preTh={},preSrc=null;
+const PH='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 3.5 3.5 3-3L20 17"/></svg>';
+// 從預設集資料建立「全圖調整＋效果」（不改動目前狀態，除了 mid/luid 計數）
+function preLutEntry(txt){const ln=txt.split(/\r?\n/);let N=0,lo=[0,0,0],hi=[1,1,1],one=0;const d=[];
+ for(let q of ln){q=q.trim();if(!q||q[0]=='#')continue;const p=q.split(/\s+/),k=p[0].toUpperCase();
+  if(k=='LUT_3D_SIZE')N=+p[1];else if(k=='LUT_1D_SIZE')one=1;else if(k=='DOMAIN_MIN')lo=p.slice(1,4).map(Number);else if(k=='DOMAIN_MAX')hi=p.slice(1,4).map(Number);else if(p.length>=3&&!isNaN(+p[0])&&!isNaN(+p[2]))d.push(+p[0],+p[1],+p[2])}
+ if(one||!(N>=2&&N<=129)||d.length!=N*N*N*3)throw new Error('LUT 格式不正確');
+ const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE10);gl.bindTexture(gl.TEXTURE_3D,tx);gl.texImage3D(gl.TEXTURE_3D,0,gl.RGB32F,N,N,N,0,gl.RGB,gl.FLOAT,new Float32Array(d));
+ gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R].forEach(k=>gl.texParameteri(gl.TEXTURE_3D,k,gl.CLAMP_TO_EDGE));gl.activeTexture(gl.TEXTURE0);
+ return{tx,N,lo,hi,name:''}}
+function preBuild(d){const g=clean(d.global,0);g.name=L[0].name;const ms=[],lr=[];
+ (Array.isArray(d.mods)?d.mods:[]).slice(0,40).forEach(x=>{if(!preOkX(x))return;const m=newMod(x.type),df=MD[x.type]();
+  Object.keys(df).forEach(k=>{if(k!='A'&&k!='lights'&&k!='stops')m[k]=num(x[k],df[k],-100,360)});
+  if(m.mode!==undefined)m.mode=Math.round(cl(m.mode,0,5));if(m.kind!==undefined)m.kind=Math.round(cl(m.kind,0,3));
+  if(x.type=='ramp'){m.stops=rampClean(x.stops);m.src=Math.round(cl(m.src,0,5));m.ip=Math.round(cl(m.ip,0,4))}
+  if(x.type=='lut'){m.lv=0;m.ip=Math.round(cl(m.ip,0,1));[m.ics,m.ocs]=[m.ics,m.ocs].map(v=>Math.round(cl(v,0,CSP.length-1)));[m.igm,m.ogm]=[m.igm,m.ogm].map(v=>Math.round(cl(v,0,GMN.length-1)));if(typeof x.lf=='string')lr.push([m,x.lf])}
+  if(x.type=='dehaze')m.dm=0;
+  if(x.type=='vhs')vhsStr(m,x);
+  if(x.type=='cmatch'){m.cs=csClean(x.cs);m.ct=(typeof x.ct=='string'&&x.ct.startsWith('data:image/')&&x.ct.length<200000)?x.ct:''}
+  if(typeof x.name=='string'&&x.name)m.name=x.name.slice(0,20);m.inv=x.inv?1:0;m.on=x.on===0?0:1;m.fix=(x.fix||x.pre)?1:0;m.at=x.fix?num(x.at,0,0,200):0;ms.push(m)});
+ return{g,ms,lr}}
+async function preApplyItem(it){const{g,ms,lr}=preBuild(it.d);
+ for(const[m,nm]of lr){const b=it.files&&it.files[nm];if(!b)continue;try{await loadLut(new File([b],nm),m)}catch(e){console.warn(e);uiAlert('預設集內的 LUT 無法載入：'+e.message)}}
+ L[0]=g;for(let i=mods.length-1;i>=0;i--)if(preOk(mods[i])){delDepth(mods[i]);delNormal(mods[i]);mods.splice(i,1)}
+ ms.forEach(m=>mods.push(m));modRender();syncAll();drawOv();render();commit()}
+window.preApplyItem=preApplyItem;
+async function preLoad(){if(!window.caches)return[];const c=await caches.open(GAL_CN),out=[];
+ for(const k of await c.keys()){if(!k.url.startsWith(PRE_P))continue;
+  try{const r=await c.match(k);if(!r)continue;const name=decodeURIComponent(r.headers.get('X-Name')||'未命名'),t=+(r.headers.get('X-T')||0),
+   z=await zipRead(new Uint8Array(await r.arrayBuffer())),d=JSON.parse(new TextDecoder().decode(z['preset.json']));
+   if(!d||d.app!='lr5'||d.kind!='preset'||!d.global)continue;out.push({id:k.url.slice(PRE_P.length,-4),name,t,d,files:z})}catch(e){console.warn(e)}}
+ out.sort((a,b)=>b.t-a.t);return out}
+async function preDel(id){try{await(await caches.open(GAL_CN)).delete(PRE_P+id+'.zip')}catch(e){}delete preTh[id]}
+async function preImport(files){if(!window.caches){uiAlert('這個瀏覽器不支援儲存預設集');return}const bad=[],c=await caches.open(GAL_CN);
+ for(const f of files){try{const u=new Uint8Array(await f.arrayBuffer()),z=await zipRead(u);
+  if(!z['preset.json']){bad.push(f.name+(z['project.json']?'（這是專案檔，不是預設集）':'（找不到 preset.json）'));continue}
+  const d=JSON.parse(new TextDecoder().decode(z['preset.json']));if(!d||d.app!='lr5'||d.kind!='preset'||!d.global){bad.push(f.name+'（不是有效的預設集）');continue}
+  const nm=(typeof d.name=='string'?d.name.trim():'').slice(0,30),name=nm||(f.name||'預設集').replace(/_preset\.zip$/i,'').replace(/\.zip$/i,'')||'預設集',id=CRC(u).toString(36);
+  await c.put(PRE_P+id+'.zip',new Response(new Blob([u],{type:'application/zip'}),{headers:{'Content-Type':'application/zip','X-Name':encodeURIComponent(name),'X-T':String(Date.now())}}));delete preTh[id]}
+  catch(e){bad.push((f.name||'')+'（'+e.message+'）')}}
+ if(bad.length)uiAlert('以下檔案無法導入：\n'+bad.join('\n'));preShow(true)}
+function setTh(t,u){t.querySelector('.prh').innerHTML='<img alt="" src="'+u+'">'}
+function preGrid(items){const g=$('#prgrid'),vis=g.offsetParent!==null,old=new Map();if(vis)[...g.children].forEach(c=>old.set(c.dataset.id,c.getBoundingClientRect()));g.innerHTML='';$('#prnone').classList.toggle('hid',!!items.length);const im=document.createElement('div');im.className='prt prim';im.dataset.id='imp';im.setAttribute('role','button');im.tabIndex=0;
+ im.innerHTML='<div class="prh"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></div><div class="prn">導入預設集</div>';
+ im.onclick=()=>$('#pf2').click();g.appendChild(im);
+ items.forEach(it=>{const t=document.createElement('div');t.className='prt';t.dataset.id=it.id;t.setAttribute('role','button');t.tabIndex=0;
+  t.innerHTML='<div class="prh">'+PH+'</div><div class="prn"></div><button class="prx" aria-label="刪除預設集">'+ICO.trash+'</button>';t.querySelector('.prn').textContent=it.name;
+  if(preTh[it.id])setTh(t,preTh[it.id]);
+  t.onclick=()=>preApply(it);
+  t.querySelector('.prx').onclick=async e=>{e.stopPropagation();if(await uiConfirm('刪除預設集「'+it.name+'」？',{title:'刪除預設集',ok:'刪除'})){const an=t.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.8)'}],{duration:200,easing:'ease',fill:'forwards'});await an.finished.catch(()=>{});await preDel(it.id);preShow(true)}};
+  g.appendChild(t)});
+ if(vis&&old.size)[...g.children].forEach(c=>{const o=old.get(c.dataset.id),r=c.getBoundingClientRect(),E={duration:320,easing:'cubic-bezier(.2,.8,.3,1)'};
+  if(o){const dx=o.left-r.left,dy=o.top-r.top;if(Math.abs(dx)>1||Math.abs(dy)>1)c.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],E)}
+  else c.animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],E)})}
+async function preApply(it){if(!bmp){uiAlert('請先開啟照片，再套用預設集');return}
+ await preApplyItem(it);hint('已套用「'+it.name+'」');setTimeout(()=>hint(''),1500)}
+// 縮圖：暫時換成小尺寸來源圖，逐一套上預設集後渲染，再還原
+async function preGen(items,tok){if(!bmp||VX.on||!items.length)return null;let sb;
+ try{const src=BF||bmp,s=Math.min(1,256/Math.max(src.width,src.height));sb=await createImageBitmap(src,{resizeWidth:Math.max(1,Math.round(src.width*s)),resizeHeight:Math.max(1,Math.round(src.height*s)),resizeQuality:'high'})}catch(e){return null}
+ if(tok!==preTok||tab!='pre'){sb.close();return null}
+ const o=bmp,sv={g:L[0],ms:mods.slice(),mid:mid},gc=$('#gl'),res={},tt=[];
+ items.forEach(it=>{it.lt={};(Array.isArray(it.d.mods)?it.d.mods:[]).forEach(x=>{if(x&&x.type=='lut'&&typeof x.lf=='string'&&it.files&&it.files[x.lf]&&!it.lt[x.lf]){try{const e=preLutEntry(new TextDecoder().decode(it.files[x.lf]));it.lt[x.lf]=e;tt.push(e.tx)}catch(err){console.warn(err)}}})});
+ try{useBmp(sb,1);
+  for(const it of items){let lr=[];try{const b=preBuild(it.d);lr=b.lr;L[0]=b.g;mods.splice(0,mods.length,...sv.ms.filter(m=>!preOk(m)),...b.ms);
+   lr.forEach(([m,nm])=>{const e=it.lt[nm];if(e)LT.set(m.id,e)});draw(true);
+   const cv=document.createElement('canvas');cv.width=cv.height=144;const x=cv.getContext('2d'),k=Math.max(144/gc.width,144/gc.height),w=gc.width*k,h=gc.height*k;
+   x.drawImage(gc,(144-w)/2,(144-h)/2,w,h);res[it.id]=cv.toDataURL('image/jpeg',.82)}catch(e){console.warn('preset thumb',e)}finally{lr.forEach(([m])=>LT.delete(m.id))}}}
+ finally{L[0]=sv.g;mods.splice(0,mods.length,...sv.ms);mid=sv.mid;useBmp(o,1);sb.close();tt.forEach(t=>gl.deleteTexture(t));render()}
+ return res}
+window.preShow=async function(keep){const tok=++preTok;if(preSrc!==srcFile){preTh={};preSrc=srcFile}
+ let items;try{items=await preLoad()}catch(e){items=[]}if(tok!==preTok||tab!='pre')return;preGrid(items);
+ $('#prnote').textContent=!bmp?'開啟照片後，縮圖會顯示套用預設集後的樣子。':VX.on?'影片模式不顯示預覽縮圖。':'';
+ if(!bmp||VX.on||!items.length)return;await new Promise(r=>setTimeout(r,60));if(tok!==preTok||tab!='pre')return;
+ const need=keep?items.filter(it=>!preTh[it.id]):items;if(!need.length)return;const res=await preGen(need,tok);if(!res||tok!==preTok)return;Object.assign(preTh,res);
+ document.querySelectorAll('#prgrid .prt').forEach(t=>{if(res[t.dataset.id])setTh(t,res[t.dataset.id])})};
+$('#pf2').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)await preImport(fs)};
+})();
 </script>
 </body></html>
 
