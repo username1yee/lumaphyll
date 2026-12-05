@@ -469,8 +469,8 @@ if(drd<1e-4){float z=bmw(G.x,p);w=1.-smoothstep(dr*(1.-dfd*.95),dr+1e-4,abs(z-G.
 else{vec2 dts=vec2(textureSize(og,0));float das=dts.x/dts.y,dac=0.;for(int dj=0;dj<32;dj++){float drr=sqrt((float(dj)+.5)/32.),dan=float(dj)*2.39996;vec2 dq=clamp(p+vec2(cos(dan),sin(dan)*das)*drr*drd,0.,1.);float dz=bmw(G.x,dq);dac+=1.-smoothstep(dr*(1.-dfd*.95),dr+1e-4,abs(dz-G.y));}w=dac/32.;}}}
 if(w!=w)w=0.;w=clamp(w,0.,1.);if(M.z>.5)w=1.-w;if(K.x>1.5){if(K.w<.5){Bm*=w;hB=true;}}else{if(K.w>.5)w=0.;if(K.y<.5){W=w;Bm=1.;hB=false;bi=i;}else W=clamp(K.x>.5?W-w:W+w,0.,1.);}
 if(K.z>.5){float am=g0[bi].w/100.,wf=W*Bm;if(show==bi){float r=wf,bb=0.;if(hB){bb=wf;if(shg==1)r=Bm;else if(shg==0)r=W;}sw=r*am;sb=bb*am;}if(mo>0){if(bi==mo)mkv=wf*am;}else c=mix(c,adj(c,bi),wf*am);}}
-if(vm==2){if(show>=0&&mo==0)c=vec3(clamp(sw,0.,1.));}else{{float Yv=clamp(dot(c,vec3(.299,.587,.114)),0.,1.);vec3 oc=vm==1?vec3(.1,1.,.2):vec3(1.,.1,.1);c=mix(c,oc*(.3+.7*Yv),clamp(sw*.5,0.,1.));c=mix(c,vec3(.15,.5,1.)*(.3+.7*Yv),clamp(sb*.5,0.,1.));}}}
-o=mo>0?vec4(vec3(clamp(mkv,0.,1.)),1.):(hdr==1?vec4(c,1.):vec4(clamp(c,0.,1.),1.));}`;
+if(vm==2){if(show>=0&&mo==0)c=vec3(clamp(sw,0.,1.));}else{c=mix(c,vm==1?vec3(.1,1.,.2):vec3(1.,.1,.1),sw*.4);c=mix(c,vec3(.15,.5,1.),sb*.5);}}
+o=mo==2?vec4(clamp(sw,0.,1.),clamp(sb,0.,1.),0.,1.):mo>0?vec4(vec3(clamp(mkv,0.,1.)),1.):(hdr==1?vec4(c,1.):vec4(clamp(c,0.,1.),1.));}`;
 const FS2=`#version 300 es
 precision highp float;in vec2 uv;out vec4 o;uniform sampler2D t,dm,cc;uniform vec2 res;uniform vec4 dp;uniform float bk;uniform int md;
 float zf(vec2 q){float z=dot(texture(dm,vec2(q.x,1.-q.y)).rgb,vec3(.3333));return dp.w>.5?z:1.-z;}
@@ -852,20 +852,20 @@ gl.useProgram(prog);upBatch(E);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.T
 gl.uniform1i(locs.og,3);gl.uniform1f(locs.off,0);gl.uniform1i(locs.n,E.length);gl.uniform1i(locs.show,-1);gl.uniform1i(locs.shg,-1);gl.uniform1i(locs.fst,0);gl.uniform1i(locs.fin,0);gl.uniform1i(locs.pf,0);gl.uniform1i(locs.mo,1);
 gl.viewport(0,0,iw,ih);gl.bindFramebuffer(gl.FRAMEBUFFER,MKB.fb);gl.drawArrays(gl.TRIANGLES,0,3);gl.uniform1i(locs.mo,0);return 1}
 function draw(exp){if(!bmp||!gl)return;if(VX.on){vxApplyKf(VX.t);vxApplySk(VX.t)}if(bdirty){bdirty=false;uploadAtlas()}
-const ms=L.slice(1).filter(x=>x.vis),g=L[0],sel=(!exp&&tab=='mask'&&cur>0)?cL():null,alpha=!!sel&&maskView==2;
+const ms=L.slice(1).filter(x=>x.vis),g=L[0],sel=(!exp&&tab=='mask'&&cur>0)?cL():null,alpha=!!sel&&maskView==2,ovl=!!sel&&!!sel.vis&&maskView!=2;
 const act=(!alpha&&(exp||!off))?mods.filter(m=>m.on&&(m.type!='relight'||(NT.has(m.id)&&m.lights.some(l=>l.vis)))&&(m.type=='vig'||m.type=='glare'||m.type=='ca'||m.type=='lim'||m.type=='cmatch'||m.type=='grain'||m.type=='vhs'||m.type=='clarity'||m.type=='sharp'||m.type=='r2l'||m.type=='cst'||(m.type=='lut'?LT.has(m.id):m.type=='ramp'?rampOk(m):(m.type=='dehaze'&&m.dm!=1)||DM.has(m.id)))&&(m.type=='lim'?(m.lo>0||m.hi>0):(m.type=='ca'||m.type=='vhs'||(m.type=='clarity'?m.amount!=0:m.amount>0)))&&(m.type!='cmatch'||!!m.cs)):[];
 const segs=[];{let cb=[],nb=0;const fl=()=>{segs.push({b:cb,first:!nb});nb++;cb=[]},fa=a=>act.filter(m=>fxPos(m)==a);fa(0).forEach(m=>segs.push({f:m}));
 for(let i=1;i<=L.length;i++){const e=fa(i);if(e.length){if(cb.length||!nb)fl();e.forEach(m=>segs.push({f:m}))}
 if(i<L.length&&L[i].vis&&(alpha?L[i]===sel:(L[i]===sel||!lyNeutral(L[i])))){const x=L[i],cs=[x,...x.extra];if(cb.length+cs.length>5)fl();cs.forEach((c,k)=>cb.push({x,c,k,last:k==cs.length-1?1:0}))}}
 if(cb.length||!nb)fl();segs[segs.length-1].last=1}
 const geo=(exp||viewCropped())&&!cropIdent(),rs=vhsS(act),W=vxE(Math.max(1,Math.round((geo?Math.max(2,Math.round(crop.hw*2)):iw)*rs))),H=vxE(Math.max(1,Math.round((geo?Math.max(2,Math.round(crop.hh*2)):ih)*rs)));
-setView(W,H);if((segs.length>1||act.length||geo)&&(!fbs||fbs.w!=iw||fbs.h!=ih))mkFbs();if(!ZERO)ZERO=mk('');
-const total=segs.filter(q=>q.b).length+act.reduce((n,m)=>n+(m.type=='dof'?2:1)+(m.type!='glare'&&maskIdx(m)?1:0),0)+(geo?1:0)+(segs[0].f?1:0);let k=0,src=-1;const nxt=()=>(++k)==total,vp=l=>l?gl.viewport(0,0,W,H):gl.viewport(0,0,iw,ih);
+setView(W,H);if((segs.length>1||act.length||geo||ovl)&&(!fbs||fbs.w!=iw||fbs.h!=ih))mkFbs();if(!ZERO)ZERO=mk('');
+const total=segs.filter(q=>q.b).length+act.reduce((n,m)=>n+(m.type=='dof'?2:1)+(m.type!='glare'&&maskIdx(m)?1:0),0)+(geo?1:0)+(ovl?1:0)+(segs[0].f?1:0);let k=0,src=-1;const nxt=()=>(++k)==total,vp=l=>l?gl.viewport(0,0,W,H):gl.viewport(0,0,iw,ih);
 gl.useProgram(prog);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tex);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(locs.og,3);
 gl.uniform1i(locs.hdr,HDR);gl.uniform1f(locs.off,exp?0:off);gl.uniform1f(locs.rowsN,Math.max(1,at.height/ch));
 if(segs[0].f){nxt();gl.uniform1f(locs.off,1);gl.uniform1i(locs.pf,0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.viewport(0,0,iw,ih);gl.bindFramebuffer(gl.FRAMEBUFFER,fbs.t[0].fb);gl.drawArrays(gl.TRIANGLES,0,3);src=0;gl.uniform1f(locs.off,exp?0:off)}
 for(const sg of segs){if(sg.f){fxRun([sg.f]);gl.useProgram(prog);gl.activeTexture(gl.TEXTURE0);gl.uniform1f(locs.off,exp?0:off);continue}const q=sg.first?0:1;const E=[{x:q?ZERO:g,c:q?ZERO:g,k:0,last:0},...sg.b];upBatch(E);
-const last=nxt(),dst=src<0?0:1-src;gl.uniform1i(locs.n,E.length);gl.uniform1i(locs.show,sel?E.findIndex(e=>e.x===sel&&!e.k):-1);gl.uniform1i(locs.shg,sel?(sel.ci<0?-1:((sel.ci>0&&sel.extra[sel.ci-1]&&sel.extra[sel.ci-1].op=='int')?1:0)):-1);gl.uniform1i(locs.fst,(q||lyNeutral(g))?0:1);gl.uniform1i(locs.vm,maskView);gl.uniform1i(locs.fin,sg.last?1:0);gl.uniform1i(locs.pf,src>=0?1:0);
+const last=nxt(),dst=src<0?0:1-src;gl.uniform1i(locs.n,E.length);gl.uniform1i(locs.show,sel&&!ovl?E.findIndex(e=>e.x===sel&&!e.k):-1);gl.uniform1i(locs.shg,sel&&!ovl?(sel.ci<0?-1:((sel.ci>0&&sel.extra[sel.ci-1]&&sel.extra[sel.ci-1].op=='int')?1:0)):-1);gl.uniform1i(locs.fst,(q||lyNeutral(g))?0:1);gl.uniform1i(locs.vm,maskView);gl.uniform1i(locs.fin,sg.last?1:0);gl.uniform1i(locs.pf,src>=0?1:0);
 gl.bindTexture(gl.TEXTURE_2D,src<0?tex:fbs.t[src].tx);vp(last);gl.bindFramebuffer(gl.FRAMEBUFFER,last?null:fbs.t[dst].fb);gl.drawArrays(gl.TRIANGLES,0,3);src=dst}
 function fxRun0(list){for(const m of list){if(m.type=='ramp'){const last=nxt(),dst=1-src,d=DM.get(m.id);gl.useProgram(progRP);
 if(!rampTx){rampTx=gl.createTexture();gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,rampTx);[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE))}
@@ -920,6 +920,7 @@ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,fbs.t[inp].tx);gl.act
 vp(last);gl.bindFramebuffer(gl.FRAMEBUFFER,last?null:fbs.c.fb);gl.drawArrays(gl.TRIANGLES,0,3);
 if(!last){const t=fbs.t[res];fbs.t[res]=fbs.c;fbs.c=t}src=res}}
 
+if(ovl){const last=nxt(),dst=1-src;ovInit();ovRender(cur);gl.useProgram(progOV);gl.activeTexture(gl.TEXTURE9);gl.bindTexture(gl.TEXTURE_2D,OVB.tx);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,fbs.t[src].tx);gl.uniform1i(lOV.vm,maskView);vp(last);gl.bindFramebuffer(gl.FRAMEBUFFER,last?null:fbs.t[dst].fb);gl.drawArrays(gl.TRIANGLES,0,3);src=dst}
 if(geo){nxt();gl.useProgram(prog4);gl.uniform4f(l4.gc,crop.cx,crop.cy,crop.hw*2,crop.hh*2);gl.uniform2f(l4.sz,iw,ih);gl.uniform2f(l4.ra,Math.cos(crop.a),Math.sin(crop.a));gl.uniform2f(l4.fl,crop.fx,crop.fy);
 gl.bindTexture(gl.TEXTURE_2D,fbs.t[src].tx);gl.viewport(0,0,W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.drawArrays(gl.TRIANGLES,0,3)}
 gl.useProgram(prog);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex)}
@@ -2951,6 +2952,25 @@ function fmPrep(E){if(!gl||!bmp)return;const P=fmInit(),on=FMOn;on.fill(0);
  gl.activeTexture(gl.TEXTURE0);
  while(FMP.size>14){const k=FMP.keys().next().value;fmFree(FMP.get(k));FMP.delete(k)}
  gl.useProgram(prog);gl.uniform1fv(locs.fmOn,on)}
+</script>
+<script>
+/* ===== 遮罩紅／綠顯示：獨立算出遮罩，最後（所有效果之後）才疊上，不受 CST 等效果影響 ===== */
+var progOV=null,lOV={},OVB=null;
+const FSOV=`#version 300 es
+precision highp float;in vec2 uv;out vec4 o;uniform sampler2D t,mk;uniform int vm;
+void main(){vec3 c=texture(t,uv).rgb;vec2 m=texture(mk,uv).rg;c=mix(c,vm==1?vec3(.1,1.,.2):vec3(1.,.1,.1),m.r*.4);c=mix(c,vec3(.15,.5,1.),m.g*.5);o=vec4(c,1.);}`;
+function ovInit(){if(progOV)return;const mkS=(t,q)=>{const x=gl.createShader(t);gl.shaderSource(x,q);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+ progOV=gl.createProgram();gl.attachShader(progOV,mkS(gl.VERTEX_SHADER,VS));gl.attachShader(progOV,mkS(gl.FRAGMENT_SHADER,FSOV));gl.linkProgram(progOV);
+ ['t','mk','vm'].forEach(k=>lOV[k]=gl.getUniformLocation(progOV,k));gl.useProgram(progOV);gl.uniform1i(lOV.t,0);gl.uniform1i(lOV.mk,9)}
+function ovRender(idx){const x=L[idx];if(!x||idx<1||!bmp)return 0;
+ if(!OVB||OVB.w!=iw||OVB.h!=ih){if(OVB){gl.deleteFramebuffer(OVB.fb);gl.deleteTexture(OVB.tx)}const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE9);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,iw,ih,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+  const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);OVB={w:iw,h:ih,tx,fb}}
+ const cs=[x,...x.extra],E=[{x:ZERO,c:ZERO,k:0,last:0},...cs.map((c,k)=>({x,c,k,last:k==cs.length-1?1:0}))],sc=x.ci;
+ gl.useProgram(prog);upBatch(E);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tex);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.uniform1i(locs.og,3);gl.uniform1f(locs.off,0);gl.uniform1i(locs.n,E.length);gl.uniform1i(locs.show,1);
+ gl.uniform1i(locs.shg,sc<0?-1:((sc>0&&x.extra[sc-1]&&x.extra[sc-1].op=='int')?1:0));gl.uniform1i(locs.fst,0);gl.uniform1i(locs.fin,0);gl.uniform1i(locs.pf,0);gl.uniform1i(locs.mo,2);
+ gl.viewport(0,0,iw,ih);gl.bindFramebuffer(gl.FRAMEBUFFER,OVB.fb);gl.drawArrays(gl.TRIANGLES,0,3);gl.uniform1i(locs.mo,0);return 1}
 </script>
 </body></html>
 
