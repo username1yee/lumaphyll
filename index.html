@@ -308,8 +308,24 @@ body.chcl #chbar #chh{left:100%}
 #mgrp,#mctl{margin-top:14px;padding-top:16px;border-top:1px solid var(--ln)}
 #mgrp>.note.sh,#mctl>.note.sh{margin-top:0}
 #pmact{justify-content:flex-start;gap:4px}
+#fnimg .bar{align-items:center}
+#fnimg .btnl{gap:7px}#fnimg .btnl svg{flex:none}
+#fnimg .bar .ib{flex:none;min-width:0;width:40px;height:40px}
 #mpoly .pic{flex:none;min-width:0;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:none;display:inline-flex;align-items:center;justify-content:center}
 #mpoly .pic:active{background:var(--ln)}
+</style><style>
+#dp{position:fixed;z-index:50;touch-action:none}
+.dpg{position:absolute;left:0;top:0;width:0;height:0}
+.dpg>*{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+.dpi{left:-3px;top:-33px}.dpd{left:-2px;top:-78px}
+.dpg.flip .dpd{top:5px;transform:rotate(180deg)}
+.dpg>.dph{left:-34px;top:-86px;width:98px;height:118px;pointer-events:auto;filter:none;cursor:grab;touch-action:none}
+.dpg.flip>.dph{top:-44px}
+.dpr{position:fixed;z-index:51;width:56px;height:56px;box-sizing:border-box;border:3px solid;border-radius:50%;box-shadow:0 0 0 1px #fff,inset 0 0 0 1px #fff,0 0 8px rgba(0,0,0,.4);pointer-events:none}
+</style><style>
+#tabs .f{fill:currentColor;fill-opacity:0;transition:fill-opacity .3s ease}
+#tabs button.on .f{fill-opacity:1}#tabs button.on .f2{fill-opacity:.45}
+@media(max-width:799px){#side.pc #tabs button.on .f{fill-opacity:0}}
 </style></head><body class="noph">
 <header>
 <button id="cvrs" class="ib" aria-label="重設曲線">重設</button><div id="ldw" class="hid" style="flex:none"><button id="load" class="ib" aria-label="開啟" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H7.5a2 2 0 0 0-1.9 1.4L3 18z"/><path d="M3 18l2.6-7.6A2 2 0 0 1 7.5 9H22l-2.6 8.2a2 2 0 0 1-1.9 1.4H3z"/></svg></button><div id="ldm" class="hid"><button data-ld="photo">新增照片／影片</button><button data-ld="proj">開啟專案</button><button data-ld="preset">匯入預設集</button></div></div><input id="file" type="file" accept="image/*,video/*,.mp4,.mov,.m4v,.webm,.mkv" hidden><input id="jf" type="file" accept=".zip,.json,application/zip,application/json" hidden><input id="pf" type="file" accept=".zip,application/zip" hidden>
@@ -323,7 +339,7 @@ body.chcl #chbar #chh{left:100%}
 <button id="mvb" aria-label="切換遮罩顯示方式" title="切換遮罩顯示方式"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><canvas id="hist" width="110" height="40"></canvas><div id="zc"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="zfit" aria-label="符合畫面">1×</button></div><button id="cvhm" aria-label="開關兩側手柄"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18C9 18 9 6 21 6"/><circle cx="3" cy="18" r="1.5" fill="currentColor"/><circle cx="21" cy="6" r="1.5" fill="currentColor"/></svg><span>兩側手柄</span></button><div id="cvw"><canvas id="cvc"></canvas></div><div id="cui"><svg id="cfs"></svg><canvas id="cdial"></canvas><div id="cbt"><div class="cg"><button id="cb90" aria-label="向右轉90度"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M4 15v5h5M20 15v5h-5"/><path d="M14 4h3a3 3 0 0 1 3 3v2M18 7l2 2 2-2"/></svg></button><button id="cblk" aria-label="鎖定比例"></button></div><div class="cg"><button id="cbsw" aria-label="橫直比例交換"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="8" rx="1.5"/><rect x="15" y="13" width="7" height="10" rx="1.5"/><path d="M17 4h1.5a2.5 2.5 0 0 1 2.5 2.5V10M19.5 8.5 21 10l1.5-1.5"/><path d="M13 18H8.5A2.5 2.5 0 0 1 6 15.5V13M4.5 14.5 6 13l1.5 1.5"/></svg></button><button id="cbmo" aria-label="翻轉"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button></div><div id="cfm"><button data-f="v">垂直翻轉</button><button data-f="h">水平翻轉</button></div></div></div><div id="hint">在照片上拖曳建立遮罩</div></div>
 <div id="side"><button id="grip" aria-label="收合或展開調整面板"><b></b></button>
 <div id="chbar"><div id="chips"></div><div id="chlab"></div><button id="chtg" aria-label="收起或展開遮罩圖層列" aria-expanded="true"><b></b></button></div>
-<div id="tabs"><button data-t="pre"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>預設集</span></button><button data-t="light" class="on"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>光線</span></button><button data-t="color"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 11v7" stroke-width="1.3"/><circle cx="12" cy="18.3" r="2.3" fill="currentColor" stroke="none"/></svg><span>顏色</span></button><button data-t="mask"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="2.6 2.6"/><circle cx="12" cy="12" r="4"/></svg><span>遮罩</span></button><button data-t="ef"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="6"/></svg><span>效果</span></button><button data-t="fn"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>功能</span></button></div>
+<div id="tabs"><button data-t="pre"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect class="f" x="4" y="9.5" width="16" height="11" rx="3"/><path d="M6.5 6.5h11M9 3.5h6"/></svg><span>預設集</span></button><button data-t="light" class="on"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M7 16a5 5 0 0 1 10 0z"/><path d="M3 16h18M7 20h10M12 4v3.5M4.6 8.6l2.2 2.2M19.4 8.6l-2.2 2.2"/></svg><span>光線</span></button><button data-t="color"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f f2" d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 11v7" stroke-width="1.3"/><circle cx="12" cy="18.3" r="2.3" fill="currentColor" stroke="none"/></svg><span>顏色</span></button><button data-t="mask"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke-dasharray="3 3"/><circle class="f" cx="12" cy="12" r="4.5"/></svg><span>遮罩</span></button><button data-t="ef"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M11 3.5c.8 4.800 2.7 6.700 7.500 7.500-4.800.8-6.700 2.700-7.500 7.500-.8-4.800-2.700-6.700-7.500-7.500 4.800-.8 6.700-2.700 7.500-7.500z"/><path d="M18.5 16.5v4M16.5 18.5h4"/></svg><span>效果</span></button><button data-t="crop"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5V14a1.5 1.5 0 0 0 1.5 1.5h8.5M5.5 8.5H14a1.5 1.5 0 0 1 1.5 1.5v8.5"/><path d="M14.5 2.8a6.8 6.8 0 0 1 6.7 6.7M19.1 7.8l2.1 1.7 1.6-2.2M9.5 21.2a6.8 6.8 0 0 1-6.7-6.7M4.9 16.2l-2.1-1.7-1.6 2.2"/></svg><span>裁切</span></button><button data-t="fn"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect class="f" x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect class="f" x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect class="f" x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/><path class="f" d="M16.75 2.8l4.45 4.45-4.45 4.45-4.45-4.45z"/></svg><span>功能</span></button></div>
 <div id="panel">
 <div class="hid" id="cst"><button data-s="base" class="on">基礎</button><button data-s="hsl">HSL 混色</button><button data-s="cg">色彩分級</button></div>
 <div id="p-light"><div class="bar"><button id="cvb" style="flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21C10 21 10 3 21 3"/></svg><span>曲線</span></button></div></div><div id="p-color" class="hid"><div class="bar" id="wb"><button id="wbe" title="吸管取中性色" aria-label="吸管取中性色"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5a2.1 2.1 0 0 0-3 0l-3 3-1-1-2 2 1 1-7 7V19h4.5l7-7 1 1 2-2-1-1 3-3a2.1 2.1 0 0 0 0-3z"/></svg></button><button id="wba" title="自動" aria-label="自動"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button></div></div>
@@ -334,8 +350,8 @@ body.chcl #chbar #chh{left:100%}
 <div class="row"><div class="t"><span>傾斜</span><span class="v" id="ctv">0°</span></div><input type="range" id="ctilt" min="-450" max="450" value="0"></div>
 <div class="bar"><button id="cswap">橫直互換</button><button id="crst">重設裁切</button></div></div>
 <div id="p-fn" class="hid">
-<div id="fnhome"><div class="ftiles"><button class="ftile" id="fth" aria-label="分布圖"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="4.5" y="12" width="3" height="8" rx=".8"/><rect x="10.5" y="5" width="3" height="15" rx=".8"/><rect x="16.5" y="9" width="3" height="11" rx=".8"/></svg><span>分布圖</span></button><button class="ftile" id="ftp" aria-label="調色盤"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-1-1.5-1-2.7 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor"/><circle cx="14.5" cy="7.3" r="1.1" fill="currentColor"/></svg><span>調色盤</span></button><button class="ftile" id="ftc" aria-label="裁切"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/></svg><span>裁切</span></button><button class="ftile" id="ftx" aria-label="Proxy"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="9" width="7" height="7" rx="1"/><path d="M17 8h1"/></svg><span>Proxy</span></button><button class="ftile" id="fti" aria-label="圖片空間"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.7h18M12 4v5.3M7.5 9.3v5.4M16.5 9.3v5.4M12 14.7V20"/></svg><span>圖片空間</span></button><button class="ftile" id="ftk" aria-label="清除快取"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg><span>清除快取</span></button></div>
-<label class="sw" style="margin-top:14px"><span>HDR 模式</span><input type="checkbox" id="hdrsw"></label><p class="note" id="hdrn" style="margin-top:-4px">開啟後，調整與遮罩運算不會把超出 0～1 的數值夾掉，被壓成負值或爆掉的資訊之後還能被其他遮罩拉回來。最後顯示與輸出仍會夾在 0～1；眩光、暈影等部分效果內部仍會夾值。</p><div class="hid" id="fsbox"><label class="sw"><span>全螢幕模式</span><input type="checkbox" id="fsw"></label><p class="note" id="fsn" style="margin-top:-4px"></p></div></div>
+<div id="fnhome"><div class="ftiles"><button class="ftile" id="fth" aria-label="分布圖"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="4.5" y="12" width="3" height="8" rx=".8"/><rect x="10.5" y="5" width="3" height="15" rx=".8"/><rect x="16.5" y="9" width="3" height="11" rx=".8"/></svg><span>分布圖</span></button><button class="ftile" id="ftp" aria-label="調色盤"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-1-1.5-1-2.7 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor"/><circle cx="14.5" cy="7.3" r="1.1" fill="currentColor"/></svg><span>調色盤</span></button><button class="ftile" id="ftx" aria-label="Proxy"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="9" width="7" height="7" rx="1"/><path d="M17 8h1"/></svg><span>Proxy</span></button><button class="ftile" id="fti" aria-label="圖片空間"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.7h18M12 4v5.3M7.5 9.3v5.4M16.5 9.3v5.4M12 14.7V20"/></svg><span>圖片空間</span></button><button class="ftile" id="ftk" aria-label="清除快取"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg><span>清除快取</span></button><button class="ftile" id="fthdr" aria-label="HDR 模式" aria-pressed="false"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><text x="12" y="15.2" text-anchor="middle" font-size="7.6" font-weight="700" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">HDR</text></svg><span>HDR 模式</span></button></div>
+<div class="hid" id="fsbox"><label class="sw"><span>全螢幕模式</span><input type="checkbox" id="fsw"></label><p class="note" id="fsn" style="margin-top:-4px"></p></div></div>
 <div class="hid" id="fnpal"><div id="fpbar"><button class="ib" id="fpback" aria-label="返回功能"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>調色盤</b></div>
 <select id="phm" style="width:100%"><option value="analogous">類似色 Analogous</option><option value="complementary">互補色 Complementary</option><option value="triad">三等分 Triad</option><option value="split">分裂互補 Split complementary</option><option value="tetrad">四角 Tetradic</option><option value="mono">單色 Monochromatic</option></select>
 <div id="pw"></div><div id="prd" class="note" style="text-align:center;margin:0 0 6px"></div>
@@ -351,12 +367,12 @@ body.chcl #chbar #chh{left:100%}
 <p class="note sh" style="margin-top:0"><b>專案深度圖</b></p>
 <div style="background:#000;border-radius:12px;overflow:hidden;min-height:120px;display:flex;align-items:center;justify-content:center"><img id="fiimg" alt="深度圖" style="display:none;width:100%;max-height:300px;object-fit:contain"><span id="fiemp" class="note" style="margin:0;padding:20px;text-align:center">尚未有可使用的深度圖</span></div>
 <p class="note" id="fiinfo" style="margin-top:8px"></p>
-<div class="bar"><label class="btnl">上傳深度圖替換<input id="fif" type="file" accept="image/*" hidden></label></div>
+<div class="bar"><label class="btnl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>上傳深度圖替換</span><input id="fif" type="file" accept="image/*" hidden></label><button class="ib" id="figen" title="計算生成深度圖" aria-label="計算生成深度圖"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></button><button class="ib" id="fidel" title="移除目前的深度圖" aria-label="移除目前的深度圖"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>
 
 <p class="note sh" style="margin-top:24px"><b>專案法線圖</b></p>
 <div style="background:#000;border-radius:12px;overflow:hidden;min-height:120px;display:flex;align-items:center;justify-content:center"><img id="fnimg2" alt="法線圖" style="display:none;width:100%;max-height:300px;object-fit:contain"><span id="fnemp" class="note" style="margin:0;padding:20px;text-align:center">尚未有可使用的法線圖</span></div>
 <p class="note" id="fninfo" style="margin-top:8px"></p>
-<div class="bar"><label class="btnl">上傳法線圖替換<input id="fnf" type="file" accept="image/*" hidden></label></div>
+<div class="bar"><label class="btnl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>上傳法線圖替換</span><input id="fnf" type="file" accept="image/*" hidden></label><button class="ib" id="fngen" title="計算生成法線圖" aria-label="計算生成法線圖"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></button><button class="ib" id="fndel" title="移除目前的法線圖" aria-label="移除目前的法線圖"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>
 </div><div class="hid" id="fnhist"><div id="fhbar"><button class="ib" id="fhback" aria-label="返回功能"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>分布圖</b></div>
 <label class="sw"><span>顯示分布圖</span><input type="checkbox" id="hshow"></label>
 <p class="note sh" style="margin:16px 0 10px"><b>波形圖</b></p>
@@ -379,10 +395,10 @@ var VX={on:0,exp:0,t:0,fs:0,proxy:0,pscale:.5};
 function vxE(v){return VX.exp?Math.max(2,v&~1):v}
 function isVid(f){return !!f&&(/^video\//.test(f.type||'')||/\.(mp4|m4v|mov|webm|mkv|3gp)$/i.test(f.name||''))}
 function vxRampOpts(){return VX.on?['亮度','飽和度']:['亮度','飽和度','深度','法線 X','法線 Y','法線 Z']}
-const KF={linear:['x1','y1','x2','y2'],radial:['x1','y1','x2','y2','ang'],color:['ex','ey','hue','hlo','hhi','sat','lum'],lum:['ex','ey','lum','llo','lhi']};
+const KF={linear:['x1','y1','x2','y2'],radial:['x1','y1','x2','y2','ang'],color:['ex','ey','hue','hlo','hhi','sat','lum'],lum:['ex','ey','lum','llo','lhi'],poly:[]};
 function vxApplyKf(t){for(let i=1;i<L.length;i++){const m=L[i];[m,...m.extra].forEach(c=>{const k=c.an&&c.kf;if(!k||!k.length||!KF[c.type])return;
 let a=k[0],b=null;if(t<=k[0].t){}else if(t>=k[k.length-1].t)a=k[k.length-1];else{let j=0;while(j<k.length-2&&t>=k[j+1].t)j++;a=k[j];b=k[j+1]}
-KF[c.type].forEach(f=>{let v=a.v[f];if(v===undefined)return;if(b){const u=vxEase(c,(t-a.t)/Math.max(b.t-a.t,1e-6)),w=b.v[f];if(f=='hue'||f=='hlo'||f=='hhi')v=v+((((w-v)%360)+540)%360-180)*u;else if(f=='ang')v=v+((((w-v)%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI)*u;else v=v+(w-v)*u}
+if(c.type=='poly'){polyKfApply(c,a,b,b?vxEase(c,(t-a.t)/Math.max(b.t-a.t,1e-6)):0);return}KF[c.type].forEach(f=>{let v=a.v[f];if(v===undefined)return;if(b){const u=vxEase(c,(t-a.t)/Math.max(b.t-a.t,1e-6)),w=b.v[f];if(f=='hue'||f=='hlo'||f=='hhi')v=v+((((w-v)%360)+540)%360-180)*u;else if(f=='ang')v=v+((((w-v)%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI)*u;else v=v+(w-v)*u}
 if(v!==v)return;if(f=='hue'||f=='hlo'||f=='hhi')v=((v%360)+360)%360;c[f]=v})})}}
 function vxEaseP(fl,fr,u){if(!fl&&!fr)return u;const x1=fl/100,x2=1-fr/100;let lo=0,hi=1,q=u;
 for(let i=0;i<24;i++){q=(lo+hi)/2;const m=1-q,x=3*m*m*q*x1+3*m*q*q*x2+q*q*q;if(x<u)lo=q;else hi=q}const m=1-q;return 3*m*q*q+q*q*q}
@@ -1019,7 +1035,7 @@ let o=`<path d="M0 0H${ovW}V${ovH}H0Z ${poly}" fill="#000" fill-opacity=".55" fi
 const lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 [1/3,2/3].forEach(t=>{const a=lp(cs[0],cs[1],t),b=lp(cs[3],cs[2],t),c=lp(cs[0],cs[3],t),d=lp(cs[1],cs[2],t);o+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}M${c[0]} ${c[1]}L${d[0]} ${d[1]}" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>`});
 cs.forEach(c=>o+=`<circle cx="${c[0]}" cy="${c[1]}" r="9" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="1.5"/>`);ov.innerHTML=o}
-function drawOv(){ov.innerHTML='';{const b=$('#mvb');if(b)b.style.display=(bmp&&tab=='mask')?'flex':'none'}if(fq&&fq.style.display!='none'&&!focusPick&&!fqCA)fqEnd();if(bmp&&tab=='crop'){drawCropOv();return}if(bmp&&tab=='ef'){caOv();rlOv();return}if(bmp&&tab=='color'){const c=sub=='hsl'&&band>=8&&cL().hx[band-8];if(c){const q=fromSrc({x:c.ex,y:c.ey}),kk=1/(zm.z||1);ov.innerHTML=`<g opacity="${c.lock?.4:1}" transform="translate(${(q.x*ovW).toFixed(2)} ${(q.y*ovH).toFixed(2)}) scale(${(1.3*kk).toFixed(4)}) translate(-2 -22)" style="filter:drop-shadow(0 0 1.5px rgba(0,0,0,.6))"><path d="m2 22 1-1h3l9-9M3 21v-3l9-9m3-3 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2" cy="22" r="1.6" fill="#fff"/></g>`}return}if(!bmp||tab!='mask'||cur==0||cL().ci<0)return;const m=ac();if(m.type=='poly'){polyOv(m);return}if(m.type=='color'||m.type=='lum'||m.type=='depth'){const q=fromSrc({x:m.ex,y:m.ey}),kk=1/(zm.z||1);ov.innerHTML=`<g transform="translate(${(q.x*ovW).toFixed(2)} ${(q.y*ovH).toFixed(2)}) scale(${(1.3*kk).toFixed(4)}) translate(-2 -22)" style="filter:drop-shadow(0 0 1.5px rgba(0,0,0,.6))"><path d="m2 22 1-1h3l9-9M3 21v-3l9-9m3-3 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2" cy="22" r="1.6" fill="#fff"/></g>`;return}if(m.type!='linear'&&m.type!='radial')return;const W=ovW,H=ovH,h=hnd(m);let d='';
+function drawOv(){ov.innerHTML='';{const b=$('#mvb');if(b)b.style.display=(bmp&&tab=='mask')?'flex':'none'}if(fq&&fq.style.display!='none'&&!focusPick&&!fqCA)fqEnd();if(bmp&&tab=='crop'){drawCropOv();return}if(bmp&&tab=='ef'){caOv();rlOv();return}if(bmp&&tab=='color')return;if(!bmp||tab!='mask'||cur==0||cL().ci<0)return;const m=ac();if(m.type=='poly'){polyOv(m);return}if(m.type=='color'||m.type=='lum'||m.type=='depth'){const q=fromSrc({x:m.ex,y:m.ey}),kk=1/(zm.z||1);ov.innerHTML=`<g transform="translate(${(q.x*ovW).toFixed(2)} ${(q.y*ovH).toFixed(2)}) scale(${(1.3*kk).toFixed(4)}) translate(-2 -22)" style="filter:drop-shadow(0 0 1.5px rgba(0,0,0,.6))"><path d="m2 22 1-1h3l9-9M3 21v-3l9-9m3-3 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2" cy="22" r="1.6" fill="#fff"/></g>`;return}if(m.type!='linear'&&m.type!='radial')return;const W=ovW,H=ovH,h=hnd(m);let d='';
 if(m.type=='linear'){const a=fromSrc({x:m.x1,y:m.y1}),b=fromSrc({x:m.x2,y:m.y2});d=`M${a.x*W} ${a.y*H}L${b.x*W} ${b.y*H}`}
 else{const g=radG(m);for(let i=0;i<=96;i++){const t=i/96*Math.PI*2,q=fromSrc(g.P(Math.cos(t),Math.sin(t)));d+=(i?'L':'M')+(q.x*W).toFixed(2)+' '+(q.y*H).toFixed(2)}}
 const k=1/(zm.z||1);let o='',sh='';
@@ -1045,11 +1061,10 @@ const mkc=t=>({...crop,hw:w*t/2,hh:h*t/2,cx:A[0]+(co*sg[0]*w*t-si*sg[1]*h*t)/2,c
 if(!inside(mkc(1))){let lo=0,hi=1;for(let n=0;n<20;n++){const m=(lo+hi)/2;inside(mkc(m))?lo=m:hi=m}t=lo}
 if(t>.02)Object.assign(crop,mkc(t))}
 drawOv();render()}
-stage.onpointerdown=e=>{if(!bmp||pts.size>0)return;const q0=pt(e),q=toSrc(q0),q0u=ptr(e),qu=toSrc(q0u);if(tab=='crop'&&!wbPick&&!maskPick&&!focusPick){cropDown(e,q0);return}if(wbPick){const w=oc.width,h=oc.height,x=Math.round(q.x*(w-1)),y=Math.round(q.y*(h-1));const c=avg(x-3,y-3,x+3,y+3);setWB(...solveWB(...c));wbOff();return}
-if(maskPick){samplePick(q);return}
+stage.onpointerdown=e=>{if(!bmp||pts.size>0)return;const q0=pt(e),q=toSrc(q0),q0u=ptr(e),qu=toSrc(q0u);if(tab=='crop'&&!wbPick&&!maskPick&&!focusPick){cropDown(e,q0);return}if(maskPick){samplePick(q);return}
 if(focusPick||fqCA)return;
 if(tab=='ef'){const h=caHit(q0u);if(h){stage.setPointerCapture(e.pointerId);drag={k:'ca',c:h,ox:h.cx-qu.x,oy:h.cy-qu.y};return}const rh=rlHit(q0u);if(rh){stage.setPointerCapture(e.pointerId);drag={k:'rl',c:rh,ox:rh.lx-qu.x,oy:rh.ly-qu.y};const hi_=rlHitM.lights.indexOf(rh);if((rlSel.get(rlHitM.id)||0)!==hi_){rlSel.set(rlHitM.id,hi_);modRender()}}return}
-if(tab=='color'&&sub=='hsl'&&band>=8){const c=cL().hx[band-8];if(c&&!c.lock&&eyeHit(q0,c)){stage.setPointerCapture(e.pointerId);drag={k:'hxeye',c,ox:c.ex-q.x,oy:c.ey-q.y}}return}if(tab!='mask')return;stage.setPointerCapture(e.pointerId);
+if(tab!='mask')return;stage.setPointerCapture(e.pointerId);
 if(pend){const sb_=maskMode!='new'&&cur>0;if(sb_&&1+cL().extra.length>=5){pend=null;$('#hint').style.display='none';uiAlert('每個遮罩圖層最多 5 個組成');return}let m;if(sb_){m=mkComp(pend,maskMode);cL().extra.push(m);cL().ci=cL().extra.length}else{m=mk(NM[pend]+' '+L.length);m.type=pend;L.push(m);cur=L.length-1}m.x1=m.x2=qu.x;m.y1=m.y2=qu.y;if(pend=='radial'){m.x2=m.y2=.01}if(pend=='linear')m.feather=100;pend=null;$('#hint').style.display='none';
 drag={k:m.type=='radial'?'rx':'e',nw:1};chips();syncAll();render();return}
 if(cur>0&&cL().ci<0)return;if(cur>0&&ac().type=='poly'){polyDown(q0u,qu);return}if(cur>0&&ac().type=='brush'){const m=ac(),st={e:brush.erase?1:0,r:brush.size/100*.12+.004,s:.1,p:[[q.x,q.y]]};m.strokes.push(st);stamp(m,q.x,q.y,st.r,st.s,st.e);refreshSlot(m);drag={k:'brush',st};render();return}
@@ -1214,23 +1229,22 @@ slider($('#p-mask'),'dfe','深度邊界羽化',0,100,50,()=>ac().dfe==null?50:ac
 slider($('#p-mask'),'feather','羽化',0,100,()=>{const t=ac().type;return t=='linear'?100:t=='image'||t=='depth'||t=='poly'?0:50},()=>ac().feather,v=>{const c=ac();c.feather=v;if(c.type=='brush'||c.type=='image')refreshSlot(c);else if(c.type=='poly')polyRefresh(c)},()=>cur>0&&ac().type!='full');
 slider($('#p-mask'),'amt','強度',0,100,100,()=>cL().amt,v=>cL().amt=v,()=>cur>0);
 ['#f00','#ffa500','#ff0','#0c0','#0cc','#33f','#808','#f0f'].forEach((c,i)=>{const b=document.createElement('button');b.className='dot';b.style.background=c;b.setAttribute('aria-label','色彩'+(i+1));b.onclick=()=>swAnim(i);$('#dots').appendChild(b)});
-const hxIc=l=>`<svg viewBox="0 0 52 24" width="52" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5a2.1 2.1 0 0 0-3 0l-3 3-1-1-2 2 1 1-7 7V19h4.5l7-7 1 1 2-2-1-1 3-3a2.1 2.1 0 0 0 0-3z"/><g transform="translate(28 0)"><rect x="4" y="11" width="16" height="10" rx="2"/>${l?'<path d="M8 11V7a4 4 0 0 1 8 0v4"/>':'<path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>'}</g></svg>`;
 function swAnim(i){band=i;cgAnim=true;try{syncAll()}finally{cgAnim=false}}
 function dots(){[...$('#dots').querySelectorAll('.dot')].forEach((b,i)=>b.classList.toggle('on',i==band));const m=cL(),box=$('#cdots');while(box.children.length>m.hx.length)box.lastChild.remove();
 m.hx.forEach((c,k)=>{let b=box.children[k];if(!b){b=document.createElement('button');b.className='dot';box.appendChild(b)}b.classList.toggle('on',band==8+k);b.style.background=c.col;b.setAttribute('aria-label','自訂顏色'+(k+1));b.onclick=()=>swAnim(8+k)});box.classList.toggle('hid',!m.hx.length);
 const c=band>=8?m.hx[band-8]:null;$('#hxlockbar').classList.toggle('hid',!c);$('#hxdelbar').classList.toggle('hid',!c);
-if(c){$('#hxlock').innerHTML=hxIc(c.lock);$('#hxlock').classList.toggle('on',!!c.lock);$('#hxlock').setAttribute('aria-label',c.lock?'解鎖滴管':'鎖定滴管')}drawOv()}
+drawOv()}
 function hxSw(){const m=cL();[...$('#cdots').children].forEach((b,k)=>{if(m.hx[k])b.style.background=m.hx[k].col})}
 function hxSample(c,q){const w=oc.width,h=oc.height,x=Math.round(cl(q.x,0,1)*(w-1)),y=Math.round(cl(q.y,0,1)*(h-1)),a=avg(x-3,y-3,x+3,y+3).map(v=>Math.pow(v,1/2.2));
 c.ex=cl(q.x,0,1);c.ey=cl(q.y,0,1);c.hue=hslJS(...a)[0];c.col='#'+a.map(v=>Math.round(cl(v,0,1)*255).toString(16).padStart(2,'0')).join('')}
 {const eb=document.createElement('button');eb.id='hxadd';eb.className='hxb';eb.title='吸取顏色';eb.setAttribute('aria-label','吸取顏色');
 eb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5a2.1 2.1 0 0 0-3 0l-3 3-1-1-2 2 1 1-7 7V19h4.5l7-7 1 1 2-2-1-1 3-3a2.1 2.1 0 0 0 0-3z"/></svg>';
-eb.onclick=()=>{if(!bmp)return;const m=cL();if(m.hx.length>=8){uiAlert('每個圖層最多 8 個自訂顏色');return}const c={ex:.5,ey:.5,hue:0,col:'#808080',lock:0,v:[0,0,0]};hxSample(c,{x:.5,y:.5});m.hx.push(c);swAnim(8+m.hx.length-1);const lc=$('#cdots').lastChild;if(lc&&lc.animate)lc.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.15)',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});render();commit();hint('拖動滴管選取顏色');setTimeout(()=>hint(''),2500)};
+eb.onclick=()=>{if(!bmp)return;const m=cL();if(m.hx.length>=8){uiAlert('每個圖層最多 8 個自訂顏色');return}dpStart(eb,q=>{const c={lock:0,v:[0,0,0]};hxSample(c,q);m.hx.push(c);swAnim(8+m.hx.length-1);const lc=$('#cdots').lastChild;if(lc&&lc.animate)lc.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.15)',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});render();commit()})};
 $('#dots').appendChild(eb);
-const lb=document.createElement('div');lb.id='hxlockbar';lb.className='bar hid';lb.innerHTML='<button id="hxlock"></button>';
+const lb=document.createElement('div');lb.id='hxlockbar';lb.className='bar hid';lb.innerHTML='<button id="hxlock" style="gap:7px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5a2.1 2.1 0 0 0-3 0l-3 3-1-1-2 2 1 1-7 7V19h4.5l7-7 1 1 2-2-1-1 3-3a2.1 2.1 0 0 0 0-3z"/></svg><span>重新吸取</span></button>';
 const db=document.createElement('div');db.id='hxdelbar';db.className='bar hid';db.innerHTML='<button id="hxdel" style="flex:1 1 100%">刪除顏色</button>';
 const r0=document.querySelector('#p-hsl [data-id=h0]'),r2=document.querySelector('#p-hsl [data-id=h2]');r0.before(lb);r2.after(db);
-lb.querySelector('button').onclick=()=>{const c=cL().hx[band-8];if(!c)return;c.lock=c.lock?0:1;dots();commit()};
+lb.querySelector('button').onclick=e=>{const c=cL().hx[band-8];if(!c||!bmp)return;dpStart(e.currentTarget,q=>{hxSample(c,q);swAnim(band);render();commit()})};
 db.querySelector('button').onclick=()=>{const m=cL(),k=band-8;if(k<0||!m.hx[k])return;m.hx.splice(k,1);band=m.hx.length?8+Math.min(k,m.hx.length-1):0;syncAll();render();commit()}}
 function syncAll(){if(band>=8&&!cL().hx[band-8])band=0;dzSync();S.forEach(f=>f());dots();cgTabs();cgTint();const m=cur>0&&cL().ci>=0;$('#mctl').classList.toggle('hid',!m);
 const ty=ac().type;compChips();$('#mdrep').classList.toggle('hid',!(m&&ty=='depth'));$('#mtool').classList.toggle('hid',!(m&&ty=='brush'));polyUI(m,ty);$('#mbr').classList.toggle('on',!brush.erase);$('#mer').classList.toggle('on',!!brush.erase);
@@ -1335,8 +1349,34 @@ const[t0,i0]=best;for(let T=t0-4;T<=t0+4;T++)for(let I=i0-4;I<=i0+4;I++){if(Math
 function avg(x0,y0,x1,y1){x0=cl(x0,0,oc.width-1);y0=cl(y0,0,oc.height-1);x1=cl(x1,x0,oc.width-1);y1=cl(y1,y0,oc.height-1);const d=oc.getContext('2d').getImageData(x0,y0,x1-x0+1,y1-y0+1).data,a=[0,0,0];let n=0;
 for(let i=0;i<d.length;i+=4,n++)for(let k=0;k<3;k++)a[k]+=Math.pow(d[i+k]/255,2.2);return a.map(v=>v/n)}
 function setWB(T,I){const p=cL().p;p.temp=T;p.tint=I;syncAll();render();commit()}
-function wbOff(){wbPick=false;$('#wbe').classList.remove('pri');$('#hint').style.display='none'}
-$('#wbe').onclick=()=>{if(!bmp)return;if(wbPick){wbOff();return}wbPick=true;pend=null;$('#wbe').classList.add('pri');$('#hint').textContent='點擊照片中應該是灰色或白色的地方';$('#hint').style.display='block'};
+function wbOff(){dpStop();$('#hint').style.display='none'}
+$('#wbe').onclick=()=>{if(!bmp)return;dpStart($('#wbe'),(q,lin)=>setWB(...solveWB(...lin)),'拖曳滴管到應該是灰色或白色的地方');wbPick=!!DP};
+/* ===== 拖曳滴管：出現在預覽視窗中央，放開即取色 ===== */
+var DP=null;
+function dpStart(btn,done,msg){if(DP&&DP.btn===btn){dpStop();return}dpStop();if(!bmp||!oc)return;pend=null;maskPick=false;
+const P='m2 22 1-1h3l9-9M3 21v-3l9-9m3-3 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z';
+const el=document.createElement('div');el.id='dp';
+el.innerHTML=`<div class="dpg"><svg class="dpd" viewBox="0 0 44 56" width="34" height="43"><path d="M22 54C17 44 4 36 4 22a18 18 0 0 1 36 0c0 14-13 22-18 32z" fill="#fff"/><circle cx="22" cy="22" r="13"/></svg><svg class="dpi" viewBox="0 0 24 24" width="36" height="36" stroke-linecap="round" stroke-linejoin="round"><path d="${P}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="3.2"/><path d="${P}" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="1.6"/></svg><div class="dph"></div></div>`;
+document.body.appendChild(el);const w=$('#wrap').getBoundingClientRect();
+Object.assign(el.style,{left:w.left+'px',top:w.top+'px',width:w.width+'px',height:w.height+'px'});
+DP={el,btn,done,g:el.firstChild};btn.classList.add('pri');dpSet(w.left+w.width/2,w.top+w.height/2);
+el.animate([{opacity:0},{opacity:1}],160);hint(msg||'拖曳滴管選取顏色');
+const h=el.querySelector('.dph');let off=null;
+h.onpointerdown=e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);off={id:e.pointerId,x:DP.x-e.clientX,y:DP.y-e.clientY};hint('')};
+h.onpointermove=e=>{if(!off||e.pointerId!=off.id||!DP)return;const r=stage.getBoundingClientRect(),w=el.getBoundingClientRect();
+dpSet(cl(e.clientX+off.x,Math.max(r.left,w.left),Math.min(r.right,w.right)-.5),cl(e.clientY+off.y,Math.max(r.top,w.top),Math.min(r.bottom,w.bottom)-.5))};
+h.onpointerup=e=>{if(off&&e.pointerId==off.id&&DP){off=null;dpFinish()}};h.onpointercancel=()=>{off=null}}
+function dpSet(x,y){const w=DP.el.getBoundingClientRect(),r=stage.getBoundingClientRect(),q=toSrc({x:cl((x-r.left)/r.width,0,1),y:cl((y-r.top)/r.height,0,1)});
+q.x=cl(q.x,0,1);q.y=cl(q.y,0,1);const px=Math.round(q.x*(oc.width-1)),py=Math.round(q.y*(oc.height-1)),lin=avg(px-3,py-3,px+3,py+3),col='rgb('+lin.map(v=>Math.round(Math.pow(v,1/2.2)*255)).join()+')';
+Object.assign(DP,{x,y,q,lin,col});DP.g.style.transform=`translate(${x-w.left}px,${y-w.top}px)`;DP.g.querySelector('circle').setAttribute('fill',col);DP.g.classList.toggle('flip',y<82)}
+function dpFinish(){const d=DP;DP=null;wbPick=false;d.btn.classList.remove('pri');hint('');
+const r=document.createElement('i');r.className='dpr';r.style.cssText=`left:${d.x}px;top:${d.y}px;border-color:${d.col}`;document.body.appendChild(r);
+r.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:1},{transform:'translate(-50%,-50%) scale(1.5)',opacity:1,offset:.5},{transform:'translate(-50%,-50%) scale(2.8)',opacity:0}],{duration:650,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>r.remove();
+d.el.style.pointerEvents='none';d.el.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'}).onfinish=()=>d.el.remove();
+d.done(d.q,d.lin)}
+function dpStop(){wbPick=false;if(!DP)return;DP.el.remove();DP.btn.classList.remove('pri');DP=null;hint('')}
+document.addEventListener('pointerdown',e=>{if(DP&&!DP.el.contains(e.target)&&!DP.btn.contains(e.target))dpStop()},true);
+addEventListener('keydown',e=>{if(e.key=='Escape')dpStop()});addEventListener('resize',()=>dpStop());
 $('#wba').onclick=()=>{if(bmp)setWB(...solveWB(...avg(0,0,oc.width,oc.height)))};
 let bdirty=false,cw=512,ch=512;const at=document.createElement('canvas'),ax=at.getContext('2d');
 function atlasInit(){cw=512;ch=cl(Math.round(512*ih/iw),64,1024);const rw=Math.max(1,Math.ceil(slotCount()/4)),ar=Math.min(rw,Math.max(1,Math.floor(gl.getParameter(gl.MAX_TEXTURE_SIZE)/ch)));at.width=cw*4;at.height=ch*ar;ax.fillStyle='#000';ax.fillRect(0,0,at.width,at.height)}
@@ -1417,14 +1457,16 @@ function palGo(on,w){w=w||palWhich;if(slB||palPage==on)return;palPage=on;palWhic
 fadeSwap(()=>{document.body.classList.toggle('palp',on);$('#fnhome').classList.toggle('hid',on);$('#fnpal').classList.toggle('hid',!(on&&w=='pal'));$('#fnhist').classList.toggle('hid',!(on&&w=='hist'));$('#fnpx').classList.toggle('hid',!(on&&w=='px'));$('#fnimg').classList.toggle('hid',!(on&&w=='img'));$('#fnck').classList.toggle('hid',!(on&&w=='ck'));$('#panel').scrollTop=0;if(on&&w=='pal')palRender();if(on&&w=='hist')render();if(on&&w=='px')pxPage();if(on&&w=='img')imgPage();if(on&&w=='ck')ckRender()});
 clearTimeout(palT);if(on)document.body.classList.add('palw');else palT=setTimeout(()=>document.body.classList.remove('palw'),340);document.body.classList.toggle('palx',on);
 slideSet([$('#tabs')],on,()=>sd.classList.toggle('palm',on))}
-function cropEnter(){if(!bmp){uiAlert('請先開啟照片');return}if(slB)return;const sd=$('#side');tab='crop';focusPick=null;fqCA=null;sd.classList.remove('col');zm.z=1;zm.x=zm.y=0;
+var cropPrev='light';
+function cropEnter(){if(!bmp){uiAlert('請先開啟照片');return}if(slB)return;const sd=$('#side');cropPrev=tab=='crop'?cropPrev:tab;tab='crop';focusPick=null;fqCA=null;pend=null;maskPick=false;wbOff();hint('');sd.classList.remove('col','pc');zm.z=1;zm.x=zm.y=0;
 document.querySelector('header').classList.add('crm');cropUI();zApply();
-fadeSwap(()=>{wfClose();$('#p-fn').classList.add('hid');$('#p-crop').classList.remove('hid');panelsApply();$('#panel').scrollTop=0});
+fadeSwap(()=>{wfClose();['light','mask','ef','fn','pre'].forEach(t=>$('#p-'+t).classList.add('hid'));$('#p-crop').classList.remove('hid');panelsApply();$('#panel').scrollTop=0});
 slideSet([$('#tabs')],true,()=>sd.classList.add('palm'));render()}
-function cropExit(){if(slB)return;const sd=$('#side');tab='fn';cropLeave();zm.z=1;zm.x=zm.y=0;zApply();document.querySelector('header').classList.remove('crm');commit();
-fadeSwap(()=>{$('#p-crop').classList.add('hid');$('#p-fn').classList.remove('hid');panelsApply();$('#panel').scrollTop=0});
+function cropExit(){if(slB)return;const sd=$('#side');tab=cropPrev||'light';cropLeave();zm.z=1;zm.x=zm.y=0;zApply();document.querySelector('header').classList.remove('crm');commit();
+sd.classList.toggle('nochip',tab=='fn'||tab=='pre');chips();
+fadeSwap(()=>{$('#p-crop').classList.add('hid');['light','mask','ef','fn','pre'].forEach(t=>$('#p-'+t).classList.toggle('hid',t!=tab));panelsApply();$('#panel').scrollTop=0;if(tab=='pre')preShow()});
 slideSet([$('#tabs')],false,()=>sd.classList.remove('palm'));render()}
-$('#ftc').onclick=cropEnter;$('#crdone').onclick=cropExit;
+document.querySelector('#tabs button[data-t=crop]').onclick=cropEnter;$('#crdone').onclick=cropExit;
 $('#ftp').onclick=()=>palGo(true,'pal');$('#fpback').onclick=()=>palGo(false);
 function dzSync(){}
 
@@ -2013,7 +2055,7 @@ files.unshift({name:'project.json',data:new TextEncoder().encode(JSON.stringify(
 return zipMake(files)}
 $('#dl').onclick=async()=>{if(VX.on&&srcFile){if(srcFile.size>1.8e9){uiAlert('影片太大（超過 1.8 GB），無法打包成專案 ZIP。');return}if(srcFile.size>6e8&&!await uiConfirm('這支影片約 '+Math.round(srcFile.size/1048576)+' MB，打包專案需要大量記憶體，可能失敗或很慢。要繼續嗎？',{title:'影片較大',ok:'繼續'}))return}try{const fn=(dlName||'New_Project')+'.zip';if(await saveBlob(await buildProjBlob(),fn,'application/zip')){savedSig=sig();uiAlert('「'+fn+'」已儲存。','儲存成功')}}catch(err){uiAlert('無法建立專案：'+err.message)}};
 const num=(v,d,a,b)=>typeof v=='number'&&isFinite(v)?cl(v,a,b):d;
-function kfClean(a){return(Array.isArray(a)?a:[]).slice(0,600).map(q=>{const v={};if(q&&q.v&&typeof q.v=='object')for(const f in q.v)if(typeof q.v[f]=='number'&&isFinite(q.v[f]))v[f]=q.v[f];return{t:num(q&&q.t,0,0,1e6),v}}).sort((a,b)=>a.t-b.t)}
+function kfClean(a){return(Array.isArray(a)?a:[]).slice(0,600).map(q=>{const v={};if(q&&q.v&&typeof q.v=='object')for(const f in q.v)if(typeof q.v[f]=='number'&&isFinite(q.v[f]))v[f]=q.v[f];if(q&&q.v&&Array.isArray(q.v.pts))v.pts=polyCleanP(q.v.pts);return{t:num(q&&q.t,0,0,1e6),v}}).sort((a,b)=>a.t-b.t)}
 function skClean(s){if(!s||typeof s!='object')return undefined;const o={};let n=0;const pth=p=>Array.isArray(p)&&p.length>0&&p.length<9&&p.every(x=>typeof x=='string'||Number.isInteger(x)),nn=x=>typeof x=='number'&&isFinite(x)?x:0;
 for(const key in s){if(++n>300)break;const t=s[key];if(!t||!Array.isArray(t.kf))continue;
 const kf=t.kf.slice(0,600).map(q=>({t:num(q&&q.t,0,0,1e6),v:Array.isArray(q&&q.v)?q.v.slice(0,8).map(nn):nn(q&&q.v)})).sort((a,b)=>a.t-b.t),base={kf,fl:num(t.fl,0,0,100),fr:num(t.fr,0,0,100)};
@@ -2367,12 +2409,45 @@ $('#fnf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||
 function toLightTab(){const go=()=>{if(tab!='light'){const t=document.querySelector('#tabs button[data-t="light"]');t&&t.click()}};
 if(palPage){palGo(false);setTimeout(go,SLD+80)}else go()}
 /* ===== 多邊形遮罩（用筆刷同一套圖集）／全圖遮罩 ===== */
-var PSEL=new WeakMap(),polyLast=null;
+var PSEL=new WeakMap(),polyLast=null,PID=0;
 function polySel(c){const v=PSEL.get(c);return v==null?-1:v}
 function polySet(c,i){PSEL.set(c,i);polyUI(1,'poly');drawOv()}
-function polyClean(c,x){c.sm=x.sm?1:0;c.lk=x.lk===0?0:1;const h=a=>[num(a&&a[0],0,-2,2),num(a&&a[1],0,-2,2)];
- c.pts=(Array.isArray(x.pts)?x.pts:[]).slice(0,200).map(p=>{p=p||{};return{x:num(p.x,.5,-1,2),y:num(p.y,.5,-1,2),hl:h(p.hl),hr:h(p.hr),m:p.m?1:0}})}
-function polyAuto(c){const P=c.pts,n=P.length;P.forEach((p,i)=>{if(p.m)return;if(n<3){p.hl=[0,0];p.hr=[0,0];return}const a=P[(i+n-1)%n],b=P[(i+1)%n],dx=(b.x-a.x)/6,dy=(b.y-a.y)/6;p.hr=[dx,dy];p.hl=[-dx,-dy]})}
+function polyCleanP(a){const h=q=>[num(q&&q[0],0,-2,2),num(q&&q[1],0,-2,2)];
+ const out=(Array.isArray(a)?a:[]).slice(0,200).map(p=>{p=p||{};return{id:Number.isInteger(p.id)&&p.id>0?p.id:0,x:num(p.x,.5,-1,2),y:num(p.y,.5,-1,2),hl:h(p.hl),hr:h(p.hr),m:p.m?1:0}});
+ out.forEach(p=>{if(p.id>PID)PID=p.id});out.forEach(p=>{if(!p.id)p.id=++PID});return out}
+function polyClean(c,x){c.sm=x.sm?1:0;c.lk=x.lk===0?0:1;c.pts=polyCleanP(x.pts)}
+function polyAutoP(P){const n=P.length;P.forEach((p,i)=>{if(p.m)return;if(n<3){p.hl=[0,0];p.hr=[0,0];return}const a=P[(i+n-1)%n],b=P[(i+1)%n],dx=(b.x-a.x)/6,dy=(b.y-a.y)/6;p.hr=[dx,dy];p.hl=[-dx,-dy]})}
+function polyAuto(c){polyAutoP(c.pts)}
+/* 曲線／直線上的點、投影、在邊上插入頂點（貝茲曲線用 de Casteljau 分割，形狀不變） */
+function polyEval(a,b,t,sm){if(!sm)return[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t];const u=1-t,w0=u*u*u,w1=3*u*u*t,w2=3*u*t*t,w3=t*t*t;
+ return[w0*a.x+w1*(a.x+a.hr[0])+w2*(b.x+b.hl[0])+w3*b.x,w0*a.y+w1*(a.y+a.hr[1])+w2*(b.y+b.hl[1])+w3*b.y]}
+function polyProj(a,b,pt,sm){if(!sm){const dx=(b.x-a.x)*iw,dy=(b.y-a.y)*ih,l=dx*dx+dy*dy;return l?cl(((pt[0]-a.x)*iw*dx+(pt[1]-a.y)*ih*dy)/l,0,1):0}
+ const D=t=>{const e=polyEval(a,b,t,1);return Math.hypot((e[0]-pt[0])*iw,(e[1]-pt[1])*ih)};let bt=0,bd=1e18;
+ for(let k=0;k<=48;k++){const d=D(k/48);if(d<bd){bd=d;bt=k/48}}
+ let lo=Math.max(0,bt-1/48),hi=Math.min(1,bt+1/48);for(let k=0;k<14;k++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;if(D(m1)<D(m2))hi=m2;else lo=m1}return(lo+hi)/2}
+function polyInsert(P,i,t,sm,id){const n=P.length,a=P[i],b=P[(i+1)%n];let v;
+ if(sm){const L=(u,w)=>[u[0]+(w[0]-u[0])*t,u[1]+(w[1]-u[1])*t],p0=[a.x,a.y],p1=[a.x+a.hr[0],a.y+a.hr[1]],p2=[b.x+b.hl[0],b.y+b.hl[1]],p3=[b.x,b.y],q0=L(p0,p1),q1=L(p1,p2),q2=L(p2,p3),r0=L(q0,q1),r1=L(q1,q2),s=L(r0,r1);
+  a.hr=[q0[0]-a.x,q0[1]-a.y];b.hl=[q2[0]-b.x,q2[1]-b.y];a.m=1;b.m=1;
+  v={id:id||++PID,x:s[0],y:s[1],hl:[r0[0]-s[0],r0[1]-s[1]],hr:[r1[0]-s[0],r1[1]-s[1]],m:1}}
+ else v={id:id||++PID,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,hl:[0,0],hr:[0,0],m:0};
+ P.splice(i+1,0,v);return i+1}
+function polyEdgeNear(c,q0,qu){const z=zm.z||1,P=c.pts,n=P.length,pt=[qu.x,qu.y];let best=null,bd=16;
+ for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],t=polyProj(a,b,pt,c.sm),e=polyEval(a,b,t,c.sm),v=fromSrc({x:e[0],y:e[1]}),d=Math.hypot((q0.x-v.x)*ovW*z,(q0.y-v.y)*ovH*z);if(d<bd){bd=d;best={i,t,p:e}}}
+ return best}
+/* 動態：頂點有固定 id，所有關鍵影格頂點集合一致；新增頂點時，其他關鍵影格補在相鄰兩點連線（曲線）上最近的投影位置 */
+var PSIG=new WeakMap();
+function polyKfAdd(c,ni,pt){const id=c.pts[ni].id;
+ c.kf.forEach(k=>{const P=k.v.pts;if(!P||P.some(p=>p.id==id))return;
+  if(P.length<2)P.splice(Math.min(ni,P.length),0,{id,x:pt[0],y:pt[1],hl:[0,0],hr:[0,0],m:0});
+  else{const e=(ni-1+P.length)%P.length;polyInsert(P,e,polyProj(P[e],P[(e+1)%P.length],pt,c.sm),c.sm,id)}
+  polyAutoP(P)});
+ if(window.vkKfSet)vkKfSet(c)}
+function polyKfApply(c,a,b,u){const A=a.v&&a.v.pts;if(!A)return;let out;
+ if(!b||!(u>0))out=A.map(p=>({id:p.id,x:p.x,y:p.y,hl:p.hl.slice(),hr:p.hr.slice(),m:p.m}));
+ else{const mp=new Map(((b.v&&b.v.pts)||A).map(p=>[p.id,p])),f=(x,y)=>x+(y-x)*u;
+  out=A.map(p=>{const q=mp.get(p.id)||p;return{id:p.id,x:f(p.x,q.x),y:f(p.y,q.y),hl:[f(p.hl[0],q.hl[0]),f(p.hl[1],q.hl[1])],hr:[f(p.hr[0],q.hr[0]),f(p.hr[1],q.hr[1])],m:(p.m||q.m)?1:0}})}
+ polyAutoP(out);c.pts=out;const sg=JSON.stringify(out)+c.sm;
+ if(PSIG.get(c)!==sg){PSIG.set(c,sg);if(c.slot!=null&&bmp){polyPaint(c);refreshSlot(c)}}}
 function polyTrace(g,c,W,H){const P=c.pts,n=P.length;g.beginPath();g.moveTo(P[0].x*W,P[0].y*H);
  for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];
   if(c.sm)g.bezierCurveTo((a.x+a.hr[0])*W,(a.y+a.hr[1])*H,(b.x+b.hl[0])*W,(b.y+b.hl[1])*H,b.x*W,b.y*H);else g.lineTo(b.x*W,b.y*H)}
@@ -2384,18 +2459,24 @@ function polyHit(c,q0){const z=zm.z||1;let best=null,bd=24;
   if(c.sm)['hl','hr'].forEach(k=>{if(Math.hypot(p[k][0]*iw,p[k][1]*ih)<1)return;const h=fromSrc({x:p.x+p[k][0],y:p.y+p[k][1]}),dd=Math.hypot((q0.x-h.x)*ovW*z,(q0.y-h.y)*ovH*z);if(dd<bd){bd=dd;best={i,t:k}}})});
  return best}
 function polyDown(q0,qu){const c=ac(),h=polyHit(c,q0),now=performance.now(),snap=JSON.stringify(c),last=polyLast;
+ if(c.an&&VX.el&&!VX.el.paused)VX.el.pause();
  if(h){polyLast={i:h.i,t:now,c};
   if(h.t=='v'&&last&&last.c===c&&last.i==h.i&&now-last.t<350){polyDel(c,h.i);return}
   const p=c.pts[h.i],b=h.t=='v'?[p.x,p.y]:[p.x+p[h.t][0],p.y+p[h.t][1]];
   polySet(c,h.i);drag={k:'poly',c,i:h.i,t:h.t,ox:b[0]-qu.x,oy:b[1]-qu.y,snap};return}
- c.pts.push({x:cl(qu.x,0,1),y:cl(qu.y,0,1),hl:[0,0],hr:[0,0],m:0});const i=c.pts.length-1;polyLast={i,t:now,c};
- polyAuto(c);polyRefresh(c);polySet(c,i);drag={k:'poly',c,i,t:'v',ox:0,oy:0,snap}}
+ const eg=c.pts.length>=3?polyEdgeNear(c,q0,qu):null;let ni,pt;
+ if(eg){ni=polyInsert(c.pts,eg.i,eg.t,c.sm);pt=eg.p}
+ else{pt=[cl(qu.x,0,1),cl(qu.y,0,1)];c.pts.push({id:++PID,x:pt[0],y:pt[1],hl:[0,0],hr:[0,0],m:0});ni=c.pts.length-1}
+ polyAuto(c);polyLast={i:ni,t:now,c};if(c.an)polyKfAdd(c,ni,pt);polyRefresh(c);polySet(c,ni);
+ drag={k:'poly',c,i:ni,t:'v',ox:pt[0]-qu.x,oy:pt[1]-qu.y,snap}}
 function polyMove(d,qu){const c=d.c,p=c.pts[d.i];if(!p)return;const x=qu.x+d.ox,y=qu.y+d.oy;
  if(d.t=='v'){p.x=cl(x,0,1);p.y=cl(y,0,1);polyAuto(c)}
  else{const o=d.t=='hl'?'hr':'hl',a=p[d.t]=[cl(x,-1,2)-p.x,cl(y,-1,2)-p.y];p.m=1;
   if(c.lk){const b=p[o],la=Math.hypot(a[0]*iw,a[1]*ih),lb=Math.hypot(b[0]*iw,b[1]*ih);if(la>1e-6){const k=(lb||la)/la;p[o]=[-a[0]*k,-a[1]*k]}}}
  polyRefresh(c);drawOv()}
-function polyDel(c,i){c.pts.splice(i,1);PSEL.delete(c);polyAuto(c);polyRefresh(c);drawOv();polyUI(1,'poly');commit()}
+function polyDel(c,i){const id=c.pts[i].id;if(c.an&&VX.el&&!VX.el.paused)VX.el.pause();c.pts.splice(i,1);
+ if(c.an)c.kf.forEach(k=>{if(k.v.pts){k.v.pts=k.v.pts.filter(p=>p.id!=id);polyAutoP(k.v.pts)}});
+ PSEL.delete(c);polyAuto(c);polyRefresh(c);drawOv();polyUI(1,'poly');commit()}
 function polyOv(c){const W=ovW,H=ovH,k=1/(zm.z||1),P=c.pts,n=P.length,V=P.map(p=>fromSrc({x:p.x,y:p.y})),sel=polySel(c),X=q=>(q.x*W).toFixed(2),Y=q=>(q.y*H).toFixed(2);let sh='',o='';
  if(n>=2){let d='M'+X(V[0])+' '+Y(V[0]);const sg=n>=3?n:n-1;
   for(let i=0;i<sg;i++){const a=P[i],b=P[(i+1)%n],vb=V[(i+1)%n];
@@ -2414,9 +2495,9 @@ function polyUI(m,ty){$('#minv').classList.toggle('hid',!!m&&ty=='full');const c
 $('#pmS').onclick=()=>{const c=ac();if(c.type!='poly'||!c.sm)return;c.sm=0;polyRefresh(c);polyUI(1,'poly');drawOv();commit()};
 $('#pmB').onclick=()=>{const c=ac();if(c.type!='poly'||c.sm)return;c.sm=1;polyAuto(c);polyRefresh(c);polyUI(1,'poly');drawOv();commit()};
 $('#pmlkc').onchange=e=>{const c=ac();if(c.type=='poly'){c.lk=e.target.checked?1:0;commit()}};
-$('#pmauto').onclick=()=>{const c=ac();if(c.type!='poly')return;c.pts.forEach(p=>p.m=0);polyAuto(c);polyRefresh(c);drawOv();commit()};
+$('#pmauto').onclick=()=>{const c=ac();if(c.type!='poly')return;c.pts.forEach(p=>p.m=0);polyAuto(c);if(c.an)c.kf.forEach(k=>{if(k.v.pts){k.v.pts.forEach(p=>p.m=0);polyAutoP(k.v.pts)}});polyRefresh(c);drawOv();commit()};
 $('#pmdel').onclick=()=>{const c=ac(),k=polySel(c);if(c.type=='poly'&&k>=0&&k<c.pts.length)polyDel(c,k)};
-$('#pmclr').onclick=()=>{const c=ac();if(c.type!='poly'||!c.pts.length)return;c.pts=[];PSEL.delete(c);polyRefresh(c);polyUI(1,'poly');drawOv();commit()};
+$('#pmclr').onclick=()=>{const c=ac();if(c.type!='poly'||!c.pts.length)return;c.pts=[];if(c.an)c.kf.forEach(k=>k.v.pts=[]);PSEL.delete(c);polyRefresh(c);polyUI(1,'poly');drawOv();commit()};
 /* 兩指同時按在多邊形邊上：整體移動／縮放／旋轉 */
 function polyCli(q){const r=stage.getBoundingClientRect(),v=toSrc({x:(q.x-r.left)/r.width,y:(q.y-r.top)/r.height});return{x:v.x*iw,y:v.y*ih}}
 function polyEdgeDist(c,q){const r=stage.getBoundingClientRect(),P=c.pts,n=P.length,V=P.map(p=>fromSrc({x:p.x,y:p.y})),px=v=>[r.left+v.x*r.width,r.top+v.y*r.height];let best=1e9;
@@ -2432,8 +2513,23 @@ function polyPinStart(a,b){if(tab!='mask'||cur<1||!bmp||cL().ci<0)return null;co
 function polyPinMove(g,a,b){const c=g.c,A=polyCli(a),B=polyCli(b),v0x=g.B.x-g.A.x,v0y=g.B.y-g.A.y,v1x=B.x-A.x,v1y=B.y-A.y,l0=Math.hypot(v0x,v0y),l1=Math.hypot(v1x,v1y);if(l0<1e-6||l1<1e-6)return;
  const s=cl(l1/l0,.05,20),th=Math.atan2(v1y,v1x)-Math.atan2(v0y,v0x),co=Math.cos(th)*s,si=Math.sin(th)*s,m0x=(g.A.x+g.B.x)/2,m0y=(g.A.y+g.B.y)/2,m1x=(A.x+B.x)/2,m1y=(A.y+B.y)/2;
  const tr=h=>[(co*h[0]*iw-si*h[1]*ih)/iw,(si*h[0]*iw+co*h[1]*ih)/ih];
- c.pts=g.base.map(p=>{const x=p.x*iw-m0x,y=p.y*ih-m0y;return{x:cl((m1x+co*x-si*y)/iw,-1,2),y:cl((m1y+si*x+co*y)/ih,-1,2),hl:tr(p.hl),hr:tr(p.hr),m:p.m}});
+ c.pts=g.base.map(p=>{const x=p.x*iw-m0x,y=p.y*ih-m0y;return{id:p.id,x:cl((m1x+co*x-si*y)/iw,-1,2),y:cl((m1y+si*x+co*y)/ih,-1,2),hl:tr(p.hl),hr:tr(p.hr),m:p.m}});
+ if(c.an&&window.vkKfSet){if(VX.el&&!VX.el.paused)VX.el.pause();vkKfSet(c)}
  polyRefresh(c);drawOv()}
+/* 圖片空間：計算生成／移除深度圖與法線圖 */
+var imgBusy=0;
+{const ip0=imgPage;imgPage=function(){ip0();const b=!bmp||imgBusy;$('#figen').disabled=b;$('#fngen').disabled=b;$('#fidel').disabled=!DG.file||imgBusy;$('#fndel').disabled=!DG.nfile||imgBusy}}
+async function imgGen(kind){if(!bmp){uiAlert('請先開啟照片');return}if(imgBusy)return;const t=DG.tok;imgBusy=1;imgPage();
+ try{const r=await depthAsk(kind=='n'?'n':undefined);if(r==null)return;
+  if(kind=='n'){const o=await normalGenerate(r);if(t===DG.tok)await normalReplace(o.f,o.src)}
+  else{const f=await depthGenerate(dsRes(r));if(t===DG.tok)await depthReplace(f)}}
+ catch(err){if(!(err&&err.cx))uiAlert('無法生成'+(kind=='n'?'法線圖':'深度圖')+'：'+err.message)}
+ finally{imgBusy=0;imgPage()}}
+$('#figen').onclick=()=>imgGen('d');$('#fngen').onclick=()=>imgGen('n');
+$('#fidel').onclick=async()=>{if(!DG.file||imgBusy)return;if(!await uiConfirm('移除目前的深度圖？使用這張深度圖的效果會暫時失效，可以用復原找回。',{title:'移除深度圖',ok:'移除'}))return;
+ mods.forEach(m=>{if(DM.has(m.id)||m.dv){delDepth(m);m.dv=0}});DG.file=null;DG.tDepth='';modRender();render();imgPage();commit()};
+$('#fndel').onclick=async()=>{if(!DG.nfile||imgBusy)return;if(!await uiConfirm('移除目前的法線圖？使用這張法線圖的效果會暫時失效，可以用復原找回。',{title:'移除法線圖',ok:'移除'}))return;
+ mods.forEach(m=>{if(NT.has(m.id)||m.nv){delNormal(m);m.nv=0}});DG.nfile=null;DG.nsrc='';DG.tNormal='';modRender();render();imgPage();commit()};
 try{localStorage.removeItem(KEY)}catch(e){}
 resetHist();chips();syncAll();btns();syncFx();
 $('#side').classList.add(matchMedia('(min-width:800px)').matches?'dcol':'col');
@@ -2827,7 +2923,7 @@ kfEl.innerHTML='<label class="sw"><span>動態（關鍵影格）</span><input ty
 $('#minv').parentElement.after(kfEl);
 let vkLast='';
 const vkC=()=>{if(!VX.on||cur<1||!L[cur]||L[cur].ci<0)return null;const c=ac();return KF[c.type]?c:null},vkTol=()=>.5/(VX.fps||30),vkAt=c=>c.kf.findIndex(k=>Math.abs(k.t-VX.t)<vkTol());
-function vkSet(c){const v={};KF[c.type].forEach(f=>v[f]=c[f]);const i=vkAt(c);if(i>=0){c.kf[i].v=v;c.kf[i].t=VX.t}else{c.kf.push({t:VX.t,v});c.kf.sort((a,b)=>a.t-b.t)}vkDia()}
+function vkSet(c){const v={};KF[c.type].forEach(f=>v[f]=c[f]);if(c.type=='poly')v.pts=JSON.parse(JSON.stringify(c.pts));const i=vkAt(c);if(i>=0){c.kf[i].v=v;c.kf[i].t=VX.t}else{c.kf.push({t:VX.t,v});c.kf.sort((a,b)=>a.t-b.t)}vkDia()}
 function vkCur(){const c=vkC();if(!c||!c.an)return;const has=vkAt(c)>=0,pv=c.kf.some(k=>k.t<VX.t-vkTol()),nx=c.kf.some(k=>k.t>VX.t+vkTol()),key=[has,pv,nx,c.kf.length].join();if(key===vkLast)return;vkLast=key;
  $('#mkfdel').disabled=!has;$('#mkfall').disabled=!c.kf.length;$('#mkfprev').disabled=!pv;$('#mkfnext').disabled=!nx;[...$('#vkd').children].forEach((e,i)=>e.classList.toggle('cur',!!c.kf[i]&&Math.abs(c.kf[i].t-VX.t)<vkTol()))}
 function vkDia(){const d=$('#vkd'),c=vkC();d.innerHTML='';if(c&&c.an)c.kf.forEach(k=>{const i=document.createElement('i');i.style.left=cl(k.t/VX.dur,0,1)*100+'%';d.appendChild(i)});
@@ -2911,8 +3007,8 @@ finally{EXP16=0;if(px)useBmp(BP,1);bf0(gl.FRAMEBUFFER,null);draw(false);ov.style
 if(msg)uiAlert(msg);else if(done)uiAlert(done,'儲存成功')}})();
 </script>
 <script>
-window.hdrUI=function(){const c=$('#hdrsw');if(c)c.checked=!!HDR};
-$('#hdrsw').onchange=e=>{if(e.target.checked&&!GF){e.target.checked=false;uiAlert('這個瀏覽器不支援浮點渲染，無法使用 HDR 模式');return}HDR=e.target.checked?1:0;render()};
+window.hdrUI=function(){const b=$('#fthdr');if(b){b.classList.toggle('on',!!HDR);b.setAttribute('aria-pressed',!!HDR)}};
+$('#fthdr').onclick=()=>{if(!HDR&&!GF){uiAlert('這個瀏覽器不支援浮點渲染，無法使用 HDR 模式');return}HDR=HDR?0:1;hdrUI();render()};
 </script>
 <style>
 #p-pre{padding-bottom:12px}
@@ -3174,19 +3270,24 @@ for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=sx+dx,y=sy+dy;let er=
 function ratio(R,I,sh,aw,ah){const a=[];for(let y=4;y<ah-4;y+=2)for(let x=4;x<aw-4;x+=2){const X=x+sh[0],Y=y+sh[1];if(X<0||Y<0||X>=aw||Y>=ah)continue;const gr=R.g[y*aw+x],gi=I.g[Y*aw+X];if(gr<24||gr>232||gi<24||gi>232)continue;a.push(I.l[Y*aw+X]/Math.max(R.l[y*aw+x],1e-5))}
 if(a.length<300)return I.m/Math.max(R.m,1e-6);a.sort((u,v)=>u-v);return a[a.length>>1]}
 const stat=t=>{const e=$('#hms');if(e)e.textContent=t},tick=()=>new Promise(r=>setTimeout(r,16));
-function pick(){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.style.display='none';document.body.appendChild(i);let done=0;i.onchange=()=>{done=1;res([...i.files]);i.remove()};i.addEventListener('cancel',()=>{if(!done){res(null);i.remove()}});i.click()})}
+function pick(){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.style.display='none';document.body.appendChild(i);let done=0;
+const fin=v=>{if(done)return;done=1;res(v);setTimeout(()=>i.remove(),1500)};
+i.onchange=()=>fin([...i.files]);i.addEventListener('cancel',()=>fin(null));i.click()})}
 function ui(){let d=$('#hmg');if(!d){d=document.createElement('div');d.id='hmg';d.innerHTML='<div id="hmc" role="dialog" aria-modal="true"><div id="hmh"><b>HDR 合併</b><button id="hmx" aria-label="關閉">✕</button></div><div id="hml"><canvas id="hmp" width="4" height="3"></canvas><p class="note" id="hms">準備中…</p><div id="hmo"></div></div><div id="hmf"><button id="hmhdr" disabled>輸出 HDR（.hdr）</button><button id="hmsdr" class="pri" disabled>開啟編輯（SDR）</button></div></div>';document.body.appendChild(d);
 $('#hmx').onclick=close;$('#hmhdr').onclick=saveHDR;$('#hmsdr').onclick=saveSDR}
 $('#hmo').innerHTML='';$('#hmhdr').disabled=$('#hmsdr').disabled=true;d.classList.add('on')}
 function close(){const S=HM;HM=null;if(S){[S.A,S.B,S.G,S.BS,S.F,S.SM].forEach(del);S.T.forEach(t=>gl.deleteTexture(t))}
 gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);if(typeof tex!='undefined'&&tex)gl.bindTexture(gl.TEXTURE_2D,tex);
 if(window.gpuTrim)gpuTrim();$('#hmg')&&$('#hmg').classList.remove('on');if(bmp)render()}
-async function start(){const f32=!!gl.getExtension('EXT_color_buffer_float');if(!GF||(!f32&&!gl.getExtension('EXT_color_buffer_half_float'))){uiAlert('這個裝置不支援浮點渲染，無法使用 HDR 合併');return}
-const fs=await pick();if(!fs)return;if(fs.length<2||fs.length>9){uiAlert('請選擇 2～9 張不同曝光的照片');return}
+async function start(){try{const f32=!!gl.getExtension('EXT_color_buffer_float');if(!GF||(!f32&&!gl.getExtension('EXT_color_buffer_half_float'))){uiAlert('這個裝置不支援浮點渲染，無法使用 HDR 合併');return}
+const fs=await pick();if(!fs)return;if(fs.length<2||fs.length>9){uiAlert('請選擇 2～9 張不同曝光的照片（目前收到 '+fs.length+' 張）');return}
 init();ui();HM={n:fs.length,T:[],opt:{align:1,ghost:1,gs:60,ev:0,wp:60,bc:25,lc:30,sat:100},name:(fs[0].name||'HDR').replace(/\.[^.]+$/,'')};
+stat('收到 '+fs.length+' 張照片，開始讀取…');
 try{await load(fs,f32);buildUI();redo(true)}catch(e){console.error(e);stat('失敗：'+(e&&e.message||e))}}
+catch(e){console.error(e);uiAlert('HDR 合併無法啟動：'+(e&&e.message||e))}}
 async function load(fs,f32){const S=HM,info=[],coarse=matchMedia('(pointer:coarse)').matches,maxP=coarse?4e6:8e6;let aw=0,ah=0;
-for(let i=0;i<fs.length;i++){stat('讀取第 '+(i+1)+' / '+fs.length+' 張…');await tick();const b=await createImageBitmap(fs[i],{imageOrientation:'from-image'});
+for(let i=0;i<fs.length;i++){stat('讀取第 '+(i+1)+' / '+fs.length+' 張…');await tick();let ff=fs[i];try{ff=new File([await ff.arrayBuffer()],ff.name||('hdr'+i),{type:ff.type||'image/jpeg'})}catch(e){throw new Error('讀不到第 '+(i+1)+' 張照片：'+(e&&e.message||e))}
+let b;try{b=await createImageBitmap(ff,{imageOrientation:'from-image'})}catch(e){throw new Error('第 '+(i+1)+' 張無法解碼（可能是 HEIC 等不支援的格式）')}
 if(!i){const s=Math.min(1,Math.sqrt(maxP/(b.width*b.height)),4096/Math.max(b.width,b.height));S.w=Math.max(2,Math.round(b.width*s));S.h=Math.max(2,Math.round(b.height*s));S.ar=b.width/b.height;const k=512/Math.max(S.w,S.h);aw=Math.max(8,Math.round(S.w*k));ah=Math.max(8,Math.round(S.h*k));S.aw=aw;S.ah=ah;{const k2=Math.min(1,1536/Math.max(S.w,S.h));S.lw=Math.max(8,Math.round(S.w*k2));S.lh=Math.max(8,Math.round(S.h*k2))}}
 if(Math.abs(b.width/b.height/S.ar-1)>.02){b.close();throw new Error('第 '+(i+1)+' 張的長寬比與第一張不同')}
 const nb=await createImageBitmap(b,{resizeWidth:S.w,resizeHeight:S.h,resizeQuality:'high'});b.close();
