@@ -2020,9 +2020,9 @@ while(sw>tw){const nw=Math.max(tw,Math.ceil(sw/2)),nh=nw==tw?th:Math.max(th,Math
 if(t=='png'&&!VX.on&&srcAlpha()){try{cv=alphaComp(cv)}catch(e){console.warn(e)}}cv.toBlob(bl=>{o.style.display='none';if(px)useBmp(BP,1);draw(false);if(!bl){uiAlert('輸出失敗，可能是圖片太大，請試著降低解析度。');return}{const fn=(dlName||'New_Project')+(t=='png'?'.png':'.jpg');saveBlob(bl,fn,'image/'+t).then(ok=>{if(ok){savedSig=sig();uiAlert('「'+fn+'」已儲存。','儲存成功')}})}},'image/'+t,.92)},50)};
 
 // 下載對話框
-{const d=document.createElement('div');d.id='dlg';d.innerHTML='<div id="dlgc" role="dialog" aria-modal="true" aria-label="下載"><div id="dlgh"><b>下載</b><button id="dlgx" aria-label="關閉">✕</button></div><div id="dlgl"><div class="dlr"><span>檔名（不含副檔名）</span><input id="dlname" type="text" value="New_Project" maxlength="80" autocomplete="off" spellcheck="false"></div><div class="dlr"><span>檔案格式</span><select id="dlfmt"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="png16">PNG 16-bit（Log 建議）</option><option value="project">專案（.project，含照片與設定）</option><option value="preset">預設集（.preset，只含調整參數）</option></select></div><div class="dlr hid" id="dlpr"><span>預設集名稱（留空則導入時使用檔名）</span><input id="dlpn" type="text" value="" maxlength="30" autocomplete="off" spellcheck="false" placeholder="例如：暖色人像"></div><div class="dlr" id="dlsr"><span>解析度</span><select id="dlres"><option value="1">1.0x</option><option value="0.75">0.75x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select><p class="note" id="dlsz" style="margin:2px 0 0"></p></div></div><div id="dlgf"><button id="dlgo" class="pri">下載</button></div></div>';document.body.appendChild(d);
+{const d=document.createElement('div');d.id='dlg';d.innerHTML='<div id="dlgc" role="dialog" aria-modal="true" aria-label="下載"><div id="dlgh"><b>下載</b><button id="dlgx" aria-label="關閉">✕</button></div><div id="dlgl"><div class="dlr"><span>檔名（不含副檔名）</span><input id="dlname" type="text" value="New_Project" maxlength="80" autocomplete="off" spellcheck="false"></div><div class="dlr"><span>檔案格式</span><select id="dlfmt"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="png16">PNG 16-bit（Log 建議）</option><option value="project">專案（.project，含照片與設定）</option><option value="preset">預設集（.preset，只含調整參數）</option></select></div><div class="dlr hid" id="dlpr"><span>預設集名稱（留空則導入時使用檔名）</span><input id="dlpn" type="text" value="" maxlength="30" autocomplete="off" spellcheck="false" placeholder="例如：暖色人像"></div><label class="sw hid" id="dlpm"><span>記錄遮罩（套用時會取代目前的遮罩圖層）</span><input type="checkbox" id="dlpmc"></label><div class="dlr" id="dlsr"><span>解析度</span><select id="dlres"><option value="1">1.0x</option><option value="0.75">0.75x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select><p class="note" id="dlsz" style="margin:2px 0 0"></p></div></div><div id="dlgf"><button id="dlgo" class="pri">下載</button></div></div>';document.body.appendChild(d);
 const dims=()=>{const sc=+$('#dlres').value*vhsS(mods),geo=bmp&&!cropIdent(),pk=bmp?FW/iw:1,pl=bmp?FH/ih:1,W=bmp?(geo?Math.max(2,Math.round(crop.hw*2*pk)):Math.round(iw*pk)):0,H=bmp?(geo?Math.max(2,Math.round(crop.hh*2*pl)):Math.round(ih*pl)):0;return bmp?`輸出尺寸：${Math.max(1,Math.round(W*sc))} × ${Math.max(1,Math.round(H*sc))} px`:'開啟照片後才能輸出圖片'};
-const sync=()=>{const p=['project','preset','png16'].includes($('#dlfmt').value);$('#dlsr').classList.toggle('hid',p);$('#dlpr').classList.toggle('hid',$('#dlfmt').value!='preset');$('#dlsz').textContent=dims()};
+const sync=()=>{const p=['project','preset','png16'].includes($('#dlfmt').value);$('#dlsr').classList.toggle('hid',p);$('#dlpr').classList.toggle('hid',$('#dlfmt').value!='preset');$('#dlpm').classList.toggle('hid',$('#dlfmt').value!='preset');$('#dlsz').textContent=dims()};
 $('#dlb').onclick=()=>{if(window.dlLast!==srcFile){window.dlLast=srcFile;$('#dlfmt').value=VX.on?'mp4':'png';$('#dlres').value='1';$('#dlfmt').dispatchEvent(new Event('change'));$('#dlres').dispatchEvent(new Event('change'))}sync();$('#dlg').classList.add('on')};
 $('#dlgx').onclick=()=>$('#dlg').classList.remove('on');
 $('#dlfmt').addEventListener('change',sync);$('#dlres').addEventListener('change',sync);
@@ -2253,12 +2253,12 @@ $('#pxb').onclick=()=>{if(!BP)return;proxyOn=!proxyOn;useBmp(proxyOn?BP:BF);pxUI
 // ---- 預設集（Preset）：只存滑桿／選項調整，不含照片、遮罩、需深度圖的效果 ----
 const PRE_T=['r2l','cst','glare','vig','ca','grain','lim','ramp','cmatch','vhs','clarity','sharp','lut','dehaze','haze'];
 const preOk=m=>PRE_T.includes(m.type)&&!needsD(m)&&!needsN(m),preOkX=x=>!!x&&PRE_T.includes(x.type)&&!((x.type=='dehaze'||x.type=='haze')&&x.dm==1)&&!(x.type=='ramp'&&x.src>=2);
-async function dlPreset(){try{const g=cp(L[0]);
+async function dlPreset(){try{const g=cp(L[0]),wm=!!($('#dlpmc')&&$('#dlpmc').checked),lay=wm?L.slice(1).map(l=>{const o=cp(l);delete o.ci;return o}):null;
 const glob={p:g.p,hsl:g.hsl,hx:g.hx,cgb:g.cgb,cgr:g.cgr,cg:g.cg,cv:g.cv},files=[],pm=[];
-for(const m of mods){if(!preOk(m))continue;const o=cp(m);delete o.id;delete o.open;o.mkOn=0;o.mk=0;
+for(const m of mods){if(!preOk(m))continue;const o=cp(m);delete o.id;delete o.open;if(!wm){o.mkOn=0;o.mk=0}
 if(m.type=='lut'){o.lv=0;const lf=LF.get(m.id);if(lf){o.lf='lut_'+pm.length+'.cube';files.push({name:o.lf,data:new Uint8Array(await lf.arrayBuffer())})}}
 pm.push(o)}
-const proj={app:'lr5',kind:'preset',version:1,name:($('#dlpn').value||'').trim().slice(0,30),global:glob,mods:pm};
+const proj={app:'lr5',kind:'preset',version:1,name:($('#dlpn').value||'').trim().slice(0,30),global:glob,mods:pm,...(wm?{masks:1,layers:lay}:{})};
 files.unshift({name:'preset.json',data:new TextEncoder().encode(JSON.stringify(proj,null,1))});
 const fn=(dlName||'New_Project')+'.preset';
 if(await saveBlob(zipMake(files).slice(0,undefined,'application/octet-stream'),fn,'application/octet-stream'))uiAlert('「'+fn+'」已儲存。','儲存成功')}catch(err){uiAlert('無法建立預設集：'+err.message)}}
@@ -3147,7 +3147,7 @@ function preLutEntry(txt){const ln=txt.split(/\r?\n/);let N=0,lo=[0,0,0],hi=[1,1
  const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE10);gl.bindTexture(gl.TEXTURE_3D,tx);gl.texImage3D(gl.TEXTURE_3D,0,gl.RGB32F,N,N,N,0,gl.RGB,gl.FLOAT,new Float32Array(d));
  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R].forEach(k=>gl.texParameteri(gl.TEXTURE_3D,k,gl.CLAMP_TO_EDGE));gl.activeTexture(gl.TEXTURE0);
  return{tx,N,lo,hi,name:''}}
-function preBuild(d){const g=clean(d.global,0);g.name=L[0].name;const ms=[],lr=[];
+function preBuild(d){const g=clean(d.global,0);g.name=L[0].name;const ms=[],lr=[],lay=(d.masks&&Array.isArray(d.layers))?d.layers.slice(0,199).map((x,i)=>clean(x||{},i+1)):null;
  (Array.isArray(d.mods)?d.mods:[]).slice(0,40).forEach(x=>{if(!preOkX(x))return;const m=newMod(x.type),df=MD[x.type]();
   Object.keys(df).forEach(k=>{if(k!='A'&&k!='lights'&&k!='stops')m[k]=num(x[k],df[k],-100,360)});
   if(m.mode!==undefined)m.mode=Math.round(cl(m.mode,0,5));if(m.kind!==undefined)m.kind=Math.round(cl(m.kind,0,3));
@@ -3156,11 +3156,11 @@ function preBuild(d){const g=clean(d.global,0);g.name=L[0].name;const ms=[],lr=[
   if(x.type=='dehaze'||x.type=='haze')m.dm=0;
   if(x.type=='vhs')vhsStr(m,x);
   if(x.type=='cmatch'){m.cs=csClean(x.cs);m.ct=(typeof x.ct=='string'&&x.ct.startsWith('data:image/')&&x.ct.length<200000)?x.ct:''}
-  if(typeof x.name=='string'&&x.name)m.name=x.name.slice(0,20);m.inv=x.inv?1:0;m.on=x.on===0?0:1;m.fix=(x.fix||x.pre)?1:0;m.at=x.fix?num(x.at,0,0,200):0;ms.push(m)});
- return{g,ms,lr}}
-async function preApplyItem(it){const{g,ms,lr}=preBuild(it.d);
+  if(typeof x.name=='string'&&x.name)m.name=x.name.slice(0,20);m.inv=x.inv?1:0;m.on=x.on===0?0:1;m.fix=(x.fix||x.pre)?1:0;m.at=x.fix?num(x.at,0,0,200):0;if(lay){m.mkOn=x.mkOn?1:0;m.mk=num(x.mk,0,0,1e9)}ms.push(m)});
+ return{g,ms,lr,lay}}
+async function preApplyItem(it){const{g,ms,lr,lay}=preBuild(it.d);
  for(const[m,nm]of lr){const b=it.files&&it.files[nm];if(!b)continue;try{await loadLut(new File([b],nm),m)}catch(e){console.warn(e);uiAlert('預設集內的 LUT 無法載入：'+e.message)}}
- L[0]=g;for(let i=mods.length-1;i>=0;i--)if(preOk(mods[i])){delDepth(mods[i]);delNormal(mods[i]);mods.splice(i,1)}
+ if(lay){L=[g,...lay];uidFix();cur=0;band=0;pend=null;rebuildBrush()}else L[0]=g;for(let i=mods.length-1;i>=0;i--)if(preOk(mods[i])){delDepth(mods[i]);delNormal(mods[i]);mods.splice(i,1)}
  ms.forEach(m=>mods.push(m));modRender();syncAll();drawOv();render();commit()}
 window.preApplyItem=preApplyItem;
 async function preLoad(){if(!window.caches)return[];const c=await caches.open(GAL_CN),out=[];
@@ -3197,14 +3197,14 @@ async function preApply(it){if(!bmp){uiAlert('請先開啟照片，再套用預�
 async function preGen(items,tok){if(!bmp||VX.on||!items.length)return null;let sb;
  try{const src=BF||bmp,s=Math.min(1,256/Math.max(src.width,src.height));sb=await createImageBitmap(src,{resizeWidth:Math.max(1,Math.round(src.width*s)),resizeHeight:Math.max(1,Math.round(src.height*s)),resizeQuality:'high'})}catch(e){return null}
  if(tok!==preTok||tab!='pre'){sb.close();return null}
- const o=bmp,sv={g:L[0],ms:mods.slice(),mid:mid},gc=$('#gl'),res={},tt=[];
+ const o=bmp,sv={L,g:L[0],ms:mods.slice(),mid:mid},gc=$('#gl'),res={},tt=[];
  items.forEach(it=>{it.lt={};(Array.isArray(it.d.mods)?it.d.mods:[]).forEach(x=>{if(x&&x.type=='lut'&&typeof x.lf=='string'&&it.files&&it.files[x.lf]&&!it.lt[x.lf]){try{const e=preLutEntry(new TextDecoder().decode(it.files[x.lf]));it.lt[x.lf]=e;tt.push(e.tx)}catch(err){console.warn(err)}}})});
  try{useBmp(sb,1);
-  for(const it of items){let lr=[];try{const b=preBuild(it.d);lr=b.lr;L[0]=b.g;mods.splice(0,mods.length,...sv.ms.filter(m=>!preOk(m)),...b.ms);
+  for(const it of items){let lr=[];try{const b=preBuild(it.d);lr=b.lr;if(b.lay){L=[b.g,...b.lay];uidFix();rebuildBrush()}else{if(L!==sv.L){L=sv.L;rebuildBrush()}L[0]=b.g}mods.splice(0,mods.length,...sv.ms.filter(m=>!preOk(m)),...b.ms);
    lr.forEach(([m,nm])=>{const e=it.lt[nm];if(e)LT.set(m.id,e)});draw(true);
    const cv=document.createElement('canvas');cv.width=cv.height=144;const x=cv.getContext('2d'),k=Math.max(144/gc.width,144/gc.height),w=gc.width*k,h=gc.height*k;
    x.drawImage(gc,(144-w)/2,(144-h)/2,w,h);res[it.id]=cv.toDataURL('image/jpeg',.82)}catch(e){console.warn('preset thumb',e)}finally{lr.forEach(([m])=>LT.delete(m.id))}}}
- finally{L[0]=sv.g;mods.splice(0,mods.length,...sv.ms);mid=sv.mid;useBmp(o,1);sb.close();tt.forEach(t=>gl.deleteTexture(t));render()}
+ finally{const nM=L!==sv.L;if(nM)L=sv.L;L[0]=sv.g;mods.splice(0,mods.length,...sv.ms);mid=sv.mid;useBmp(o,1);if(nM)rebuildBrush();sb.close();tt.forEach(t=>gl.deleteTexture(t));render()}
  return res}
 window.preShow=async function(keep){const tok=++preTok;if(preSrc!==srcFile){preTh={};preSrc=srcFile}
  let items;try{items=await preLoad()}catch(e){items=[]}if(tok!==preTok||tab!='pre')return;preGrid(items);
@@ -3554,6 +3554,55 @@ wrap.addEventListener('pointerup',e=>{if(!g||!g.ids.has(e.pointerId))return;g.id
  zm.z=t.z;zm.x=t.x;zm.y=t.y;zApply();
  if(hi>0){go(-1);hint('復原');setTimeout(()=>hint(''),700)}});
 })();
+</script>
+
+<script>
+/* ===== 返回鍵：先收起工具欄 → 再回到檔案 gallery → 最後才離開網頁 =====
+   做法：編輯時預先佈好幾筆「哨兵」歷史記錄（只在有使用者操作時才推入，Chrome 才不會在返回時略過它們），
+   每按一次返回消耗一筆，不需要在返回事件裡重新推入。 */
+(function(){
+const N=4;let pos=(history.state&&history.state.lr)||0,skip=0;
+const act=()=>!navigator.userActivation||navigator.userActivation.isActive;
+function top(){if(!act())return;while(pos<N){try{pos++;history.pushState({lr:pos},'')}catch(e){pos--;break}}}
+const on=id=>{const e=document.querySelector(id);return !!e&&e.classList.contains('on')};
+const inGal=()=>document.querySelector('#gal.hid')===null;
+function consume(){
+ if(on('#uid')){uiDone(false);return 1}
+ if(on('#dsq')){$('#dsqno').click();return 1}
+ if(on('#mdl')){$('#mdlx').click();return 1}
+ if(on('#dlg')){$('#dlgx').click();return 1}
+ if(on('#wrn')){$('#wrnx').click();return 1}
+ if(on('#hmg')){$('#hmx').click();return 1}
+ if(on('#dgp'))return 1;
+ if(inGal())return 0;
+ if(DP){dpStop();return 1}
+ if(cvOn){cvEnd();return 1}
+ if(fq&&fq.style.display!='none'){fqEnd();return 1}
+ if(document.querySelector('header').classList.contains('crm')){cropExit();return 1}
+ if(palPage){if(!slB)palGo(false);return 1}
+ const sd=$('#side'),desk=matchMedia('(min-width:800px)').matches,open=desk?!sd.classList.contains('dcol'):(!sd.classList.contains('col')&&!sd.classList.contains('pc'));
+ if(open){if(desk){if(!sideH)$('#grip').click()}else sd.classList.add('pc');return 1}
+ $('#gx').click();return 2}
+addEventListener('popstate',e=>{pos=(e.state&&e.state.lr)||0;if(skip){skip=0;return}
+ if(consume()==0){try{history.go(-(pos+1))}catch(_){}}});          // 在 gallery：繼續往前，離開網頁
+// 回到 gallery 時把剩下的哨兵收掉，這樣下一次返回就是真的離開
+const unwind=()=>{if(pos>0){skip=1;try{history.go(-pos)}catch(e){skip=0}}};
+const gs0=galShow;galShow=function(){gs0.apply(this,arguments);unwind()};
+const gh0=galHide;galHide=function(){gh0.apply(this,arguments);top()};
+addEventListener('pointerup',()=>{if(!inGal()&&pos<N)top()},true);
+unwind();
+})();
+</script>
+
+<script>
+/* ===== 退出專案回到檔案 gallery 的轉場動畫 ===== */
+(function(){const gs=galShow;
+galShow=function(){const was=!document.querySelector('#gal').classList.contains('hid');gs.apply(this,arguments);
+ if(was||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const g=document.querySelector('#gal'),h=document.querySelector('#galh'),c=document.querySelector('#galg'),E={duration:340,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'};
+ g.animate([{opacity:0,transform:'scale(1.07)'},{opacity:1,transform:'none'}],E);
+ c.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{...E,delay:60});
+ h.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{...E,delay:30})}})();
 </script>
 </body></html>
 
