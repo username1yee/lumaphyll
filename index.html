@@ -412,50 +412,6 @@ body.chcl #chbar #chh{left:100%}
 </div></div></div>
 <div id="ov"><div>正在輸出照片…</div></div>
 <script>
-/* ===== App 版：用 Android/data 資料夾取代瀏覽器的 Cache Storage（一般瀏覽器不受影響） ===== */
-function lrStoreShim(origin,io){
-const abs=k=>new URL(typeof k=='string'?k:k.url,origin+'/').href;
-const q=(op,c,u)=>origin+'/__lrstore__/'+op+'?c='+encodeURIComponent(c)+(u?'&u='+encodeURIComponent(u):'');
-const read=async(op,c,u)=>{await io.ready;return fetch(q(op,c,u),{cache:'no-store'})};
-const open=async c=>({
- match:async k=>{const r=await read('get',c,abs(k));return r.status==200?r:undefined},
- keys:async()=>(await(await read('keys',c)).json()).map(url=>({url})),
- put:async(k,res)=>{await io.ready;const h={};res.headers.forEach((v,n)=>h[n]=v);await io.put(c,abs(k),h,await res.blob())},
- delete:async k=>{await io.ready;return io.del(c,abs(k))}});
-return{open,keys:async()=>(await read('names','')).json()}}
-function lrWorkerStore(origin){
-const wait=new Map();let n=0;
-self.addEventListener('message',e=>{const m=e.data;if(m.k!='stored')return;const w=wait.get(m.id);wait.delete(m.id);if(w)m.ok?w[0](m.val):w[1](new Error('儲存失敗'))});
-const ask=(op,args)=>new Promise((ok,no)=>{const id=++n;wait.set(id,[ok,no]);self.postMessage({k:'store',id,op,args})});
-Object.defineProperty(self,'caches',{configurable:true,value:lrStoreShim(origin,{ready:Promise.resolve(),put:(...a)=>ask('put',a),del:(...a)=>ask('del',a)})})}
-(function(){
-const S=window.LrStore;if(!S||location.protocol!='https:')return;
-const real=window.caches,origin=location.origin;
-const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>no(r.error);r.readAsDataURL(b)});
-const full=()=>Object.assign(new Error('儲存空間不足或無法寫入'),{name:'QuotaExceededError'});
-const io={
- put:async(c,u,h,blob)=>{const id=S.begin(c,u,JSON.stringify(h));if(!id)throw full();
-  try{for(let o=0;o<blob.size;o+=393216)if(!S.chunk(id,await b64(blob.slice(o,o+393216))))throw full();if(!S.commit(id))throw full()}
-  catch(e){S.abort(id);throw e}},
- del:async(c,u)=>S.remove(c,u)};
-/* 舊資料搬移：逐筆寫入成功後才刪舊的，中途關掉下次會接著搬 */
-async function migrate(){if(!real)return;let box=null,done=0,bad=0;
- try{for(const name of await real.keys()){const c=await real.open(name);
-  for(const rq of await c.keys()){
-   if(!box){box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#131315;color:#e6e6e8;text-align:center;padding:24px';document.body.appendChild(box)}
-   box.textContent='正在搬移舊資料，請不要關閉 App…（'+(++done)+'）';
-   try{const has=await fetch(origin+'/__lrstore__/has?c='+encodeURIComponent(name)+'&u='+encodeURIComponent(rq.url),{cache:'no-store'});
-    if(has.status!=200){const r=await c.match(rq),h={};r.headers.forEach((v,n)=>h[n]=v);await io.put(name,rq.url,h,await r.blob())}
-    await c.delete(rq)}
-   catch(e){bad++;console.warn('搬移失敗',rq.url,e)}}
-  if(!(await c.keys()).length)await real.delete(name)}}
- catch(e){console.warn(e);bad++}
- if(box)box.remove();
- if(bad)setTimeout(()=>alert('部分舊資料搬移失敗（舊資料仍保留）。請確認儲存空間足夠，再重新開啟 App。'),500)}
-io.ready=new Promise(ok=>addEventListener('DOMContentLoaded',ok)).then(migrate);
-window.lrIO=io;
-Object.defineProperty(window,'caches',{configurable:true,value:lrStoreShim(origin,io)})})();
-</script><script>
 var VX={on:0,exp:0,t:0,fs:0,proxy:0,pscale:.5};
 function vxE(v){return VX.exp?Math.max(2,v&~1):v}
 function isVid(f){return !!f&&(/^video\//.test(f.type||'')||/\.(mp4|m4v|mov|webm|mkv|3gp)$/i.test(f.name||''))}
@@ -2380,13 +2336,11 @@ try{try{out=await pipe(url)}catch(e){if(dev!='webgpu')throw e;pipe=null;await lo
 const d=out.depth,ch=d.channels||1,w=d.width,hh=d.height,g=new Uint8Array(w*hh);for(let i=0;i<w*hh;i++)g[i]=d.data[i*ch];
 post({k:'done',w,h:hh,data:g,dev},[g.buffer]);return}
 }catch(err){post({k:'err',msg:String(err&&err.message||err),fatal:!tf})}}
-self.onmessage=e=>{const m=e.data;if(m.k=='stored')return;if(m.k=='init'){init=m;return}chain=chain.then(()=>h(m))}}
+self.onmessage=e=>{const m=e.data;if(m.k=='init'){init=m;return}chain=chain.then(()=>h(m))}}
 function wkGet(){if(DG.wk)return DG.wk;let w;
-try{const pre=window.lrIO?lrStoreShim.toString()+';('+lrWorkerStore.toString()+')('+JSON.stringify(location.origin)+');':'';
-w=new Worker(URL.createObjectURL(new Blob([pre+'('+wkMain.toString()+')()'],{type:'text/javascript'})))}catch(e){throw Object.assign(e,{wkfatal:true})}
+try{w=new Worker(URL.createObjectURL(new Blob(['('+wkMain.toString()+')()'],{type:'text/javascript'})))}catch(e){throw Object.assign(e,{wkfatal:true})}
 DG.wk=w;DG.wkq=[];DG.wkLoaded=0;
-w.onmessage=e=>{if(DG.wk!==w)return;const m=e.data;if(m.k=='dl'){dlProg('a',m.l,m.t,true);return}
-if(m.k=='store'){const io=window.lrIO;io.ready.then(()=>io[m.op](...m.args)).then(val=>w.postMessage({k:'stored',id:m.id,ok:1,val}),()=>w.postMessage({k:'stored',id:m.id,ok:0}));return}const c=DG.wkq.shift();if(!c)return;
+w.onmessage=e=>{if(DG.wk!==w)return;const m=e.data;if(m.k=='dl'){dlProg('a',m.l,m.t,true);return}const c=DG.wkq.shift();if(!c)return;
 if(m.k=='err')c.no(Object.assign(new Error(m.msg),{wkfatal:!!m.fatal}));else{if(m.dev)DG.dev=m.dev;if(m.k=='loaded')DG.wkLoaded=1;c.ok(m)}};
 w.onerror=ev=>{if(ev.preventDefault)ev.preventDefault();const q=DG.wk===w?DG.wkq:[];if(DG.wk===w){DG.wk=null;DG.wkLoaded=0;DG.wkq=[]}try{w.terminate()}catch(_){}q.forEach(c=>c.no(Object.assign(new Error('Worker 錯誤：'+(ev.message||'')),{wkfatal:true})))};
 w.postMessage({k:'init',url:TF_URL,model:DG_MODEL});return w}
