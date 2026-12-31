@@ -48,7 +48,7 @@ header button,header label{flex:none}
 #chtg{flex:0 0 44px;min-height:0;padding:0;border:0;border-left:1px solid var(--ln);border-radius:0;background:none;display:flex;align-items:center;justify-content:center}
 #chtg b{width:9px;height:9px;border-left:2px solid var(--mu);border-top:2px solid var(--mu);transform:rotate(45deg);margin-top:4px}
 #side.chc #chips{display:none}#side.chc #chlab{display:block}#side.chc #chtg{flex-basis:44px;min-height:28px}#side.chc #chtg b{transform:rotate(225deg);margin-top:-4px}
-.btnl{flex:1;min-width:30%;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:8px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);cursor:pointer}
+.btnl{flex:1;min-width:30%;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:8px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);cursor:pointer}.btnl.pri{background:var(--ac);border-color:var(--ac)}
 .chip{flex:none;display:flex;align-items:center;min-height:38px;padding:0 2px;border:1px solid var(--ln);border-radius:19px;background:var(--pn)}
 .chip button{background:none;border:0;border-radius:0;min-height:36px;padding:0 8px;display:inline-flex;align-items:center}.chip .cn{padding:0 8px}.chip svg{display:block}
 .sh{margin:14px 0 6px;color:var(--tx)}
@@ -92,7 +92,7 @@ input[type=color]{width:46px;height:34px;padding:0;border:1px solid var(--ln);ba
 .sw select{min-width:130px}
 .wheel{position:relative;width:min(220px,86%);aspect-ratio:1;margin:68px auto 48px;touch-action:pan-y;border-radius:50%;cursor:crosshair}.wheel .hz{position:absolute;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;touch-action:none;z-index:2}
 .wheel canvas,.wheel svg{position:absolute;inset:0;width:100%;height:100%}.wheel svg{overflow:visible;pointer-events:none}
-.pgrid{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.pgrid button{width:42px;height:42px;min-height:0;padding:0;border-radius:8px;border:2px solid var(--ln)}.pgrid button.on{border-color:#fff;transform:scale(1.1)}
+.pgrid{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.pgrid button{width:42px;height:42px;min-height:0;padding:0;border-radius:8px;border:2px solid var(--ln)}.pgrid button.on{border-color:#fff;transform:scale(1.1)}.pgrid button.pdot{border-radius:50%;width:30px;height:30px;border:2px solid transparent}#padd,#pbar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}#pbar button{flex:none;min-width:0;padding:0 12px}
 .fsec{margin-top:20px;padding-top:14px;border-top:1px solid var(--ln)}
 #tabs{overflow-x:auto}#tabs button{flex:1 0 auto;padding:8px 14px}
 .mod{border:1px solid var(--ln);border-radius:10px;margin-bottom:10px;overflow:hidden}.mh{display:flex;align-items:center;gap:4px;padding:4px 6px;background:var(--bg)}
@@ -385,6 +385,7 @@ body:not(.vid) .vgh>.vkw{display:none}
 #cgrow{position:relative}
 #cgrow>.vkw{position:absolute;right:0;top:64px;margin:0;z-index:3}
 body.vid #cgm{padding-top:74px}
+body.vid #cgrow>.vkw{top:73px;transform:translateX(20px);}
 </style>
 </head><body class="noph">
 <style>
@@ -426,9 +427,9 @@ body.vid #cgm{padding-top:74px}
 <select id="phm" style="width:100%"><option value="analogous">類似色 Analogous</option><option value="complementary">互補色 Complementary</option><option value="triad">三等分 Triad</option><option value="split">分裂互補 Split complementary</option><option value="tetrad">四角 Tetradic</option><option value="mono">單色 Monochromatic</option></select>
 <div id="pw"></div><div id="prd" class="note" style="text-align:center;margin:0 0 6px"></div>
 <div class="pgrid" id="pgen"></div>
-<div class="bar"><button id="padd" class="pri">全部加入調色盤</button></div>
-<p class="note" style="margin-top:14px"><b>我的調色盤</b></p><div class="pgrid" id="pcus"></div><p class="note" id="pcn"></p>
-<div class="bar"><button id="pbase">設為基準色</button><button id="pdel">刪除</button><button id="pclr">清空</button></div></div><div class="hid" id="fnpx"><div id="fxbar"><button class="ib" id="fxback" aria-label="返回功能"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>Proxy</b></div>
+<div class="bar"><button id="padd" class="pri"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>全部加入調色盤</span></button></div>
+<p class="note" style="margin-top:14px;display:flex;align-items:center;gap:8px;min-height:32px"><b>我的調色盤</b><span id="pcn"></span></p><div class="pgrid" id="pcus"></div>
+<div class="bar" id="pbar"><button id="pdel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg><span>刪除</span></button><button id="pclr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12"/><path d="M5 15l9-9a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3l-8 8H8l-3-3a1.4 1.4 0 0 1 0-2z"/><path d="M10 10l6 6"/></svg><span>清空</span></button><button id="pbase" class="hid"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span>設為基準色</span></button></div></div><div class="hid" id="fnpx"><div id="fxbar"><button class="ib" id="fxback" aria-label="返回功能"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>Proxy</b></div>
 <label class="sw"><span>啟用 Proxy</span><input type="checkbox" id="pxsw"></label>
 <label class="sw"><span>開啟大照片時自動使用 Proxy</span><input type="checkbox" id="pxauto"></label>
 <p class="note sh"><b>Proxy 倍率</b></p>
@@ -458,7 +459,7 @@ body.vid #cgm{padding-top:74px}
 <div class="bar" id="mmode"><button data-m="new" class="on" title="新增圖層" aria-label="新增圖層"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>新增圖層</span></button><button data-m="sub" title="相減" aria-label="相減"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M15 5h6"/></svg><span>相減</span></button><button data-m="add" title="相加" aria-label="相加"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M18 2v6M15 5h6"/></svg><span>相加</span></button><button data-m="int" title="交集" aria-label="交集"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 10.1a5 5 0 0 1 0 7.8a5 5 0 0 1 0-7.8z" fill="currentColor"/></svg><span>交集</span></button></div>
 <div class="bar" id="mcat"><button data-c="base" class="on">基礎</button><button data-c="range">範圍</button><button data-c="custom">自訂</button></div><div class="bar mcp" id="mcp-base"><button id="addL"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M4 14h16" opacity=".55"/><path d="M4 19h16" opacity=".25"/></svg><span>線性漸層</span></button><button id="addR"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg><span>橢圓徑向</span></button><button id="addB"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-5 2-9 6-11 10"/><path d="M9 14c-3 0-4 2-4 4 0 1-1 2-2 2 4 1 8 0 8-4"/></svg><span>筆刷</span></button><button id="addF"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2" fill="currentColor" fill-opacity=".3"/></svg><span>全圖</span></button><button id="addP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17l2.5-10 9-2.5L20 14l-5 5z"/><circle cx="5" cy="17" r="1.3" fill="currentColor"/><circle cx="7.5" cy="7" r="1.3" fill="currentColor"/><circle cx="16.5" cy="4.5" r="1.3" fill="currentColor"/><circle cx="20" cy="14" r="1.3" fill="currentColor"/><circle cx="15" cy="19" r="1.3" fill="currentColor"/></svg><span>多邊形</span></button></div><div class="bar mcp hid" id="mcp-range"><button id="addY"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>亮度範圍</span></button><button id="addC"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M12 3v17" opacity=".5"/></svg><span>顏色範圍</span></button><label class="btnl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l8-3 8 3-8 3z"/><path d="M4 12l8 3 8-3" opacity=".6"/><path d="M4 17l8 3 8-3" opacity=".3"/></svg><span>深度範圍</span><input id="mdep" type="file" accept="image/*" hidden></label></div><div class="bar mcp hid" id="mcp-custom"><label class="btnl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 16"/></svg><span>遮罩圖</span><input id="mimg" type="file" accept="image/*" hidden></label></div>
 <div id="mgrp" class="hid"><p class="note sh"><b>同圖層遮罩群組</b></p><div class="bar" id="mcomp"></div></div>
-<div id="mctl" class="hid"><p class="note sh"><b>遮罩動作</b></p><div class="bar"><button id="minv" style="flex:1 1 100%">翻轉區域</button><label id="mdrep" class="btnl hid" style="flex:1 1 100%">替換深度圖<input id="mdrepf" type="file" accept="image/*" hidden></label></div><div id="mpoly" class="hid"><div class="bar"><button id="pmS" class="on">直線</button><button id="pmB">貝茲曲線</button></div><label class="sw hid" id="pmlk"><span>手柄聯動（平滑）</span><input type="checkbox" id="pmlkc"></label><div class="bar" id="pmact"><button id="pmdel" class="pic" title="刪除選取的頂點" aria-label="刪除選取的頂點"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="4"/><path d="M16 12h5"/></svg></button><button id="pmclr" class="pic" title="清除全部頂點" aria-label="清除全部頂點"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button><button id="pmauto" class="pic hid" title="重新自動平滑" aria-label="重新自動平滑"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17C7 5 17 5 21 17"/><circle cx="3" cy="17" r="1.4" fill="currentColor"/><circle cx="21" cy="17" r="1.4" fill="currentColor"/></svg></button></div><p class="note">點擊照片新增頂點，拖曳可移動，雙擊頂點可刪除。至少 3 個頂點才會填滿範圍。</p></div><div class="bar hid" id="mtool" style="flex-wrap:nowrap"><button id="mbr" class="sq on" title="筆刷" aria-label="筆刷"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-5 2-9 6-11 10"/><path d="M9 14c-3 0-4 2-4 4 0 1-1 2-2 2 4 1 8 0 8-4"/></svg></button><button id="mer" class="sq" title="橡皮擦" aria-label="橡皮擦"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12"/><path d="M5 15l9-9a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3l-8 8H8l-3-3a1.4 1.4 0 0 1 0-2z"/><path d="M10 10l6 6"/></svg></button></div></div>
+<div id="mctl" class="hid"><p class="note sh"><b>遮罩動作<span id="mctn"></span></b></p><div class="bar"><button id="minv" style="flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;gap:7px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M19.5 4.5l-15 15H17a3 3 0 0 0 3-3V6z" fill="currentColor"/></svg><span>翻轉區域</span></button><button id="mrepick" class="hid" style="flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;gap:7px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5a2.1 2.1 0 0 0-3 0l-3 3-1-1-2 2 1 1-7 7V19h4.5l7-7 1 1 2-2-1-1 3-3a2.1 2.1 0 0 0 0-3z"/></svg><span>重新吸取</span></button><label id="mdrep" class="btnl hid" style="flex:1 1 100%">替換深度圖<input id="mdrepf" type="file" accept="image/*" hidden></label></div><div id="mpoly" class="hid"><div class="bar"><button id="pmS" class="on">直線</button><button id="pmB">貝茲曲線</button></div><label class="sw hid" id="pmlk"><span>手柄聯動（平滑）</span><input type="checkbox" id="pmlkc"></label><div class="bar" id="pmact"><button id="pmdel" class="pic" title="刪除選取的頂點" aria-label="刪除選取的頂點"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="4"/><path d="M16 12h5"/></svg></button><button id="pmclr" class="pic" title="清除全部頂點" aria-label="清除全部頂點"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button><button id="pmauto" class="pic hid" title="重新自動平滑" aria-label="重新自動平滑"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17C7 5 17 5 21 17"/><circle cx="3" cy="17" r="1.4" fill="currentColor"/><circle cx="21" cy="17" r="1.4" fill="currentColor"/></svg></button></div><p class="note">點擊照片新增頂點，拖曳可移動，雙擊頂點可刪除。至少 3 個頂點才會填滿範圍。</p></div><div class="bar hid" id="mtool" style="flex-wrap:nowrap"><button id="mbr" class="sq on" title="筆刷" aria-label="筆刷"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-5 2-9 6-11 10"/><path d="M9 14c-3 0-4 2-4 4 0 1-1 2-2 2 4 1 8 0 8-4"/></svg></button><button id="mer" class="sq" title="橡皮擦" aria-label="橡皮擦"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12"/><path d="M5 15l9-9a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3l-8 8H8l-3-3a1.4 1.4 0 0 1 0-2z"/><path d="M10 10l6 6"/></svg></button></div></div>
 </div></div></div>
 <div id="ov"><div>正在輸出照片…</div></div>
 <script>
@@ -1143,7 +1144,7 @@ let o=`<path d="M0 0H${ovW}V${ovH}H0Z ${poly}" fill="#000" fill-opacity=".55" fi
 const lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 [1/3,2/3].forEach(t=>{const a=lp(cs[0],cs[1],t),b=lp(cs[3],cs[2],t),c=lp(cs[0],cs[3],t),d=lp(cs[1],cs[2],t);o+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}M${c[0]} ${c[1]}L${d[0]} ${d[1]}" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>`});
 cs.forEach(c=>o+=`<circle cx="${c[0]}" cy="${c[1]}" r="9" fill="#fff" stroke="#000" stroke-opacity=".6" stroke-width="1.5"/>`);ov.innerHTML=o}
-function drawOv(){ov.innerHTML='';{const b=$('#mvb');if(b)b.style.display=(bmp&&tab=='mask')?'flex':'none'}if(fq&&fq.style.display!='none'&&!focusPick&&!fqCA)fqEnd();if(bmp&&tab=='crop'){drawCropOv();return}if(bmp&&tab=='ef'){caOv();rlOv();return}if(bmp&&tab=='color')return;if(!bmp||tab!='mask'||cur==0||cL().ci<0)return;const m=ac();if(m.type=='poly'){polyOv(m);return}if(m.type=='color'||m.type=='lum'||m.type=='depth'){const q=fromSrc({x:m.ex,y:m.ey}),kk=1/(zm.z||1);ov.innerHTML=`<g transform="translate(${(q.x*ovW).toFixed(2)} ${(q.y*ovH).toFixed(2)}) scale(${(1.3*kk).toFixed(4)}) translate(-2 -22)" style="filter:drop-shadow(0 0 1.5px rgba(0,0,0,.6))"><path d="m2 22 1-1h3l9-9M3 21v-3l9-9m3-3 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2" cy="22" r="1.6" fill="#fff"/></g>`;return}if(m.type!='linear'&&m.type!='radial')return;const W=ovW,H=ovH,h=hnd(m);let d='';
+function drawOv(){ov.innerHTML='';{const b=$('#mvb');if(b)b.style.display=(bmp&&tab=='mask')?'flex':'none'}if(fq&&fq.style.display!='none'&&!focusPick&&!fqCA)fqEnd();if(bmp&&tab=='crop'){drawCropOv();return}if(bmp&&tab=='ef'){caOv();rlOv();return}if(bmp&&tab=='color')return;if(!bmp||tab!='mask'||cur==0||cL().ci<0)return;const m=ac();if(m.type=='poly'){polyOv(m);return}if(m.type=='color'||m.type=='lum'||m.type=='depth')return;if(m.type!='linear'&&m.type!='radial')return;const W=ovW,H=ovH,h=hnd(m);let d='';
 if(m.type=='linear'){const a=fromSrc({x:m.x1,y:m.y1}),b=fromSrc({x:m.x2,y:m.y2});d=`M${a.x*W} ${a.y*H}L${b.x*W} ${b.y*H}`}
 else{const g=radG(m);for(let i=0;i<=96;i++){const t=i/96*Math.PI*2,q=fromSrc(g.P(Math.cos(t),Math.sin(t)));d+=(i?'L':'M')+(q.x*W).toFixed(2)+' '+(q.y*H).toFixed(2)}}
 const k=1/(zm.z||1);let o='',sh='';
@@ -1176,7 +1177,7 @@ if(tab!='mask')return;stage.setPointerCapture(e.pointerId);
 if(pend){const sb_=maskMode!='new'&&cur>0;if(sb_&&1+cL().extra.length>=5){pend=null;$('#hint').style.display='none';uiAlert('每個遮罩圖層最多 5 個組成');return}let m;if(sb_){m=mkComp(pend,maskMode);cL().extra.push(m);cL().ci=cL().extra.length}else{m=mk(NM[pend]+' '+L.length);m.type=pend;L.push(m);cur=L.length-1}m.x1=m.x2=qu.x;m.y1=m.y2=qu.y;if(pend=='radial'){m.x2=m.y2=.01}if(pend=='linear')m.feather=100;pend=null;$('#hint').style.display='none';
 drag={k:m.type=='radial'?'rx':'e',nw:1};chips();syncAll();render();return}
 if(cur>0&&cL().ci<0)return;if(cur>0&&ac().type=='poly'){polyDown(q0u,qu);return}if(cur>0&&ac().type=='brush'){const m=ac(),st={e:brush.erase?1:0,r:brush.size/100*.12+.004,s:.1,p:[[q.x,q.y]]};m.strokes.push(st);stamp(m,q.x,q.y,st.r,st.s,st.e);refreshSlot(m);drag={k:'brush',st};render();return}
-if(cur>0&&(ac().type=='color'||ac().type=='lum'||ac().type=='depth')){const c=ac();if(eyeHit(q0u,c))drag={k:'eye',c,ox:c.ex-qu.x,oy:c.ey-qu.y};return}
+if(cur>0&&(ac().type=='color'||ac().type=='lum'||ac().type=='depth')){return}
 if(cur>0){const c=ac();if(c.type=='linear'){const k=linHit(q0u,c);if(k)drag={k,c,snap:JSON.stringify(c),L:Math.max(20,Math.hypot((c.x2-c.x1)*iw,(c.y2-c.y1)*ih)),o:{x1:c.x1,y1:c.y1,x2:c.x2,y2:c.y2,sx:qu.x,sy:qu.y}};return}if(c.type=='radial'){const k=radHit(q0u,c);if(k)drag={k,c,snap:JSON.stringify(c),flip:radRot(c).flip,o:{x1:c.x1,y1:c.y1,sx:qu.x,sy:qu.y}};return}const h=hnd(c);for(const k in h)if(ds(q0,fromSrc(h[k]))<.07){drag={k,c,snap:JSON.stringify(c)};return}}};
 stage.onpointermove=e=>{if(cdrag){cropMove(pt(e));return}if(!drag)return;const q=toSrc(pt(e)),qu=toSrc(ptr(e)),m=drag.c||ac();
 if(drag.k=='brush'){const st=drag.st,a=st.p[st.p.length-1];if(Math.hypot(q.x-a[0],q.y-a[1])<.002)return;const b=[q.x,q.y].map(v=>Math.round(v*1e4)/1e4);st.p.push(b);seg(m,st,a,b);refreshSlot(m);render();return}
@@ -1295,10 +1296,12 @@ mono:b=>[-30,-15,0,15,30].map(d=>[b.h,b.s,b.l+d])};
 const hexWheel=c=>{const r=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);return[hexHSL(c)[0],(Math.max(...r)-Math.min(...r))*100]};
 const palGen=()=>HARM[pal.m](pal).map(([h,sa,l])=>wcol(((h%360)+360)%360,cl(sa-(l-55),0,100)));
 let pw=null;
-function sw_(par,list,sel,fn){par.innerHTML='';list.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label',c);b.title=c;if(i===sel)b.classList.add('on');b.onclick=()=>fn(c,i);par.appendChild(b)})}
+function sw_(par,list,sel,fn){const old=new Map([...par.querySelectorAll('button')].map(b=>[b.dataset.c,b]));const keep=list.map(c=>{const b=old.get(c)||document.createElement('button');old.delete(c);return b});
+[...par.children].forEach(n=>{if(!keep.includes(n))n.remove()});
+keep.forEach((b,i)=>{const c=list[i];b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label',c);b.title=c;b.classList.add('pdot');b.classList.toggle('on',i===sel);b.onclick=()=>fn(c,i);if(par.children[i]!==b)par.insertBefore(b,par.children[i]||null)})}
 function addPal(a){a.forEach(c=>{if(!pal.cols.includes(c)&&pal.cols.length<30)pal.cols.push(c)});palRender();commit()}
 function palRender(){sw_($('#pgen'),palGen(),-1,c=>addPal([c]));sw_($('#pcus'),pal.cols,pal.sel,(c,i)=>{pal.sel=i;palRender()});
-$('#pcn').innerHTML=pal.sel>=0&&pal.cols[pal.sel]?'已選取 '+hxSpan(pal.cols[pal.sel].toUpperCase()):'';
+$('#pbase').classList.toggle('hid',!(pal.sel>=0&&pal.cols[pal.sel]));$('#pcn').innerHTML=pal.sel>=0&&pal.cols[pal.sel]?hxSpan(pal.cols[pal.sel].toUpperCase()):'';
 $('#prd').innerHTML='基準色 '+hxSpan(wcol(pal.h,pal.s).toUpperCase());pw&&pw.update();
 const box=$('#cgpl');if(!pal.cols.length)box.innerHTML='<span class="note">調色盤是空的，請到「功能」分頁建立。</span>';
 else sw_(box,pal.cols,-1,c=>{const[h,sa]=hexWheel(c),g=cL().cg[cgi];g[0]=Math.round(h)%360;g[1]=Math.round(sa);box.classList.add('hid');syncAll();render();commit()})}
@@ -1338,8 +1341,8 @@ const r0=document.querySelector('#p-hsl [data-id=h0]'),r2=document.querySelector
 lb.querySelector('button').onclick=e=>{const c=cL().hx[band-8];if(!c||!bmp)return;dpStart(e.currentTarget,q=>{hxSample(c,q);swAnim(band);render();commit()})};
 db.querySelector('button').onclick=()=>{const m=cL(),k=band-8;if(k<0||!m.hx[k])return;m.hx.splice(k,1);band=m.hx.length?8+Math.min(k,m.hx.length-1):0;syncAll();render();commit()}}
 function syncAll(){if(band>=8&&!cL().hx[band-8])band=0;dzSync();S.forEach(f=>f());dots();cgTabs();cgTint();const m=cur>0&&cL().ci>=0;$('#mctl').classList.toggle('hid',!m);
-const ty=ac().type;compChips();$('#mdrep').classList.toggle('hid',!(m&&ty=='depth'));$('#mtool').classList.toggle('hid',!(m&&ty=='brush'));polyUI(m,ty);$('#mbr').classList.toggle('on',!brush.erase);$('#mer').classList.toggle('on',!!brush.erase);
-if(m){$('#minv').textContent=ac().inv?'取消翻轉':'翻轉區域'}}
+const ty=ac().type;compChips();$('#mdrep').classList.toggle('hid',!(m&&ty=='depth'));$('#mrepick').classList.toggle('hid',!(m&&(ty=='color'||ty=='lum'||ty=='depth')));$('#mtool').classList.toggle('hid',!(m&&ty=='brush'));polyUI(m,ty);$('#mbr').classList.toggle('on',!brush.erase);$('#mer').classList.toggle('on',!!brush.erase);
+if(m){$('#minv span').textContent=ac().inv?'取消翻轉':'翻轉區域'}}
 const SV=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ICO={eye:SV('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'),eyeoff:SV('<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/>'),trash:SV('<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>')};
 Object.assign(ICO,{dots:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>',pen:SV('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),copy:SV('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>')});
@@ -1371,7 +1374,7 @@ seq.forEach(([fx,m,i])=>{if(fx){c.appendChild(fxChip(fx));return}const w=documen
 if(i){const e=document.createElement('button');e.innerHTML=m.vis?ICO.eye:ICO.eyeoff;e.setAttribute('aria-label',m.vis?'隱藏圖層':'顯示圖層');e.onclick=ev=>{ev.stopPropagation();m.vis^=1;chips();render();commit()};w.appendChild(e)}
 const b=document.createElement('button');b.className='cn';b.textContent=m.name;b.onclick=()=>{cur=i;chips();syncAll();render()};w.appendChild(b);
 if(i){const d=document.createElement('button');d.className='mm';d.innerHTML=ICO.dots;d.setAttribute('aria-label','圖層選項');d.setAttribute('aria-haspopup','true');d.onclick=ev=>{ev.stopPropagation();chipMenu(d,i)};w.appendChild(d)}
-c.appendChild(w)});$('#chlab').textContent='圖層：'+(L[cur]?L[cur].name:'')}
+c.appendChild(w)});$('#chlab').textContent='圖層：'+(L[cur]?L[cur].name:'');$('#mctn').textContent=L[cur]?' - '+L[cur].name:''}
 // 長按遮罩圖層左右拖動以調整順序
 {const box=$('#chips');let lp=null,dg=null,sup=0;
 const start=()=>{const o=lp;lp=null;if(!o||!o.w.isConnected)return;const kids=[...box.children];if(kids.length<3)return;try{o.w.setPointerCapture(o.id)}catch(_){}
@@ -1508,12 +1511,12 @@ if(isB&&k==ordB[0]){const dv=document.createElement('div');dv.style.cssText='pos
 function modeUI(){document.querySelectorAll('#mmode button').forEach(b=>b.classList.toggle('on',b.dataset.m==maskMode));
 }
 document.querySelectorAll('#mmode button').forEach(b=>b.onclick=()=>{maskMode=b.dataset.m;modeUI()});
-const prep=(t,img)=>{if(!bmp)return;wbOff();maskPick=false;focusPick=null;const sub=maskMode!='new'&&cur>0;
+const prep=(t,img,pq)=>{if(!bmp)return;wbOff();maskPick=false;focusPick=null;const sub=maskMode!='new'&&cur>0;
 if(sub&&1+cL().extra.length>=5){uiAlert('每個遮罩圖層最多 5 個組成');return}
 if(t=='linear'||t=='radial'){pend=t;pendSub=sub;hint('在照片上拖曳建立遮罩');return}
 let c;if(sub){c=mkComp(t,maskMode);cL().extra.push(c);cL().ci=cL().extra.length}else{c=mk(NM[t]+' '+L.length);c.type=t;L.push(c);cur=L.length-1}
 if(img)c.img=img;if(t=='brush')c.feather=50;if(t=='depth'||t=='poly')c.feather=0;if(t=='image'){c.feather=0;c.fi=1}pend=null;chips();syncAll();rebuildBrush();
-if(t=='brush'){hint('在照片上塗抹');setTimeout(()=>{if(!maskPick)hint('')},2500);commit()}else if(t=='image'||t=='full')commit();else if(t=='poly'){hint('點擊照片新增頂點');setTimeout(()=>{if(!maskPick)hint('')},2500);commit()}else{c.ex=.5;c.ey=.5;eyeSample({x:.5,y:.5});syncAll();drawOv();render();commit();hint('拖動滴管選取'+(t=='color'?'顏色':t=='depth'?'深度':'亮度'));setTimeout(()=>{if(!maskPick)hint('')},2500)}};
+if(t=='brush'){hint('在照片上塗抹');setTimeout(()=>{if(!maskPick)hint('')},2500);commit()}else if(t=='image'||t=='full')commit();else if(t=='poly'){hint('點擊照片新增頂點');setTimeout(()=>{if(!maskPick)hint('')},2500);commit()}else{c.ex=.5;c.ey=.5;eyeSample(pq||{x:.5,y:.5});syncAll();drawOv();render();commit()}};
 $('#mimg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!bmp)return;
 try{const b=await createImageBitmap(f),k=Math.min(1,384/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));
 const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);b.close();prep('image',c.toDataURL('image/jpeg',.92))}catch(err){uiAlert('無法開啟遮罩圖：'+err.message)}};
@@ -1527,7 +1530,10 @@ try{const b=await createImageBitmap(f),k=Math.min(1,512/Math.max(b.width,b.heigh
 const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);b.close();const u=c.toDataURL('image/jpeg',.92);
 await new Promise(r=>{const im=new Image();IMG.set(u,im);im.onload=im.onerror=r;im.src=u});prep('depth',u)}catch(err){uiAlert('無法開啟深度圖：'+err.message)}};
 modeUI();
-$('#addL').onclick=()=>prep('linear');$('#addR').onclick=()=>prep('radial');$('#addB').onclick=()=>prep('brush');$('#addF').onclick=()=>prep('full');$('#addP').onclick=()=>prep('poly');$('#addC').onclick=()=>prep('color');$('#addY').onclick=()=>prep('lum');
+$('#addL').onclick=()=>prep('linear');$('#addR').onclick=()=>prep('radial');$('#addB').onclick=()=>prep('brush');$('#addF').onclick=()=>prep('full');$('#addP').onclick=()=>prep('poly');const dpMask=(btn,t,done)=>{if(!bmp)return;if(VX.on&&VX.el&&!VX.el.paused)VX.el.pause();dpStart(btn,done,'拖曳滴管選取'+(t=='color'?'顏色':t=='depth'?'深度':'亮度'))};
+const addPick=t=>e=>{if(maskMode!='new'&&cur>0&&1+cL().extra.length>=5){uiAlert('每個遮罩圖層最多 5 個組成');return}dpMask(e.currentTarget,t,q=>prep(t,null,q))};
+$('#addC').onclick=addPick('color');$('#addY').onclick=addPick('lum');
+$('#mrepick').onclick=e=>{const c=ac();if(c.type!='color'&&c.type!='lum'&&c.type!='depth')return;dpMask(e.currentTarget,c.type,q=>{eyeSample(q);if(VX.on&&c.an&&window.vkKfSet)vkKfSet(c);syncAll();drawOv();render();commit()})};
 $('#mbr').onclick=()=>{brush.erase=0;syncAll()};$('#mer').onclick=()=>{brush.erase=1;syncAll()};
 function syncFx(){hc.style.display=fx.hist?'':'none';$('#fth').classList.toggle('on',!!fx.hist);$('#hshow').checked=!!fx.hist}
 $('#fth').onclick=()=>palGo(true,'hist');$('#fhback').onclick=()=>palGo(false);
@@ -2218,7 +2224,7 @@ if(t=='png'&&!VX.on&&srcAlpha()){try{cv=alphaComp(cv)}catch(e){console.warn(e)}}
 var dlQ={jpeg:92};
 function qSync(){const isJ=$('#dlfmt').value=='jpeg',w=$('#dlq'),r=$('#dlqr');w.classList.toggle('hid',!isJ);if(!isJ)return;r.min=1;r.max=100;r.value=dlQ.jpeg;$('#dlqt').textContent='品質（%）';$('#dlqv').textContent=dlQ.jpeg;$('#dlqn').textContent='數值越高，畫質越好、檔案越大。'}
 document.addEventListener('input',e=>{if(e.target&&e.target.id=='dlqr'){dlQ.jpeg=+e.target.value;$('#dlqv').textContent=e.target.value}});
-{const d=document.createElement('div');d.id='dlg';d.innerHTML='<div id="dlgc" role="dialog" aria-modal="true" aria-label="下載"><div id="dlgh"><b>下載</b><button id="dlgx" aria-label="關閉">✕</button></div><div id="dlgl"><div class="dlr"><span>檔名（不含副檔名）</span><input id="dlname" type="text" value="New_Project" maxlength="80" autocomplete="off" spellcheck="false"></div><div class="dlr"><span>檔案格式</span><select id="dlfmt"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="project">專案（.project，含照片與設定）</option><option value="preset">預設集（.preset，只含調整參數）</option></select></div><div class="hid" id="dlq"><div class="row" style="margin:0"><div class="t"><span id="dlqt"></span><span class="v" id="dlqv"></span></div><input type="range" id="dlqr" min="0" max="100" value="50"></div><p class="note" id="dlqn" style="margin:6px 0 0"></p></div><label class="sw hid" id="dlpm"><span>記錄遮罩（套用時會取代目前的遮罩圖層）</span><input type="checkbox" id="dlpmc"></label><div class="dlr hid" id="dlpr"><span>預設集名稱（留空則導入時使用檔名）</span><input id="dlpn" type="text" value="" maxlength="30" autocomplete="off" spellcheck="false" placeholder="例如：暖色人像"></div><div class="dlr" id="dlsr"><span>解析度</span><select id="dlres"><option value="1">1.0x</option><option value="0.75">0.75x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select><p class="note" id="dlsz" style="margin:2px 0 0"></p></div></div><div id="dlgf"><button id="dlgo" class="pri">下載</button></div></div>';document.body.appendChild(d);
+{const d=document.createElement('div');d.id='dlg';d.innerHTML='<div id="dlgc" role="dialog" aria-modal="true" aria-label="下載"><div id="dlgh"><b>下載</b><button id="dlgx" aria-label="關閉">✕</button></div><div id="dlgl"><div class="dlr"><span>檔名（不含副檔名）</span><input id="dlname" type="text" value="New_Project" maxlength="80" autocomplete="off" spellcheck="false"></div><div class="dlr"><span>檔案格式</span><select id="dlfmt"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="project">專案（.project，含照片與設定）</option><option value="preset">預設集（.preset，只含調整參數）</option></select></div><div class="hid" id="dlq"><div class="row" style="margin:0"><div class="t"><span id="dlqt"></span><span class="v" id="dlqv"></span></div><input type="range" id="dlqr" min="0" max="100" value="50"></div><p class="note" id="dlqn" style="margin:6px 0 0"></p></div><label class="sw hid" id="dlpm"><span>記錄遮罩（套用時會新增這些遮罩圖層）</span><input type="checkbox" id="dlpmc"></label><div class="dlr hid" id="dlpr"><span>預設集名稱（留空則導入時使用檔名）</span><input id="dlpn" type="text" value="" maxlength="30" autocomplete="off" spellcheck="false" placeholder="例如：暖色人像"></div><div class="dlr" id="dlsr"><span>解析度</span><select id="dlres"><option value="1">1.0x</option><option value="0.75">0.75x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select><p class="note" id="dlsz" style="margin:2px 0 0"></p></div></div><div id="dlgf"><button id="dlgo" class="pri">下載</button></div></div>';document.body.appendChild(d);
 const dims=()=>{const sc=+$('#dlres').value*vhsS(mods),geo=bmp&&!cropIdent(),pk=bmp?FW/iw:1,pl=bmp?FH/ih:1,W=bmp?(geo?Math.max(2,Math.round(crop.hw*2*pk)):Math.round(iw*pk)):0,H=bmp?(geo?Math.max(2,Math.round(crop.hh*2*pl)):Math.round(ih*pl)):0;return bmp?`輸出尺寸：${Math.max(1,Math.round(W*sc))} × ${Math.max(1,Math.round(H*sc))} px`:'開啟照片後才能輸出圖片'};
 const sync=()=>{const p=['project','preset'].includes($('#dlfmt').value);$('#dlsr').classList.toggle('hid',p);$('#dlpr').classList.toggle('hid',$('#dlfmt').value!='preset');$('#dlpm').classList.toggle('hid',$('#dlfmt').value!='preset');$('#dlsz').textContent=dims();qSync()};
 $('#dlb').onclick=()=>{if(window.dlLast!==srcFile){window.dlLast=srcFile;$('#dlfmt').value=VX.on?'mp4':'png';$('#dlres').value='1';$('#dlfmt').dispatchEvent(new Event('change'));$('#dlres').dispatchEvent(new Event('change'))}sync();$('#dlg').classList.add('on')};
@@ -2584,7 +2590,7 @@ $('#fti').onclick=()=>palGo(true,'img');$('#fiback').onclick=()=>palGo(false);
 $('#fif').onclick=e=>{if(!bmp){e.preventDefault();uiAlert('請先開啟照片')}};
 $('#fif').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!bmp)return;try{await depthReplace(f)}catch(err){uiAlert('無法開啟深度圖：'+err.message)}};
 // 深度範圍遮罩：直接使用專案深度圖
-$('#mdep').onclick=async e=>{e.preventDefault();if(!bmp){uiAlert('請先開啟照片');return}try{const f=await getProjDepth();prep('depth',await depthURL(f))}catch(err){if(err&&err.cx)return;uiAlert('無法取得深度圖：'+err.message)}};
+$('#mdep').onclick=async e=>{e.preventDefault();if(!bmp){uiAlert('請先開啟照片');return}if(maskMode!='new'&&cur>0&&1+cL().extra.length>=5){uiAlert('每個遮罩圖層最多 5 個組成');return}const btn=e.target.closest('label');try{const f=await getProjDepth(),u=await depthURL(f);if(tab!='mask')return;dpMask(btn,'depth',q=>prep('depth',u,q))}catch(err){if(err&&err.cx)return;uiAlert('無法取得深度圖：'+err.message)}};
 // 第一次開啟 html 就預先下載模型（之後走瀏覽器快取）
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
 /* ===== Hex 行內輸入 ===== */
@@ -3283,15 +3289,26 @@ function vkToggle(d){const r=vkTr(d);if(!r)return;const{root,key}=r;
 function vkWheelSet(){if(!VX.on)return;const d=$('#cgw'),r=vkTr(d);if(!r||!r.tr||!r.tr.pp)return;if(VX.el&&!VX.el.paused)VX.el.pause();vkAddKf(r.tr,r.tr.pp.map(q=>vkGet(r.root,q)));vkRow(d)}
 function vkOnSet(d){if(!VX.on)return;if(d._id=='cgl')return vkWheelSet();const r=vkTr(d);if(!r||!r.tr)return;if(VX.el&&!VX.el.paused)VX.el.pause();const v=vkGet(r.root,r.tr.p);if(typeof v!='number')return;vkAddKf(r.tr,v);vkRow(d)}
 function vkJump(d,dir){const r=vkTr(d);if(!r||!r.tr)return;vPause();const k=r.tr.kf,t=VX.t,tol=vkTol(),x=dir>0?k.find(q=>q.t>t+tol):[...k].reverse().find(q=>q.t<t-tol);if(x)vSeek(x.t)}
-function vkRow(d){const w=d._vkw;if(!w||!VX.on)return;const r=vkTr(d),tr=r&&r.tr;w.classList.toggle('on',!!tr);const open=!!tr&&vkOpen.has(r.key);d._vke.classList.toggle('open',open);w.querySelector('.vkc').classList.toggle('open',open);if(!tr){w.classList.remove('at');return}
+function vkRow(d){const w=d._vkw;if(!w||!VX.on)return;const r=vkTr(d),tr=r&&r.tr;w.classList.toggle('on',!!tr);const open=!!tr&&vkOpen.has(r.key);vkFold(d._vke,open,d._va);d._va=0;w.querySelector('.vkc').classList.toggle('open',open);if(!tr){w.classList.remove('at');return}
  const tol=vkTol(),t=VX.t;w.classList.toggle('at',tr.kf.some(k=>Math.abs(k.t-t)<tol));w.querySelector('.vkp').disabled=!tr.kf.some(k=>k.t<t-tol);w.querySelector('.vkn').disabled=!tr.kf.some(k=>k.t>t+tol);
  if(open){const l=tr.fl||0,q=tr.fr||0,e=d._vke;e.querySelector('.h1').style.left=l+'%';e.querySelector('.h2').style.left=(100-q)+'%';e.querySelector('.fda2').style.width=l+'%';e.querySelector('.fdb2').style.width=q+'%';e.querySelector('.el').textContent=l+'%';e.querySelector('.er').textContent=q+'%'}}
+function vkFold(e,open,anim){
+ if(e._open===open){if(!e._an)e.classList.toggle('open',open);return}
+ e._open=open;
+ const st=()=>{const c=getComputedStyle(e);return{height:e.offsetHeight+'px',paddingTop:c.paddingTop,paddingBottom:c.paddingBottom,marginTop:c.marginTop,marginBottom:c.marginBottom,opacity:c.opacity,clipPath:'inset(-12px 0 0 0)'}};
+ const cur=e._an?st():null;if(e._an){e._an.cancel();e._an=null}
+ if(!anim||!e.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){e.classList.toggle('open',open);return}
+ e.classList.add('open');if(!e.offsetParent){e.classList.toggle('open',open);return}
+ const full=st(),gap=parseFloat(getComputedStyle(e.parentNode).rowGap)||0,
+  zero={height:'0px',paddingTop:'0px',paddingBottom:'0px',marginTop:-gap+'px',marginBottom:'0px',opacity:0,clipPath:'inset(-12px 0 0 0)'};
+ const a=e._an=e.animate(open?[cur||zero,full]:[cur||full,zero],{duration:300,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+ a.onfinish=()=>{e._an=null;e.classList.toggle('open',open);a.cancel()}}
 function vkMake(d){if(d._vkw||!d._g||vkSkip.includes(d._id))return;const wh=d._id=='cgw',gm=d._gm,t=gm?d:wh?$('#cgrow'):d.querySelector('.t'),v=wh||gm?null:d.querySelector('.v');if(!t||(!wh&&!gm&&!v))return;
  const w=document.createElement('span');w.className='vkw';w.innerHTML='<span class="vkg"><button class="vkp" aria-label="上一個關鍵影格">'+IC_P+'</button><button class="vkn" aria-label="下一個關鍵影格">'+IC_N+'</button><button class="vkc" aria-label="數值變化曲線">'+IC_C+'</button></span><button class="vkd" aria-label="關鍵影格">'+IC_D+'</button>';
  if(v)w.appendChild(v);t.appendChild(w);d._vkw=w;const e=document.createElement('div');e.className='vke';e.innerHTML=EZ;(wh?$('#cgrow'):d).appendChild(e);d._vke=e;
  w.ondblclick=ev=>ev.stopPropagation();e.ondblclick=ev=>ev.stopPropagation();
- w.querySelector('.vkd').onclick=ev=>{ev.stopPropagation();vkToggle(d)};w.querySelector('.vkp').onclick=()=>vkJump(d,-1);w.querySelector('.vkn').onclick=()=>vkJump(d,1);
- w.querySelector('.vkc').onclick=()=>{const r=vkTr(d);if(!r||!r.tr)return;vkOpen.has(r.key)?vkOpen.delete(r.key):vkOpen.add(r.key);vkRow(d)};
+ w.querySelector('.vkd').onclick=ev=>{ev.stopPropagation();d._va=1;vkToggle(d);d._va=0};w.querySelector('.vkp').onclick=()=>vkJump(d,-1);w.querySelector('.vkn').onclick=()=>vkJump(d,1);
+ w.querySelector('.vkc').onclick=()=>{const r=vkTr(d);if(!r||!r.tr)return;vkOpen.has(r.key)?vkOpen.delete(r.key):vkOpen.add(r.key);d._va=1;vkRow(d)};
  let g=0;const tl=e.querySelector('.fdt2'),pc=ev=>{const b=tl.getBoundingClientRect();return Math.round(cl((ev.clientX-b.left)/b.width,0,1)*100)};
  [e.querySelector('.h1'),e.querySelector('.h2')].forEach((h,k)=>{h.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();h.setPointerCapture(ev.pointerId);g=k+1};
   h.onpointermove=ev=>{if(g!=k+1)return;const r=vkTr(d);if(!r||!r.tr)return;const tr=r.tr,p=pc(ev);if(k==0)tr.fl=Math.min(p,100-(tr.fr||0));else tr.fr=Math.min(100-p,100-(tr.fl||0));vkRow(d);render()};
@@ -3355,9 +3372,14 @@ function preBuild(d){const g=clean(d.global,0);g.name=L[0].name;const ms=[],lr=[
   if(x.type=='cmatch'){m.cs=csClean(x.cs);m.ct=(typeof x.ct=='string'&&x.ct.startsWith('data:image/')&&x.ct.length<200000)?x.ct:''}
   if(typeof x.name=='string'&&x.name)m.name=x.name.slice(0,20);m.inv=x.inv?1:0;m.on=x.on===0?0:1;m.fix=(x.fix||x.pre)?1:0;m.at=x.fix?num(x.at,0,0,200):0;if(lay){m.mkOn=x.mkOn?1:0;m.mk=num(x.mk,0,0,1e9)}ms.push(m)});
  return{g,ms,lr,lay}}
+// 預設集的遮罩圖層接在現有圖層後面（換新 uid 避免撞號）；原圖圖層照常套用
+function preMerge(g,ms,lay,base){g.uid=base[0].uid;if(!lay)return[g,...base.slice(1)];
+ const map=new Map();lay.forEach(l=>{const o=l.uid,n=l.uid=++luid,h='L'+o;map.set(o,n);if(l.sk)for(const k of Object.keys(l.sk))if(k.startsWith(h+':')||k.startsWith(h+'|')){l.sk['L'+n+k.slice(h.length)]=l.sk[k];delete l.sk[k]}});
+ ms.forEach(m=>{if(m.at>0)m.at+=base.length-1;if(m.mkOn){if(map.has(m.mk))m.mk=map.get(m.mk);else m.mkOn=0}});
+ return[g,...base.slice(1),...lay]}
 async function preApplyItem(it){const{g,ms,lr,lay}=preBuild(it.d);
  for(const[m,nm]of lr){const b=it.files&&it.files[nm];if(!b)continue;try{await loadLut(new File([b],nm),m)}catch(e){console.warn(e);uiAlert('預設集內的 LUT 無法載入：'+e.message)}}
- if(lay){L=[g,...lay];uidFix();cur=0;band=0;pend=null;rebuildBrush()}else L[0]=g;for(let i=mods.length-1;i>=0;i--)if(preOk(mods[i])){delDepth(mods[i]);delNormal(mods[i]);mods.splice(i,1)}
+ L=preMerge(g,ms,lay,L);if(lay){cur=0;band=0;pend=null;rebuildBrush()}for(let i=mods.length-1;i>=0;i--)if(preOk(mods[i])){delDepth(mods[i]);delNormal(mods[i]);mods.splice(i,1)}
  ms.forEach(m=>mods.push(m));modRender();syncAll();drawOv();render();commit()}
 window.preApplyItem=preApplyItem;
 var preMem=null,preGridSig='',preKeyV='',preGenId=0;async function preLoad(){if(!preMem)preMem=await preLoad0();return preMem}async function preLoad0(){if(!window.caches)return[];const c=await caches.open(GAL_CN),out=[];
@@ -3401,7 +3423,7 @@ function preBatch(q,sb){const o=bmp,sv={L,g:L[0],ms:mods.slice(),mid},gc=$('#gl'
   do{const it=q.shift(),lt={};let lr=[];
    (Array.isArray(it.d.mods)?it.d.mods:[]).forEach(x=>{if(x&&x.type=='lut'&&typeof x.lf=='string'&&it.files&&it.files[x.lf]&&!lt[x.lf]){try{const e=preLutEntry(new TextDecoder().decode(it.files[x.lf]));lt[x.lf]=e;tt.push(e.tx)}catch(err){console.warn(err)}}});
    try{const b=preBuild(it.d);lr=b.lr;
-    if(b.lay){L=[b.g,...b.lay];uidFix();rebuildBrush()}else{if(L!==sv.L){L=sv.L;rebuildBrush()}L[0]=b.g}
+    const nl=preMerge(b.g,b.ms,b.lay,sv.L);if(b.lay){L=nl;rebuildBrush()}else{if(L!==sv.L){L=sv.L;rebuildBrush()}L[0]=b.g}
     mods.splice(0,mods.length,...sv.ms.filter(m=>!preOk(m)),...b.ms);
     lr.forEach(([m,nm])=>{const e=lt[nm];if(e)LT.set(m.id,e)});AMASK=1;draw(true);AMASK=0;
     const cv=document.createElement('canvas');cv.width=cv.height=144;const x=cv.getContext('2d'),k=Math.max(144/gc.width,144/gc.height),w=gc.width*k,h=gc.height*k;
@@ -3971,5 +3993,30 @@ m=document.createElement('div');m.className='ddm on';m.style.width='160px';
 [['開啟',()=>galOpen(c.id)],['刪除',async()=>{if(await uiConfirm('要刪除這個檔案嗎？\n編輯內容將無法復原。',{title:'刪除檔案',ok:'刪除'})){await galDel(c.id);galRender()}}]].forEach(([t,fn])=>{const b=document.createElement('button');b.type='button';b.className='ddi';b.textContent=t;b.onclick=()=>{close();fn()};m.appendChild(b)});
 document.body.appendChild(m);m.style.left=Math.max(8,Math.min(e.clientX,innerWidth-168))+'px';m.style.top=Math.max(8,Math.min(e.clientY,innerHeight-m.offsetHeight-8))+'px'})}
 </script>
+<style>
+/* 色彩分級：菱形圖示右尖端對齊色環右緣（含按鈕內留白約 9px）（色環中心偏右 25px、半徑 95px） */
+#cgrow>.vkw{right:max(0px,calc(50% - 129px))}
+/* 淡入淡出控制：深色圓角框＋指向上方滑桿的三角箭頭 */
+.vke.open{position:relative;margin:11px 0 6px;padding:8px 8px 2px;background:#0b0b0d;border-radius:14px}
+.vke.open::before{content:'';position:absolute;left:50%;bottom:100%;margin-left:-10px;border:10px solid transparent;border-top-width:0;border-bottom-color:#0b0b0d}
+.vke.open>div:first-child{padding:0 6px}
+/* 色彩分級的箭頭對準色環中心 */
+#cgrow>.vke.open::before{left:calc(50% + 25px)}
+</style>
+<style>
+/* 「新建遮罩」與下方區塊的分隔線：加粗、提亮、貼齊面板兩側 */
+#p-mask>#mgrp,#p-mask>#mctl{margin:20px -16px 0;padding:18px 16px 0;border-top:2px solid #55555c}
+#p-mask>#mgrp:not(.hid)+#mctl{margin:14px 0 0;padding:16px 0 0;border-top:1px solid var(--ln)}
+</style>
+<style>
+/* 我的調色盤：與 HSL 顏色選項相同的中空圓環，選取時填滿並出現白點 */
+#pcus button{position:relative;overflow:hidden;width:30px;height:30px;border:2px solid transparent}
+#pcus button.on{border-color:transparent;transform:none}
+#pcus button::before,#pcus button::after{content:'';position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none}
+#pcus button::after{width:24px;height:24px;background:var(--pn);transform:translate(-50%,-50%) scale(1);transition:transform .3s ease .22s}
+#pcus button::before{z-index:1;width:9px;height:9px;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.6);transform:translate(-50%,-50%) scale(0);transition:transform .22s ease}
+#pcus button.on::after{transform:translate(-50%,-50%) scale(0);transition:transform .2s ease}
+#pcus button.on::before{transform:translate(-50%,-50%) scale(1);transition:transform .24s ease-out .18s}
+</style>
 </body></html>
 
