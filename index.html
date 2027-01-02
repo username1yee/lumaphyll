@@ -2109,7 +2109,7 @@ q('.mx').onclick=()=>{delDepth(m);delNormal(m);mods.splice(idx,1);chips();commit
 if(m.open){const b=document.createElement('div');b.className='mb';card.appendChild(b);modBody(m,b)}box.appendChild(card)});chips()}
 const EFL=[['dsoft','暗柔光','用黑色圖層以柔光混合疊在照片上，加深中間調、讓畫面更沉穩濃郁；可分別保護暗部與亮部。'],['nr','雜訊減少','用多尺度小波分別處理亮度與色彩雜訊：細顆粒和大塊色斑都能去除，同時盡量保留邊緣與紋理。'],['cst','色彩空間轉換 (CST)','把影像從「輸入色彩空間＋Gamma」轉成「輸出色彩空間＋Gamma」。可獨立使用，也可放在 LUT 前面，把照片先轉成 LUT 需要的空間。'],['glare','眩光','讓畫面的亮部散發光芒：可做出柔和的霧光、十字星芒、圓形光斑或從光源中心灑落的聖光，營造夢幻、璀璨的氛圍。'],['haze','濛霧','在遠處或霧氣較濃的地方加入霧氣，營造空氣感：預設用暗通道估計霧的分布，也可切換成依深度圖計算。'],['dof','景深模糊','依深度圖模糊焦點以外的區域，突顯主體。'],['dehaze','去朦朧','去除霧氣讓畫面更通透：預設用暗通道先驗，也可切換成直接用深度圖當透射率。'],['texture','紋理','加強或柔化中等大小的細節（皮膚、布料、樹葉、岩石），不大幅改變整體明暗與顏色。正值讓質感更清楚，負值可柔膚並保留最細的紋路。'],['clarity','清晰度','加強或柔化中間調的局部對比，讓質感更立體；亮部與暗部會自動保護，避免過曝與死黑。負值會變成柔霧感。'],['sharp','銳利度','亮度通道的銳利化：可調強度、半徑、細節與遮色。'],['vig','暈影','在照片四周加入漸層，可變暗、變亮或染色，引導視線。'],['ca','色差','模擬鏡頭邊緣的折射色散：紅、綠、藍三色依不同倍率縮放，可拖移畸變中心。'],['lim','波形限制','限制波形的最小／最大值：把暗部往上提、亮部往下壓，影響範圍內的拉動量由強漸弱。'],['ramp','色彩漸層節點','把亮度、飽和度、深度或法線，依漸層上的節點對應成顏色。可新增／刪除／移動節點，並設定顏色與插值方式。'],['relight','重新打光','用深度圖與法線圖重新打光，可新增多盞燈並在預覽圖上拖曳燈泡。'],['grain','顆粒','模擬底片的銀鹽顆粒：可調強度、尺寸、不規則度，以及隨亮度變化的顆粒量與彩色顆粒，營造類比質感。'],['lut','LUT','上傳 .cube 3D LUT 檔案，並設定 LUT 的輸入／輸出色彩空間與 Gamma。'],['cmatch','色彩匹配','上傳一張參考照片，以 Lab 統計色彩轉移，把目前照片的色調與色彩氛圍調整成接近參考照片。'],['vhs','VHS 錄影帶','模擬老式錄影機畫質：色彩溢散、水平拖影、追蹤失真、掃描線與雜訊，並可加上日期／REC 攝影機資訊。降低解析度縮放時，輸出照片的解析度也會真的變小；移除效果後即恢復原本畫質。']];let efSel=null;
 {const d=document.createElement('div');d.id='mdl';d.innerHTML='<div id="mdlc" role="dialog" aria-modal="true" aria-label="新增效果"><div id="mdlh"><b>新增效果</b><button id="mdlx" aria-label="關閉">✕</button></div><div id="mdll"></div><div id="mdlf"><button id="mdlok" class="pri" disabled>確定</button></div></div>';document.body.appendChild(d);
-const L_=$('#mdll'),CATS=[['光線與氛圍',['glare','dsoft','relight','vig','haze','dehaze','texture','clarity','sharp']],['鏡頭模擬',['ca','grain','vhs','dof']],['工具',['nr','cst','lim','ramp','cmatch','lut']]],EM=Object.fromEntries(EFL.map(q=>[q[0],q]));
+const L_=$('#mdll'),CATS=[['光線與氛圍',['glare','dsoft','vig','haze','relight']],['細節',['dehaze','texture','clarity','sharp','nr']],['鏡頭模擬',['grain','dof','ca','vhs']],['工具',['cst','lim','ramp','cmatch','lut']]],EM=Object.fromEntries(EFL.map(q=>[q[0],q]));
 CATS.forEach(([cn,ts])=>{const g=document.createElement('div');g.className='mcat';const h=document.createElement('button');h.type='button';h.className='mch';h.setAttribute('aria-expanded','true');h.innerHTML='<span>'+cn+'</span><b class="mcv"></b>';
 const bd=document.createElement('div'),inn=document.createElement('div');bd.className='mcb';inn.className='mci';bd.appendChild(inn);
 h.onclick=()=>{const c=g.classList.toggle('cl');h.setAttribute('aria-expanded',String(!c))};
@@ -2863,6 +2863,9 @@ async function imgGen(kind){if(!bmp){uiAlert('請先開啟照片');return}if(img
   else{const f=await depthGenerate(dsRes(r));if(t===DG.tok)await depthReplace(f)}}
  catch(err){if(!(err&&err.cx))uiAlert('無法生成'+(kind=='n'?'法線圖':'深度圖')+'：'+err.message)}
  finally{imgBusy=0;imgPage()}}
+{[['fif','fidl','file','depth','下載深度圖'],['fnf','fndl','nfile','normal','下載法線圖']].forEach(([inp,id,key,tag,label])=>{const b=document.createElement('button');b.id=id;b.className='ib hid';b.title=label;b.setAttribute('aria-label',label);b.style.cssText='background:var(--ac);color:#06121f;border-color:var(--ac)';b.innerHTML=DLI;
+b.onclick=()=>{const f=DG[key];if(f)saveBlob(f,(galName||'photo')+'_'+tag+'.'+extOf(f,'png'),f.type||'image/png')};$('#'+inp).closest('label').before(b)});
+const ip1=imgPage;imgPage=function(){ip1();$('#fidl').classList.toggle('hid',!DG.file);$('#fndl').classList.toggle('hid',!DG.nfile)}}
 $('#figen').onclick=()=>imgGen('d');$('#fngen').onclick=()=>imgGen('n');
 $('#fidel').onclick=async()=>{if(!DG.file||imgBusy)return;if(!await uiConfirm('移除目前的深度圖？使用這張深度圖的效果會暫時失效，可以用復原找回。',{title:'移除深度圖',ok:'移除'}))return;
  mods.forEach(m=>{if(DM.has(m.id)||m.dv){delDepth(m);m.dv=0}});DG.file=null;DG.tDepth='';modRender();render();imgPage();commit()};
@@ -4048,7 +4051,8 @@ document.body.appendChild(m);m.style.left=Math.max(8,Math.min(e.clientX,innerWid
 </style>
 <style>
 /* 遮罩動作按鈕放大 */
-#mmode{gap:4px}#mmode button{min-height:56px;padding:0 14px;border-radius:14px}#mmode button svg{width:34px;height:34px}#mmode button span{font-size:16px}
+#mmode{gap:2px}#mmode button{min-height:48px;padding:0 10px;border-radius:12px}#mmode button svg{width:29px;height:29px}#mmode button span{font-size:15px}
 </style>
+<style>#fnimg .bar{margin-top:12px}</style>
 </body></html>
 
