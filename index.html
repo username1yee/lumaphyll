@@ -497,7 +497,7 @@ const VS=`#version 300 es
 out vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}`;
 const FS=`#version 300 es
 precision highp float;in vec2 uv;out vec4 o;uniform sampler2D t,bm,dm,og;uniform vec4 ef;uniform vec3 hz;uniform int hm,hd,fst,fin,pf,dzOn;uniform float hk,rowsN;uniform vec4 dz;uniform vec3 dzA;
-const int N=6;uniform int n,show,lg,shg,mo,vm,hdr;uniform float off;uniform sampler2D cu;uniform float cuf[N];uniform float fmOn[N];uniform sampler2D fm1,fm2,fm3,fm4,fm5;
+const int N=6;uniform int n,show,lg,shg,mo,vm,hdr;uniform float off;uniform sampler2D cu,brm;uniform int brOn;uniform float cuf[N];uniform float fmOn[N];uniform sampler2D fm1,fm2,fm3,fm4,fm5;
 uniform vec4 u0[N],u1[N],u2[N],u3[N],g0[N],g1[N];uniform vec3 hs[N*8];uniform vec4 hxs[N*8];uniform vec4 cgv[N*4];uniform float cbd[N];uniform float cbl[N],wht[N];uniform mat3 cal[N];uniform vec4 lk[N];
 const float H[8]=float[8](0.,30.,60.,120.,180.,240.,275.,320.);
 vec3 r2h(vec3 c){float M=max(c.r,max(c.g,c.b)),m=min(c.r,min(c.g,c.b)),d=M-m,l=(M+m)*.5,h=0.,s=0.;
@@ -532,6 +532,8 @@ vec3 tnz(vec3 c,vec4 Q){float L=dot(c,vec3(.299,.587,.114));float d=Q.y*.25*bmpf
 vec3 a=max(c+d,0.),b=c*(max(L+d,0.)/max(L,1e-3));return mix(a,b,smoothstep(0.,.15,L));}
 vec3 adj(vec3 c,int i){vec4 A=u0[i],B=u1[i],C=u2[i];
 c=cal[i]*c;if(hdr==0)c=clamp(c,0.,1.);
+if(C.z!=0.){float k=C.z/100.,Y=dot(c,vec3(.299,.587,.114)),b=brOn>0?textureLod(brm,vec2(uv.x,1.-uv.y),0.).r:Y,q=clamp(b,0.,1.),r=1.-q,
+d=k*(.9*q*r*r-.6*q*q*q*r),Ln=max(Y+d+(Y-b)*.35*k,0.);c*=min(Ln/max(Y,1e-3),4.);if(hdr==0)c=clamp(c,0.,1.);}
 if(cuf[i]>.5){vec3 cc0=clamp(c,0.,1.),rs0=hdr==1?c-cc0:vec3(0.);c=cc0;c=vec3(cvk(c.r,i,3),cvk(c.g,i,3),cvk(c.b,i,3));c=vec3(cvk(c.r,i,0),cvk(c.g,i,1),cvk(c.b,i,2));c=hdr==1?c+rs0:gm(c,vec3(.299,.587,.114),true);}
 c=hdr==1?sp(c,2.2):pow(max(c,0.),vec3(2.2));c*=exp2(A.x/50.+(B.y<0.?B.y:B.y*.35));
 float T=B.z/100.,I=B.w/100.;vec3 wbm=vec3((1.+.35*T)*(1.+.12*I),(1.+.08*T)*(1.-.25*I),(1.-.45*T)*(1.+.12*I));{vec3 g_=hdr==1?c:gm(c,vec3(.2126,.7152,.0722),A.x!=0.||B.y!=0.);g_=hdr==1?g_*wbm:clamp(g_*wbm,0.,1.);c=hdr==1?sp(g_,1./2.2):pow(g_,vec3(1./2.2));}if(B.y>0.){c+=B.y*.11;if(hdr==0)c=gmk(c,vec3(.299,.587,.114),true,false);}
@@ -610,7 +612,8 @@ float Y2=Y<=.7?Y:.7+.3*tanh(min((Y-.7)/.3,12.));
 vec3 d=c-Y,lm=mix((1.-Y2)/max(d,vec3(1e-6)),Y2/max(-d,vec3(1e-6)),step(0.,-d));float rho=1./max(min(lm.x,min(lm.y,lm.z)),1e-6),kn=.85,r2=rho<kn?rho:kn+(1.-kn)*tanh(min((rho-kn)/(1.-kn),12.));
 return clamp(Y2+d*(r2/rho),0.,1.);}
 void main(){vec3 c=texture(t,uv).rgb;vec2 p=vec2(uv.x,1.-uv.y);
-if(ty==1){float d=dk==1?1.-texture(dm,uv).r:dot(texture(dm,p).rgb,vec3(.299,.587,.114));if(a.z>.5)d=1.-d;d=clamp((d-.5)*a.y+.5,0.,1.);float ds_=clamp(a.w/100.,0.,.95),fz=clamp(((1.-d)-ds_)/(1.-ds_),0.,1.);c=mix(c,clamp(bl(clamp(c,0.,1.),col,float(hm)),0.,1.),clamp(fz*a.x/100.,0.,1.));}
+if(ty==3){c=clamp(c,0.,1.);float L=dot(c,vec3(.299,.587,.114)),w=a.x*(1.-a.y*(1.-smoothstep(0.,.6,L)))*(1.-a.z*smoothstep(.4,1.,L));c=mix(c,c*c,w);}
+else if(ty==1){float d=dk==1?1.-texture(dm,uv).r:dot(texture(dm,p).rgb,vec3(.299,.587,.114));if(a.z>.5)d=1.-d;d=clamp((d-.5)*a.y+.5,0.,1.);float ds_=clamp(a.w/100.,0.,.95),fz=clamp(((1.-d)-ds_)/(1.-ds_),0.,1.);c=mix(c,clamp(bl(clamp(c,0.,1.),col,float(hm)),0.,1.),clamp(fz*a.x/100.,0.,1.));}
 else{float z=dot(texture(dm,p).rgb,vec3(.3333)),fr=clamp(((a.z>.5?z:1.-z)-.5)*a.y+.5,0.,1.),w=clamp(a.x/100.*fr,0.,1.);
 c=clamp(c,0.,1.);
 c=c*(1.-9.*w/100.)+(-27.*w)/100.*.3*(1.-c);
@@ -719,7 +722,8 @@ void main(){
 if(ty==0){float m=1.;for(int i=-32;i<=32;i++){vec2 q=uv+dir*(float(i)/32.);vec3 c=clamp(texture(t,q).rgb,0.,1.);m=min(m,min(c.r/A.r,min(c.g/A.g,c.b/A.b)));}o=vec4(clamp(m,0.,1.),0.,0.,1.);return;}
 if(ty==1){float m=1.;for(int i=-32;i<=32;i++){vec2 q=uv+dir*(float(i)/32.);m=min(m,texture(t,q).r);}o=vec4(m,0.,0.,1.);return;}
 if(ty<4){float yc=Lm(texture(g,uv).rgb),acc=0.,ws=0.;for(int i=-16;i<=16;i++){float u=float(i)/16.*3.,df;vec2 q=uv+dir*(float(i)/16.);df=Lm(texture(g,q).rgb)-yc;float w=exp(-.5*u*u)*exp(-df*df/(2.*a.w*a.w));acc+=w*texture(t,q).r;ws+=w;}o=vec4(acc/ws,0.,0.,1.);return;}
-vec3 I=clamp(texture(t,uv).rgb,0.,1.);float dc=texture(g,uv).r,tt=clamp(1.-a.x*dc,a.z,1.);vec3 J=(I-A)/tt+A;float Y=Lm(I);J=mix(J,I,a.y*smoothstep(.5,.98,Y));o=vec4(clamp(J,0.,1.),1.);}`;
+vec3 I=clamp(texture(t,uv).rgb,0.,1.);float dc;if(ty==5){float z=dot(texture(g,vec2(uv.x,1.-uv.y)).rgb,vec3(.3333));dc=clamp(((dir.y>.5?z:1.-z)-.5)*dir.x+.5,0.,1.);}else dc=texture(g,uv).r;
+float tt=clamp(1.-a.x*dc,a.z,1.);vec3 J=(I-A)/tt+A;float Y=Lm(I);J=mix(J,I,a.y*smoothstep(.5,.98,Y));o=vec4(clamp(J,0.,1.),1.);}`;
 const FSMX=`#version 300 es
 precision highp float;in vec2 uv;out vec4 o;uniform sampler2D t,e,mk;
 void main(){o=vec4(mix(texture(t,uv).rgb,texture(e,uv).rgb,clamp(texture(mk,uv).r,0.,1.)),1.);}`;
@@ -860,7 +864,7 @@ void main(){vec3 src=clamp(texture(t,uv).rgb,0.,1.);vec3 lab=r2l(src);vec3 k=rs/
 o=vec4(clamp(l2r(mix(lab,mt,a)),0.,1.),1.);}`;
 var progR,lR={},progRP,lP={},rampTx=null,progMX,MKB=null,glMask=0,luid=0;var BF=null,BP=null,FW=0,FH=0,proxyOn=false,progVH,lVH={},VHO=null;
 const gl=$('#gl').getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
-const zero=()=>({wexp:0,exposure:0,contrast:0,lift:0,gamma:0,gain:0,highlights:0,shadows:0,whites:0,blacks:0,temp:0,tint:0,vibrance:0,saturation:0,whiteness:0,haze:0,hcon:0,crh:0,crs:0,cgh:0,cgs:0,cbh:0,cbs:0,balr:0,balg:0,balb:0});
+const zero=()=>({brilliance:0,wexp:0,exposure:0,contrast:0,lift:0,gamma:0,gain:0,highlights:0,shadows:0,whites:0,blacks:0,temp:0,tint:0,vibrance:0,saturation:0,whiteness:0,haze:0,hcon:0,crh:0,crs:0,cgh:0,cgs:0,cbh:0,cbs:0,balr:0,balg:0,balb:0});
 const mk=(name)=>({uid:++luid,name,vis:1,type:'linear',x1:.5,y1:.3,x2:.5,y2:.6,ang:0,feather:50,inv:0,amt:100,hcol:'#c8d2dc',hh:210,hs:22,hl:82,hmode:0,hinv:0,ex:.5,ey:.5,strokes:[],extra:[],ci:0,op:'add',img:'',slot:0,pts:[],sm:0,lk:1,hue:-1,sat:0,lum:-1,range:50,hlo:-1,hhi:-1,llo:-1,lhi:-1,rf:30,p:zero(),cv:defCv(),hsl:Array.from({length:8},()=>[0,0,0]),hx:[],cgr:[25,75],cgb:0,cgbl:50,cg:[[0,0,0,100],[0,0,0,100],[0,0,0,100],[0,0,0,100]]});
 const mkComp=(t,op)=>({type:t,op:op=='sub'?'sub':op=='int'?'int':'add',x1:.5,y1:.3,x2:.5,y2:.6,ang:0,feather:50,inv:0,ex:.5,ey:.5,strokes:[],hue:-1,sat:0,lum:-1,range:50,hlo:-1,hhi:-1,llo:-1,lhi:-1,rf:30,img:'',slot:0,pts:[],sm:0,lk:1});
 let maskMode='new',pendSub=false,maskView=0;const IMG=new Map();
@@ -978,7 +982,7 @@ gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTextur
 function calMat(p){const C=['cr','cg','cb'].map((n,k)=>{const v=[0,0,0],h=(p[n+'h']||0)/200,q=1+(p[n+'s']||0)*.006;v[k]=1;v[(k+(h>0?1:2))%3]+=Math.abs(h);const m=(v[0]+v[1]+v[2])/3;return v.map(x=>m+(x-m)*q)}),R=[0,1,2].map(r=>C[0][r]+C[1][r]+C[2][r]);const w=['balr','balg','balb'].map(n=>Math.pow(2,(p[n]||0)/250)),Y=.299*w[0]+.587*w[1]+.114*w[2];return C.flatMap(c=>c.map((x,r)=>x/R[r]*w[r]/Y))}
 function upBatch(E){const u0=new Float32Array(24),u1=new Float32Array(24),u2=new Float32Array(24),u3=new Float32Array(24),g0=new Float32Array(24),g1=new Float32Array(24),lk=new Float32Array(24),hs=new Float32Array(144),cgv=new Float32Array(96),cbl=new Float32Array(6),wht=new Float32Array(6),cbd=new Float32Array(6),hxu=new Float32Array(192).fill(-1),cu=new Uint8Array(6144),cuf=new Float32Array(6),cal=new Float32Array(54);
 E.forEach((e,i)=>{const x=e.x,c=e.c,p=x.p,b=!e.k;if(b){u0.set([p.exposure,p.contrast,p.lift,p.gamma],i*4);u3.set([p.highlights||0,p.shadows||0,p.whites||0,p.blacks||0],i*4);u1.set([p.gain,p.wexp||0,p.temp,p.tint],i*4);cbd[i]=(x.cgbl==null?50:x.cgbl)/100;hs.set(x.hsl.flat(),i*24);(x.hx||[]).forEach((q,k)=>hxu.set([q.v[0],q.v[1],q.v[2],q.hue],(i*8+k)*4));cgv.set(x.cg.flat(),i*16);cbl[i]=x.cgb||0;wht[i]=p.whiteness||0;cvFill(x.cv,i,cu,cuf)}
-cal.set(calMat(b?p:{}),i*9);u2.set([b?p.vibrance:0,b?p.saturation:0,0,c.ang||0],i*4);g0.set([TY[c.type]||0,c.type=='image'||c.type=='brush'?0:c.feather,c.inv,x.amt],i*4);
+cal.set(calMat(b?p:{}),i*9);u2.set([b?p.vibrance:0,b?p.saturation:0,b?p.brilliance||0:0,c.ang||0],i*4);g0.set([TY[c.type]||0,c.type=='image'||c.type=='brush'?0:c.feather,c.inv,x.amt],i*4);
 g1.set(c.type=='brush'||c.type=='image'||c.type=='poly'?[c.slot,0,0,0]:c.type=='depth'?cbDep(c):c.type=='color'?cbc(c):c.type=='lum'?cbLum(c):[c.x1,c.y1,c.x2,c.y2],i*4);lk.set([c.op=='int'?2:c.op=='sub'?1:0,e.k?1:0,e.last,c.ch?1:0],i*4)});
 gl.uniformMatrix3fv(locs.cal,false,cal);gl.uniform1fv(locs.cuf,cuf);gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,cut);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,6,0,gl.RGBA,gl.UNSIGNED_BYTE,cu);gl.activeTexture(gl.TEXTURE0);gl.uniform4fv(locs.u0,u0);gl.uniform4fv(locs.u1,u1);gl.uniform4fv(locs.u2,u2);gl.uniform4fv(locs.u3,u3);gl.uniform4fv(locs.g0,g0);gl.uniform4fv(locs.g1,g1);gl.uniform4fv(locs.lk,lk);gl.uniform3fv(locs.hs,hs);gl.uniform4fv(locs.hxs,hxu);gl.uniform4fv(locs.cgv,cgv);gl.uniform1fv(locs.cbl,cbl);gl.uniform1fv(locs.wht,wht);gl.uniform1fv(locs.cbd,cbd);fmPrep(E);}
 function maskIdx(m){if(!m.mkOn||!m.mk)return 0;const i=L.findIndex(l=>l.uid===m.mk);return i>0?i:0}
@@ -991,9 +995,16 @@ const cs=[x,...x.extra],E=[{x:ZERO,c:ZERO,k:0,last:0},...cs.map((c,k)=>({x,c,k,l
 gl.useProgram(prog);upBatch(E);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tex);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
 gl.uniform1i(locs.og,3);gl.uniform1f(locs.off,0);gl.uniform1i(locs.n,E.length);gl.uniform1i(locs.show,-1);gl.uniform1i(locs.shg,-1);gl.uniform1i(locs.fst,0);gl.uniform1i(locs.fin,0);gl.uniform1i(locs.pf,0);gl.uniform1i(locs.mo,1);
 gl.viewport(0,0,iw,ih);gl.bindFramebuffer(gl.FRAMEBUFFER,MKB.fb);gl.drawArrays(gl.TRIANGLES,0,3);gl.uniform1i(locs.mo,0);return 1}
-function draw(exp){if(!bmp||!gl)return;if(VX.on){vxApplyKf(VX.t);vxApplySk(VX.t)}if(bdirty){bdirty=false;uploadAtlas();SC.atV++}
+var BR=null;
+function brPrep(){if(!L.some(l=>l.p.brilliance))return;const key=[VX.file,VX.on?VX.t:0,iw,ih].join();
+if(!BR||BR.bmp!==bmp||BR.key!==key){const k=Math.min(1,1024/Math.max(iw,ih)),w=Math.max(16,Math.round(iw*k)),h=Math.max(16,Math.round(ih*k));
+gl.activeTexture(gl.TEXTURE0);if(!BR||BR.w!==w||BR.h!==h){if(BR){gl.deleteFramebuffer(BR.o.fb);gl.deleteTexture(BR.o.tx)}BR={w,h,o:gbMk(w,h)}}BR.bmp=bmp;BR.key=key;
+BR.ok=!!GF;if(GF){const si=iw,sh=ih;iw=w;ih=h;try{gfRun(tex,null,Math.max(w,h)*.04,.01,BR.o.fb)}finally{iw=si;ih=sh}}}
+gl.useProgram(prog);gl.uniform1i(gl.getUniformLocation(prog,'brm'),21);gl.uniform1i(gl.getUniformLocation(prog,'brOn'),BR.ok?1:0);
+gl.activeTexture(gl.TEXTURE21);gl.bindTexture(gl.TEXTURE_2D,BR.o.tx);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex)}
+function draw(exp){if(!bmp||!gl)return;if(VX.on){vxApplyKf(VX.t);vxApplySk(VX.t)}if(bdirty){bdirty=false;uploadAtlas();SC.atV++}brPrep();
 const ms=L.slice(1).filter(x=>x.vis),g=L[0],sel=(!exp&&tab=='mask'&&cur>0)?cL():null,alpha=!!sel&&maskView==2,ovl=!!sel&&!!sel.vis&&maskView!=2;
-const act=(!alpha&&(exp||!off))?mods.filter(m=>m.on&&(m.type!='relight'||(NT.has(m.id)&&m.lights.some(l=>l.vis)))&&(m.type=='vig'||m.type=='glare'||m.type=='ca'||m.type=='lim'||m.type=='cmatch'||m.type=='grain'||m.type=='vhs'||m.type=='clarity'||m.type=='texture'||m.type=='sharp'||m.type=='nr'||m.type=='r2l'||m.type=='cst'||(m.type=='lut'?LT.has(m.id):m.type=='ramp'?rampOk(m):((m.type=='dehaze'||m.type=='haze')&&m.dm!=1)||DM.has(m.id)))&&(m.type=='nr'?(m.la>0||m.ca>0):m.type=='lim'?(m.lo>0||m.hi>0):(m.type=='ca'||m.type=='vhs'||(m.type=='clarity'||m.type=='texture'?m.amount!=0:m.amount>0)))&&(m.type!='cmatch'||!!m.cs)):[];
+const act=(!alpha&&(exp||!off))?mods.filter(m=>m.on&&(m.type!='relight'||(NT.has(m.id)&&m.lights.some(l=>l.vis)))&&(m.type=='dsoft'||m.type=='vig'||m.type=='glare'||m.type=='ca'||m.type=='lim'||m.type=='cmatch'||m.type=='grain'||m.type=='vhs'||m.type=='clarity'||m.type=='texture'||m.type=='sharp'||m.type=='nr'||m.type=='r2l'||m.type=='cst'||(m.type=='lut'?LT.has(m.id):m.type=='ramp'?rampOk(m):((m.type=='dehaze'||m.type=='haze')&&m.dm!=1)||DM.has(m.id)))&&(m.type=='nr'?(m.la>0||m.ca>0):m.type=='lim'?(m.lo>0||m.hi>0):(m.type=='ca'||m.type=='vhs'||(m.type=='clarity'||m.type=='texture'?m.amount!=0:m.amount>0)))&&(m.type!='cmatch'||!!m.cs)):[];
 const segs=[];{let cb=[],nb=0;const fl=()=>{segs.push({b:cb,first:!nb});nb++;cb=[]},fa=a=>act.filter(m=>fxPos(m)==a);fa(0).forEach(m=>segs.push({f:m}));
 for(let i=1;i<=L.length;i++){const e=fa(i);if(e.length){if(cb.length||!nb)fl();e.forEach(m=>segs.push({f:m}))}
 if(i<L.length&&L[i].vis&&(alpha?L[i]===sel:(L[i]===sel||!lyNeutral(L[i])))){const x=L[i],cs=[x,...x.extra];if(cb.length+cs.length>5)fl();cs.forEach((c,k)=>cb.push({x,c,k,last:k==cs.length-1?1:0}))}}
@@ -1048,6 +1059,7 @@ const bind8=tx=>{gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,tx);
 gl.activeTexture(gl.TEXTURE0);gl.useProgram(progDH);gl.disable(gl.BLEND);gl.viewport(0,0,iw,ih);gl.uniform3f(lDH.A,A[0],A[1],A[2]);gl.uniform4f(lDH.a,m.amount/100*.95,(m.hp==null?50:m.hp)/100,.15,.12);
 bind8(X.tx);pass(0,X.tx,rad/iw,0,T.fb);pass(1,T.tx,0,rad/ih,C.fb);if(GFOK()){gfRun(X.tx,C.tx,rad*(m.gr||4),.002*Math.pow(.05,(m.ge==null?50:m.ge)/100),C.fb);gl.useProgram(progDH)}else{pass(2,C.tx,3*sg/iw,0,T.fb);pass(3,T.tx,0,3*sg/ih,C.fb)}
 bind8(C.tx);gl.uniform1i(lDH.ty,4);gl.bindTexture(gl.TEXTURE_2D,X.tx);vp(last);gl.bindFramebuffer(gl.FRAMEBUFFER,last?null:T.fb);gl.drawArrays(gl.TRIANGLES,0,3);src=dst;continue}
+if(m.type=='dsoft'){const last=nxt(),dst=1-src;gl.useProgram(prog3);gl.uniform1i(l3.ty,3);gl.uniform4f(l3.a,m.amount/100,m.sp/100,m.hp/100,0);gl.bindTexture(gl.TEXTURE_2D,fbs.t[src].tx);vp(last);gl.bindFramebuffer(gl.FRAMEBUFFER,last?null:fbs.t[dst].fb);gl.drawArrays(gl.TRIANGLES,0,3);src=dst;continue}
 if(m.type=='lim'){const last=nxt(),dst=1-src;gl.useProgram(progL);gl.uniform4f(lL.a,m.lo/100,m.lor/100,m.hi/100,m.hir/100);gl.bindTexture(gl.TEXTURE_2D,fbs.t[src].tx);vp(last);gl.bindFramebuffer(gl.FRAMEBUFFER,last?null:fbs.t[dst].fb);gl.drawArrays(gl.TRIANGLES,0,3);src=dst;continue}if(m.type=='vig'){const last=nxt(),dst=1-src,col=hsl2rgbH(m.hh,m.hs/100,m.hl/100);gl.useProgram(prog5);
 if(geo){gl.uniform4f(l5.gc,crop.cx,crop.cy,crop.hw*2,crop.hh*2);gl.uniform2f(l5.ra,Math.cos(crop.a),Math.sin(crop.a))}else{gl.uniform4f(l5.gc,iw/2,ih/2,iw,ih);gl.uniform2f(l5.ra,1,0)}
 gl.uniform2f(l5.sz,iw,ih);gl.uniform4f(l5.a,m.amount/100,m.feather/200,m.radius/100,0);gl.uniform3f(l5.col,col[0],col[1],col[2]);
@@ -1060,6 +1072,10 @@ gl.activeTexture(gl.TEXTURE0);gl.useProgram(progDH);gl.disable(gl.BLEND);gl.view
 bind8(X.tx);pass(0,X.tx,rad/iw,0,T.fb);pass(1,T.tx,0,rad/ih,C.fb);if(GFOK()){gfRun(X.tx,C.tx,rad*(m.gr||4),.002*Math.pow(.05,(m.ge==null?50:m.ge)/100),C.fb)}else{pass(2,C.tx,3*sg/iw,0,T.fb);pass(3,T.tx,0,3*sg/ih,C.fb)}
 gl.useProgram(prog3);gl.uniform1i(l3.ty,1);gl.uniform1i(l3.dk,1);gl.uniform1i(l3.hm,m.mode||0);gl.uniform4f(l3.a,m.amount,hcn,m.inv,m.dist||0);gl.uniform3f(l3.col,hcol[0],hcol[1],hcol[2]);
 gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,C.tx);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,X.tx);vp(last);gl.bindFramebuffer(gl.FRAMEBUFFER,last?null:T.fb);gl.drawArrays(gl.TRIANGLES,0,3);src=dst;continue}
+if(m.type=='dehaze'){const last=nxt(),dst=1-src,A=dhAtmos(),con=m.con>=0?1+m.con/25:1+(m.con||0)/111;
+gl.useProgram(progDH);gl.disable(gl.BLEND);gl.uniform1i(lDH.ty,5);gl.uniform2f(lDH.dir,con,m.inv?1:0);gl.uniform3f(lDH.A,A[0],A[1],A[2]);gl.uniform4f(lDH.a,m.amount/100*.37*.95,(m.hp==null?50:m.hp)/100,.15,0);
+gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,DM.get(m.id).tx);gl.activeTexture(gl.TEXTURE0);
+gl.bindTexture(gl.TEXTURE_2D,fbs.t[src].tx);vp(last);gl.bindFramebuffer(gl.FRAMEBUFFER,last?null:fbs.t[dst].fb);gl.drawArrays(gl.TRIANGLES,0,3);src=dst;continue}
 const d=DM.get(m.id),con=m.con>=0?1+m.con/25:1+(m.con||0)/111;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,d.tx);gl.activeTexture(gl.TEXTURE0);
 if(m.type=='dof'){const X=fbs.t[src],Y=fbs.t[1-src],C=fbs.c,mip=tx=>{gl.bindTexture(gl.TEXTURE_2D,tx);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)};
 gl.useProgram(prog2);gl.uniform2f(l2.res,iw,ih);gl.uniform4f(l2.dp,m.focus/100,m.range/100,m.amount/100*.025*Math.max(iw,ih),m.inv);gl.uniform1f(l2.bk,m.bk/100*3);
@@ -1211,8 +1227,11 @@ const t0=performance.now(),st=n=>{const k=Math.min(1,(n-t0)/320);if(k>=1){fin();
 i.addEventListener('pointerdown',()=>cancelAnimationFrame(rz));d._sy=sync;(reg||S).push(sync);sync();return{d,i,sync}}
 const P=(k)=>[()=>cL().p[k],v=>cL().p[k]=v];
 slider($('#p-light'),'wexp','曝光',-5,5,0,()=>cL().p.wexp||0,v=>cL().p.wexp=v,null,null,null,null,.01);
+slider($('#p-light'),'brilliance','增艷',-100,100,0,()=>cL().p.brilliance||0,v=>cL().p.brilliance=v);
 [['exposure','明度'],['contrast','對比'],['highlights','亮部'],['shadows','陰影'],['whites','白色'],['blacks','黑色'],['lift','提升'],['gamma','伽瑪'],['gain','增益']].forEach(([k,n])=>slider($('#p-light'),k,n,-100,100,0,...P(k)));
 slider($('#p-light'),'whiteness','偏移',-100,100,0,...P('whiteness'));
+{const pl=$('#p-light'),row=k=>pl.querySelector('[data-id='+k+']');row('contrast').after(row('brilliance'));
+['highlights','lift'].forEach(k=>{const h=document.createElement('div');h.style.cssText='border-top:1px solid var(--ln);margin:4px 0 16px';row(k).before(h)})}
 [['vibrance','自然飽和度'],['saturation','飽和度']].forEach(([k,n])=>slider($('#p-color'),k,n,-100,100,0,...P(k)));
 window.wbSl={t:slider($('#wbx-sl'),'temp','色溫',2000,10000,6000,()=>Math.round((6000+cL().p.temp*40)/100)*100,v=>cL().p.temp=(v-6000)/40,null,'',1,null,100),n:slider($('#wbx-sl'),'tint','色調',-50,50,0,()=>Math.round(cL().p.tint/2),v=>cL().p.tint=v*2)};
 wbSl.t.i.dataset.zero=6000;wbSl.t.d._vkp=['p','temp'];wbSl.n.d._vkp=['p','tint'];
@@ -1298,8 +1317,20 @@ const palGen=()=>HARM[pal.m](pal).map(([h,sa,l])=>wcol(((h%360)+360)%360,cl(sa-(
 let pw=null;
 function sw_(par,list,sel,fn){const old=new Map([...par.querySelectorAll('button')].map(b=>[b.dataset.c,b]));const keep=list.map(c=>{const b=old.get(c)||document.createElement('button');old.delete(c);return b});
 [...par.children].forEach(n=>{if(!keep.includes(n))n.remove()});
-keep.forEach((b,i)=>{const c=list[i];b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label',c);b.title=c;b.classList.add('pdot');b.classList.toggle('on',i===sel);b.onclick=()=>fn(c,i);if(par.children[i]!==b)par.insertBefore(b,par.children[i]||null)})}
-function addPal(a){a.forEach(c=>{if(!pal.cols.includes(c)&&pal.cols.length<30)pal.cols.push(c)});palRender();commit()}
+keep.forEach((b,i)=>{const c=list[i];b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label',c);b.title=c;b.classList.add('pdot');b.classList.toggle('on',i===sel);b.onclick=()=>fn(c,i,b);if(par.children[i]!==b)par.insertBefore(b,par.children[i]||null)})}
+function palCalm(){return matchMedia('(prefers-reduced-motion:reduce)').matches}
+function palOpen(el){return el._an?el._open:!el.classList.contains('hid')}
+function palFold(el,open){const cs=()=>{const c=getComputedStyle(el);return{height:el.offsetHeight+'px',marginTop:c.marginTop,marginBottom:c.marginBottom,opacity:c.opacity}};
+ const cur=el._an?cs():null;if(el._an){el._an.cancel();el._an=null}el._open=open;el.classList.remove('hid');
+ if(palCalm()||!el.animate||!el.offsetParent){el.classList.toggle('hid',!open);el.style.overflow='';return}
+ const full=cs(),zero={height:'0px',marginTop:'0px',marginBottom:'0px',opacity:0};el.style.overflow='hidden';
+ const a=el._an=el.animate(open?[cur||zero,full]:[cur||full,zero],{duration:280,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+ a.onfinish=()=>{el._an=null;el.classList.toggle('hid',!open);el.style.overflow='';a.cancel()}}
+/* 點選色塊：先縮一下，再收起調色盤（用 transform，避免和按壓效果的 scale 打架） */
+function palPick(b,el,apply){if(el._busy)return;apply();if(palCalm()||!b.animate){palFold(el,false);return}
+ el._busy=1;b.animate([{transform:'scale(1)'},{transform:'scale(.7)'},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});setTimeout(()=>{el._busy=0;palFold(el,false)},220)}
+function addPal(a){const n=pal.cols.length;a.forEach(c=>{if(!pal.cols.includes(c)&&pal.cols.length<30)pal.cols.push(c)});palRender();commit();
+ if(!palCalm())[...$('#pcus').children].slice(n).forEach((b,i)=>b.animate&&b.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.25)',opacity:1,offset:.65},{transform:'scale(1)',opacity:1}],{duration:340,delay:i*55,easing:'ease-out',fill:'backwards'}))}
 function palRender(){sw_($('#pgen'),palGen(),-1,c=>addPal([c]));sw_($('#pcus'),pal.cols,pal.sel,(c,i)=>{pal.sel=i;palRender()});
 $('#pbase').classList.toggle('hid',!(pal.sel>=0&&pal.cols[pal.sel]));$('#pcn').innerHTML=pal.sel>=0&&pal.cols[pal.sel]?hxSpan(pal.cols[pal.sel].toUpperCase()):'';
 $('#prd').innerHTML='基準色 '+hxSpan(wcol(pal.h,pal.s).toUpperCase());pw&&pw.update();
@@ -1569,7 +1600,7 @@ document.querySelector('#tabs button[data-t=crop]').onclick=cropEnter;$('#crdone
 $('#ftp').onclick=()=>palGo(true,'pal');$('#fpback').onclick=()=>palGo(false);
 function dzSync(){}
 
-const MT={nr:'雜訊減少',r2l:'轉Log',cst:'CST',glare:'眩光',haze:'濛霧',dof:'景深模糊',dehaze:'去朦朧',vig:'暈影',ca:'色差',lim:'波形限制',ramp:'色彩漸層節點',relight:'重新打光',cmatch:'色彩匹配',grain:'顆粒',lut:'LUT',vhs:'VHS 錄影帶',texture:'紋理',clarity:'清晰度',sharp:'銳利度'};
+const MT={dsoft:'暗柔光',nr:'雜訊減少',r2l:'轉Log',cst:'CST',glare:'眩光',haze:'濛霧',dof:'景深模糊',dehaze:'去朦朧',vig:'暈影',ca:'色差',lim:'波形限制',ramp:'色彩漸層節點',relight:'重新打光',cmatch:'色彩匹配',grain:'顆粒',lut:'LUT',vhs:'VHS 錄影帶',texture:'紋理',clarity:'清晰度',sharp:'銳利度'};
 function labCPU(r,g,b){const lin=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)};r=lin(r);g=lin(g);b=lin(b);
 const x=(.4124564*r+.3575761*g+.1804375*b)/.95047,y=.2126729*r+.7151522*g+.0721750*b,z=(.0193339*r+.1191920*g+.9503041*b)/1.08883,f=t=>t>.008856452?Math.cbrt(t):7.787037*t+16/116,fx=f(x),fy=f(y),fz=f(z);return[116*fy-16,500*(fx-fy),200*(fy-fz)]}
 function labStats(d){const m=[0,0,0],q=[0,0,0];let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<10)continue;const l=labCPU(d[i],d[i+1],d[i+2]);for(let k=0;k<3;k++){m[k]+=l[k];q[k]+=l[k]*l[k]}n++}n=Math.max(n,1);
@@ -1645,7 +1676,7 @@ if(sc<1){const w=Math.round(b.width*sc),h=Math.round(b.height*sc);b.close();b=aw
 const tx=NT.get(m.id)||gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b);
 [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.activeTexture(gl.TEXTURE0);b.close();
 NT.set(m.id,tx);NF.set(m.id,f);if(nv)m.nv=nv;else{m.nv=++nvc;NEPF.set(m.nv,f)}NMV.set(m.id,m.nv)}
-const newLight=()=>({vis:1,lx:.5,ly:.4,lz:.5,li:1,amb:.15,spec:.3,wr:.25,rad:100,ck:'',cka:1,ka:100,ki:0,ks:100,hh:40,hs:100,hl:80});const MD={nr:()=>({la:40,ld:50,lc:0,ca:40,cd:50,csm:50}),cst:()=>({scs:0,sgm:3,ocs:0,ogm:3,tm:1,gm:1,hl:4,exp:0,ev:0,adv:0,amount:100}),texture:()=>({amount:30}),clarity:()=>({amount:30,hp:50,hr:2,he:50}),sharp:()=>({amount:40,radius:1,detail:25,msk:0}),relight:()=>({lights:[newLight()],ds:.15,thr:.1,fe:30,bm:1,amount:65,fy:1,lm:1,solo:0,sm:0}),glare:()=>({hv:100,grd:0,gst:gsDef(),kind:0,cx:.5,cy:.3,rlen:70,rfade:50,rsharp:30,cglow:30,dmax:50,dmin:10,bloom:20,th:80,sm:30,amount:50,hh:40,hs:0,size:50,ssize:50,mode:1,cnt:2,ang:0,fade:50,rnd:1,thk:50,soft:20,one:0}),haze:()=>({amount:50,dist:0,con:0,hh:210,hs:22,hl:82,mode:0,dm:0,gr:4,ge:50}),dof:()=>({amount:50,focus:50,range:20,bk:30}),dehaze:()=>({amount:50,con:0,aoff:0,A:[.82,.86,.9],dm:0,hp:50,gr:4,ge:50}),vig:()=>({amount:50,feather:50,radius:60,hh:0,hs:0,hl:0}),lim:()=>({lo:0,lor:10,hi:0,hir:10}),ramp:()=>({stops:[{p:0,c:'#000000'},{p:1,c:'#ffffff'}],src:0,ip:0,mode:0,amount:100}),ca:()=>({amount:1,k:.03,blur:0,red:1.015,green:1,blue:.985,fit:1,cx:.5,cy:.5}),cmatch:()=>({amount:70,cs:null,ct:''}),lut:()=>({pass:1,ip:0,ics:0,igm:1,ocs:0,ogm:3,amount:100,lv:0}),grain:()=>({amount:28,size:1,rough:55,luma:65,chroma:8,style:1,seed:Math.round(Math.random()*300)}),vhs:()=>({res:50,strength:80,bleed:75,smear:35,noise:45,chroma:45,scan:35,tracking:50,color:40,vig:20,flick:35,seed:30,osdOn:1,osdDate:vhsNow()[0],osdTime:vhsNow()[1],osdCnt:'00:12:34',osdSize:160,osdRec:1,osdCntOn:1})};
+const newLight=()=>({vis:1,lx:.5,ly:.4,lz:.5,li:1,amb:.15,spec:.3,wr:.25,rad:100,ck:'',cka:1,ka:100,ki:0,ks:100,hh:40,hs:100,hl:80});const MD={dsoft:()=>({amount:50,sp:0,hp:0}),nr:()=>({la:40,ld:50,lc:0,ca:40,cd:50,csm:50}),cst:()=>({scs:0,sgm:3,ocs:0,ogm:3,tm:1,gm:1,hl:4,exp:0,ev:0,adv:0,amount:100}),texture:()=>({amount:30}),clarity:()=>({amount:30,hp:50,hr:2,he:50}),sharp:()=>({amount:40,radius:1,detail:25,msk:0}),relight:()=>({lights:[newLight()],ds:.15,thr:.1,fe:30,bm:1,amount:65,fy:1,lm:1,solo:0,sm:0}),glare:()=>({hv:100,grd:0,gst:gsDef(),kind:0,cx:.5,cy:.3,rlen:70,rfade:50,rsharp:30,cglow:30,dmax:50,dmin:10,bloom:20,th:80,sm:30,amount:50,hh:40,hs:0,size:50,ssize:50,mode:1,cnt:2,ang:0,fade:50,rnd:1,thk:50,soft:20,one:0}),haze:()=>({amount:50,dist:0,con:0,hh:210,hs:22,hl:82,mode:0,dm:0,gr:4,ge:50}),dof:()=>({amount:50,focus:50,range:20,bk:30}),dehaze:()=>({amount:50,con:0,aoff:0,A:[.82,.86,.9],dm:0,hp:50,gr:4,ge:50}),vig:()=>({amount:50,feather:50,radius:60,hh:0,hs:0,hl:0}),lim:()=>({lo:0,lor:10,hi:0,hir:10}),ramp:()=>({stops:[{p:0,c:'#000000'},{p:1,c:'#ffffff'}],src:0,ip:0,mode:0,amount:100}),ca:()=>({amount:1,k:.03,blur:0,red:1.015,green:1,blue:.985,fit:1,cx:.5,cy:.5}),cmatch:()=>({amount:70,cs:null,ct:''}),lut:()=>({pass:1,ip:0,ics:0,igm:1,ocs:0,ogm:3,amount:100,lv:0}),grain:()=>({amount:28,size:1,rough:55,luma:65,chroma:8,style:1,seed:Math.round(Math.random()*300)}),vhs:()=>({res:50,strength:80,bleed:75,smear:35,noise:45,chroma:45,scan:35,tracking:50,color:40,vig:20,flick:35,seed:30,osdOn:1,osdDate:vhsNow()[0],osdTime:vhsNow()[1],osdCnt:'00:12:34',osdSize:160,osdRec:1,osdCntOn:1})};
 const newMod=t=>({id:mid++,type:t,open:1,on:1,inv:0,fix:1,at:L.length,mkOn:0,mk:0,...MD[t]()}),hasD=m=>DM.has(m.id);
 function delDepth(m){DF.delete(m.id);DMV.delete(m.id);const d=DM.get(m.id);if(d){gl.deleteTexture(d.tx);DM.delete(m.id)}}
 function clearMods(){mods.forEach(m=>{delDepth(m);delNormal(m)});mods.length=0}
@@ -1694,14 +1725,14 @@ del.onclick=()=>{if(st.length<=2){uiAlert('至少要保留 2 個節點');return}
 build();window.vkGMk&&vkGMk(m,'gst',gw,()=>{sel=Math.min(sel,st.length-1);if(els.length!=st.length)build();else{els.forEach((e,i)=>{e.style.left=st[i].p*100+'%';e.style.background=st[i].c});draw();load()}})}
 /* 共用顏色群組：色塊＋HEX、調色盤、色相／飽和度／亮度 */
 function colorGroup(b,reg,o,ids,keys,defs,hsv,changed){const [H,S,L]=keys;
-const grp=document.createElement('div');grp.style.cssText='border:1px solid var(--ln);border-radius:10px;padding:10px 12px 0;margin:0 0 12px';
+const grp=document.createElement('div');grp.style.cssText='border:1px solid var(--ln);border-radius:14px;padding:16px 22px 6px;margin:0 -10px 14px';
 grp.innerHTML='<div style="display:flex;align-items:center;gap:8px;margin:0 0 10px"><i style="flex:none;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)"></i><b role="button" title="點一下輸入色碼" style="font-size:15px;cursor:pointer;padding:4px 2px"></b></div><div class="bar"><button style="flex:1 1 100%">使用調色盤顏色 ▾</button></div><div class="pgrid hid"></div>';b.appendChild(grp);
 const sw=grp.querySelector('i'),hx=grp.querySelector('b'),pl=grp.querySelector('.pgrid'),rows=[];let sat;
 const hex=()=>hsv?rampStr(rampRGB(o[H]%360,o[S]/100,o[L]/100)):hzHex(o[H],o[S],o[L]);
 const upd=()=>{const c=hex();sw.style.background=c;hx.textContent=c.toUpperCase();sat&&sat.i.style.setProperty('--hc','hsl('+o[H]+' 100% 50%)')};
 const apply=c=>{let q;if(hsv)q=rampHSV(rampHex(c));else q=hexHSL(c);o[H]=q[0];o[S]=q[1]*100;o[L]=q[2]*100;rows.forEach(r=>{r.sync();window.vkOnSet&&vkOnSet(r.d)});upd();changed&&changed();render();commit()};
 hx.onclick=()=>hexInline(hx,hex(),apply);
-grp.querySelector('button').onclick=()=>{if(pl.classList.contains('hid')){if(!pal.cols.length)pl.innerHTML='<span class="note">調色盤是空的，請到「功能」分頁建立。</span>';else sw_(pl,pal.cols,-1,c=>{pl.classList.add('hid');apply(c)})}pl.classList.toggle('hid')};
+grp.querySelector('button').onclick=()=>{if(!palOpen(pl)){if(!pal.cols.length)pl.innerHTML='<span class="note">調色盤是空的，請到「功能」分頁建立。</span>';else sw_(pl,pal.cols,-1,(c,i,b)=>palPick(b,pl,()=>apply(c)))}palFold(pl,!palOpen(pl))};
 [['色相',360,'rb'],['飽和度',100,'sg'],['亮度',100,'']].forEach(([l,mx,cls],i)=>{const k=keys[i],r=slider(grp,ids[i],l,0,mx,defs[i],()=>o[k],v=>{o[k]=v;upd();changed&&changed()},null,cls,1,reg),sy=r.d._sy;r.d._sy=()=>{sy();upd()};rows.push(r)});
 sat=rows[1];upd();
 return{grp,sync(){rows.forEach(r=>r.sync());upd()}}}
@@ -1801,7 +1832,7 @@ const bw=document.createElement('div');bw.className='rpb';bw.innerHTML='<canvas 
 const draw=()=>{const g=cv.getContext('2d'),im=g.createImageData(256,1);im.data.set(rampLut(m));g.putImageData(im,0,0)};
 const mark=()=>els.forEach((e,s)=>e.classList.toggle('on',s===st[sel])),pick=s=>{sel=st.indexOf(s);rampSel.set(m.id,sel)};
 const bd=document.createElement('div');bd.className='bar';bd.innerHTML='<button class="ra" style="flex:1">＋ 新增節點</button><button class="rd" style="flex:1">－ 刪除節點</button>';b.appendChild(bd);
-const grp=document.createElement('div');grp.style.cssText='border:1px solid var(--ln);border-radius:10px;padding:10px 12px 0;margin:0 0 12px';
+const grp=document.createElement('div');grp.style.cssText='border:1px solid var(--ln);border-radius:14px;padding:16px 22px 6px;margin:0 -10px 14px';
 const gh=document.createElement('div');gh.style.cssText='display:flex;align-items:center;gap:8px;margin:0 0 10px';
 const gsw=document.createElement('i');gsw.style.cssText='flex:none;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)';
 const ghe=document.createElement('b');ghe.setAttribute('role','button');ghe.title='點一下輸入色碼';ghe.style.cssText='font-size:15px;cursor:pointer;padding:4px 2px';
@@ -1811,7 +1842,7 @@ ghe.onclick=()=>hexInline(ghe,st[sel].c,h=>{const s=st[sel];s.c=h;els.get(s).sty
 let hsc=[0,0,0],sat_;const tint=()=>sat_&&sat_.i.style.setProperty('--hc','hsl('+hsc[0]+' 100% 50%)');
 const setC=()=>{const s=st[sel];s.c=hzHex(hsc[0],hsc[1],hsc[2]);els.get(s).style.background=s.c;draw();tint();ghx();window.vkGSet&&vkGSet(m,'stops');},CS=(id,l,mx,k,cls)=>slider(grp,id,l,0,mx,0,()=>Math.round(hsc[k]),v=>{hsc[k]=v;setC()},null,cls,1,reg);
 const pbx=document.createElement('div');pbx.className='bar';pbx.innerHTML='<button style="flex:1 1 100%">使用調色盤顏色 ▾</button>';const ppl=document.createElement('div');ppl.className='pgrid hid';grp.append(pbx,ppl);
-pbx.firstChild.onclick=()=>{if(ppl.classList.contains('hid')){if(!pal.cols.length)ppl.innerHTML='<span class="note">調色盤是空的，請到「功能」分頁建立。</span>';else sw_(ppl,pal.cols,-1,c=>{const s=st[sel];s.c=c;els.get(s).style.background=c;draw();syncSel();ppl.classList.add('hid');window.vkGSet&&vkGSet(m,'stops');render();commit()})}ppl.classList.toggle('hid')};
+pbx.firstChild.onclick=()=>{if(!palOpen(ppl)){if(!pal.cols.length)ppl.innerHTML='<span class="note">調色盤是空的，請到「功能」分頁建立。</span>';else sw_(ppl,pal.cols,-1,(c,i,b)=>palPick(b,ppl,()=>{const s=st[sel];s.c=c;els.get(s).style.background=c;draw();syncSel();window.vkGSet&&vkGSet(m,'stops');render();commit()}))}palFold(ppl,!palOpen(ppl))};
 const hs_=CS('rph','色相',360,0,'rb');sat_=CS('rps','飽和度',100,1,'sg');const ls_=CS('rpv','亮度',100,2,'');
 const ps=slider(b,'rp','節點位置（%）',0,100,()=>Math.round(st[sel].p*100),()=>Math.round(st[sel].p*100),v=>{const s=st[sel];s.p=v/100;st.sort((x,y)=>x.p-y.p);pick(s);els.get(s).style.left=v+'%';draw();window.vkGSet&&vkGSet(m,'stops');},null,'',1,reg);
 const syncSel=()=>{const q=hexHSL(st[sel].c);hsc=[q[0],q[1]*100,q[2]*100];ps.sync();hs_.sync();sat_.sync();ls_.sync();tint();ghx();mark()};
@@ -1864,7 +1895,7 @@ function nrInit(){if(progNR)return;const mkS=(t,q)=>{const x=gl.createShader(t);
 progNR=gl.createProgram();gl.attachShader(progNR,mkS(gl.VERTEX_SHADER,VS));gl.attachShader(progNR,mkS(gl.FRAGMENT_SHADER,FSNR));gl.linkProgram(progNR);
 ['t','g','md','px','L','C'].forEach(k=>lNR[k]=gl.getUniformLocation(progNR,k));gl.useProgram(progNR);gl.uniform1i(lNR.t,0);gl.uniform1i(lNR.g,8)}
 function nrRunOld(m,X,T,C,last,vp){nrInit();const ps=FW?iw/FW:1;gl.useProgram(progNR);gl.disable(gl.BLEND);gl.uniform2f(lNR.px,1/iw,1/ih);
-gl.uniform4f(lNR.L,m.la/100,m.ld/100,Math.max(.6,ps*(1+1.5*m.la/100)),0);gl.uniform4f(lNR.C,m.ca/100,m.cd/100,Math.max(.5,ps*(1+m.csm*.15)),0);
+gl.uniform4f(lNR.L,m.la/100*.26,m.ld/100,Math.max(.6,ps*(1+1.5*m.la/100*.26)),0);gl.uniform4f(lNR.C,m.ca/100,m.cd/100,Math.max(.5,ps*(1+m.csm*.15)),0);
 const pass=(md,g,fb)=>{gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,g);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,X.tx);gl.uniform1i(lNR.md,md);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.drawArrays(gl.TRIANGLES,0,3)};
 gl.viewport(0,0,iw,ih);pass(0,X.tx,C.fb);pass(1,C.tx,T.fb);pass(2,T.tx,C.fb);vp(last);pass(3,C.tx,last?null:T.fb)}
 /* ===== 多尺度雜訊減少：保邊 à trous 小波（Dammertz 2010）＋ NeighShrink 鄰域收縮；亮度／色度分開 ===== */
@@ -1892,7 +1923,7 @@ progNW=gl.createProgram();gl.attachShader(progNW,mkS(gl.VERTEX_SHADER,VS));gl.at
 ['t','g','md','raw','px','th','sg','lk'].forEach(k=>lNW[k]=gl.getUniformLocation(progNW,k));gl.useProgram(progNW);gl.uniform1i(lNW.t,0);gl.uniform1i(lNW.g,8)}
 const bind8=tx=>{gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,tx);gl.activeTexture(gl.TEXTURE0)};bind8(null);
 if(!NRB||NRB.w!=iw||NRB.h!=ih){nrFree();NRB={w:iw,h:ih,S:gbMk(iw,ih)}}
-const S=NRB.S,L=m.la/100,K=m.ca/100,dk=1.6-1.2*m.ld/100,N=K>0?6:4,draw_=(md,src,fb)=>{gl.bindTexture(gl.TEXTURE_2D,src);gl.uniform1i(lNW.md,md);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.drawArrays(gl.TRIANGLES,0,3)};
+const S=NRB.S,L=m.la/100*.26,K=m.ca/100,dk=1.6-1.2*m.ld/100,N=K>0?6:4,draw_=(md,src,fb)=>{gl.bindTexture(gl.TEXTURE_2D,src);gl.uniform1i(lNW.md,md);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.drawArrays(gl.TRIANGLES,0,3)};
 gl.useProgram(progNW);gl.disable(gl.BLEND);gl.viewport(0,0,iw,ih);gl.bindFramebuffer(gl.FRAMEBUFFER,S.fb);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
 let cur=X;for(let j=0;j<N;j++){const nx=j%2?C:T,st=1<<j;
 gl.uniform1i(lNW.raw,j?0:1);gl.uniform2f(lNW.px,st/iw,st/ih);gl.uniform2f(lNW.th,L*.1*[1,.55,.32,.2,.12,.08][j]*(j<3?dk:1),K*.22*[1,.85,.7,.55,.45,.35][j]*(j<3?1:m.csm/50));
@@ -2022,17 +2053,14 @@ const lp=document.createElement('p');lp.className='note';lp.innerHTML='<b>光層
 const md=document.createElement('div');md.className='sw';md.innerHTML='<span>混合模式</span><select><option value="1">正片疊底</option><option value="3">覆蓋</option><option value="4">柔光</option></select>';
 if(![1,3,4].includes(m.bm))m.bm=1;const se=md.querySelector('select');se.value=m.bm;se.onchange=e=>{m.bm=+e.target.value;render();commit()};b.appendChild(md);
 R('rl6','混合強度',0,100,65,'amount');CK('只看光層','solo',1)}
-function modBody(m,b){modBody0(m,b);mkSection(m,b);b.querySelectorAll('.sw').forEach(w=>{const t=w.firstElementChild&&w.firstElementChild.textContent;if(t=='混合模式'||t=='作用遮罩範圍')w.style.borderBottom='0'})}
-function mkSection(m,b){const hr=document.createElement('div');hr.style.cssText='border-top:1px solid var(--ln);margin:14px -12px 10px';b.appendChild(hr);
-const w=document.createElement('label');w.className='sw';w.innerHTML='<span>作用遮罩範圍</span><input type="checkbox">';const c=w.querySelector('input');c.checked=!!m.mkOn;
-c.onchange=e=>{if(e.target.checked){if(L.length<2){e.target.checked=false;uiAlert('請先到「遮罩」分頁建立遮罩');return}m.mkOn=1;if(!L.some((l,i)=>i>0&&l.uid===m.mk))m.mk=L[1].uid}else m.mkOn=0;modRender();render();commit()};b.appendChild(w);
-if(!m.mkOn)return;
-const d=document.createElement('div');d.className='sw';d.innerHTML='<span>遮罩</span><select class="mkSel"></select>';const s=d.querySelector('select');
-s._fill=()=>{s.innerHTML='';const ok=L.some((l,i)=>i>0&&l.uid===m.mk);if(!ok){const o=document.createElement('option');o.value=0;o.textContent='（遮罩已刪除）';s.appendChild(o)}
-L.forEach((l,i)=>{if(!i)return;const o=document.createElement('option');o.value=l.uid;o.textContent=l.name;s.appendChild(o)});s.value=ok?m.mk:0;
+function modBody(m,b){modBody0(m,b);b.querySelectorAll('.sw').forEach(w=>{const t=w.firstElementChild&&w.firstElementChild.textContent;if(t=='混合模式'||t=='作用遮罩範圍')w.style.borderBottom='0'})}
+/* 返回列上的「作用範圍」選單；值 0＝全圖圖層（不套遮罩） */
+function mkPick(m,box){box.innerHTML='';if(!m)return;const t=document.createElement('span');t.textContent='作用範圍';t.style.cssText='flex:none;color:var(--mu)';
+const s=document.createElement('select');s.className='mkSel';
+s._fill=()=>{s.innerHTML='';L.forEach((l,i)=>{const o=document.createElement('option');o.value=i?l.uid:0;o.textContent=l.name;s.appendChild(o)});
+s.value=m.mkOn&&L.some((l,i)=>i>0&&l.uid===m.mk)?m.mk:0;
 const bt=s.nextElementSibling;if(bt&&bt.classList.contains('ddb')&&s.options[s.selectedIndex])bt.firstChild.textContent=s.options[s.selectedIndex].text};
-s._fill();s.onchange=e=>{const v=+e.target.value;if(!v)return;m.mk=v;render();commit()};b.appendChild(d);
-}
+s._fill();s.onchange=e=>{const v=+e.target.value;m.mkOn=v?1:0;if(v)m.mk=v;render();commit()};box.append(t,s)}
 document.addEventListener('pointerdown',e=>{const bt=e.target.closest&&e.target.closest('.ddb'),sl=bt&&bt.previousElementSibling;if(sl&&sl.classList&&sl.classList.contains('mkSel')&&sl._fill)sl._fill()},true);
 function modBodyOld(m,b){modBody0(m,b);const w=document.createElement('label');w.className='sw';w.innerHTML='<span>作用於調整後的圖片（含遮罩）</span><input type="checkbox">';
 const n=document.createElement('p');n.className='note';const upd=()=>{n.textContent=m.pre?'效果先套用在未調整的原圖上，之後再疊上光線、顏色與遮罩調整。':''};
@@ -2043,7 +2071,7 @@ var HDR=0;
 function F32OK(){return GF&&!!gl.getExtension('EXT_color_buffer_float')&&!!gl.getExtension('OES_texture_float_linear')&&iw*ih<=4.5e6}
 const R2LP=[['Apple Log',1,12],['ARRI LogC3 (AWG3)',4,6],['Sony S-Log3 (S-Gamut3.Cine)',5,7],['DaVinci Intermediate (DWG)',6,8],['Panasonic V-Log (V-Gamut)',7,9],['ACEScct (ACEScg)',3,10],['Cineon Film Log',0,11]];
 function lutLink(m){if(!m.link)return;const k=mods.indexOf(m);let r=null;mods.forEach((x,i)=>{if(x.type=='r2l'&&i<k)r=x});if(!r)r=mods.find(x=>x.type=='r2l');if(!r)return;const P=R2LP[r.olog|0]||R2LP[0],ci=r.wide?P[1]:0;m.scs=ci;m.ics=ci;m.sgm=P[2];m.igm=P[2]}
-function modBody0(m,b){if(m.type=='nr')return nrBody(m,b);if(m.type=='cst')return cstBody(m,b);if(m.type=='texture'){b.innerHTML='';slider(b,'txr1','強度',-100,100,30,()=>m.amount,v=>m.amount=v,null,'',1,[]);return}if(m.type=='clarity')return clBody(m,b);if(m.type=='sharp')return shBody(m,b);if(m.type=='vhs')return vhsBody(m,b);if(m.type=='lut')return lutBody(m,b);if(m.type=='grain')return grainBody(m,b);if(m.type=='cmatch')return cmBody(m,b);if(m.type=='ramp')return rampBody(m,b);if(m.type=='relight')return rlBody(m,b);if(m.type=='lim')return limBody(m,b);if(m.type=='ca')return caBody(m,b);if(m.type=='vig')return vigBody(m,b);if(m.type=='glare')return glareBody(m,b);const has=hasD(m);
+function modBody0(m,b){if(m.type=='dsoft'){b.innerHTML='';const reg=[];[['dsl1','強度','amount',50],['dsl2','暗部保護','sp',0],['dsl3','亮部保護','hp',0]].forEach(([i,l,k,d])=>slider(b,i,l,0,100,d,()=>m[k],v=>{m[k]=v},null,'',1,reg));return}if(m.type=='nr')return nrBody(m,b);if(m.type=='cst')return cstBody(m,b);if(m.type=='texture'){b.innerHTML='';slider(b,'txr1','強度',-100,100,30,()=>m.amount,v=>m.amount=v,null,'',1,[]);return}if(m.type=='clarity')return clBody(m,b);if(m.type=='sharp')return shBody(m,b);if(m.type=='vhs')return vhsBody(m,b);if(m.type=='lut')return lutBody(m,b);if(m.type=='grain')return grainBody(m,b);if(m.type=='cmatch')return cmBody(m,b);if(m.type=='ramp')return rampBody(m,b);if(m.type=='relight')return rlBody(m,b);if(m.type=='lim')return limBody(m,b);if(m.type=='ca')return caBody(m,b);if(m.type=='vig')return vigBody(m,b);if(m.type=='glare')return glareBody(m,b);const has=hasD(m);
 b.innerHTML='';
 const reg=[],R=(id,l,mi,ma,def,key,extra,cls)=>slider(b,id,l,mi,ma,def,()=>m[key],v=>{m[key]=v;extra&&extra()},null,cls||'',1,reg);
 if(m.type=='dehaze'||m.type=='haze'){const mb=document.createElement('div');mb.className='bar';mb.innerHTML='<button data-k="0">暗通道</button><button data-k="1">深度圖</button>';
@@ -2056,7 +2084,7 @@ const pt_=document.createElement('p');pt_.className='note';pt_.innerHTML='<b>霧
 colorGroup(b,reg,m,['h','s','l'],['hh','hs','hl'],[210,22,82])}
 else if(m.type=='dof'){const pb=document.createElement('div');pb.className='bar';pb.innerHTML='<button>快速設定對焦點</button>';pb.querySelector('button').onclick=()=>fqStart(m);b.appendChild(pb);
 R('f','對焦位置',0,100,50,'focus');R('r','對焦範圍',0,100,20,'range');R('a','模糊強度',0,100,50,'amount');R('b','散景亮部',0,100,30,'bk')}
-else{R('a','去朦朧強度',0,100,50,'amount');R('c','深度對比',-100,100,0,'con')}}
+else{R('a','去朦朧強度',0,100,50,'amount');R('hp','高光保護',0,100,50,'hp');R('c','深度對比',-100,100,0,'con')}}
 const MD_T=300,MD_TR=`height ${MD_T}ms ease,padding ${MD_T}ms ease,opacity ${MD_T}ms ease`;
 function toggleMod(m,card){m.open^=1;drawOv();card.querySelector('.cv').classList.toggle('op',!!m.open);let b=card.querySelector('.mb');
 if(b)clearTimeout(b._t);
@@ -2079,9 +2107,9 @@ const q=x=>card.querySelector(x);q('.mc').onclick=q('.mn').onclick=()=>toggleMod
 q('.mu').onclick=()=>{if(idx>0){flipMods(()=>{[mods[idx-1],mods[idx]]=[mods[idx],mods[idx-1]];modRender()});render();commit()}};q('.md').onclick=()=>{if(idx<mods.length-1){flipMods(()=>{[mods[idx+1],mods[idx]]=[mods[idx],mods[idx+1]];modRender()});render();commit()}};
 q('.mx').onclick=()=>{delDepth(m);delNormal(m);mods.splice(idx,1);chips();commit();render();rmMod(card)};
 if(m.open){const b=document.createElement('div');b.className='mb';card.appendChild(b);modBody(m,b)}box.appendChild(card)});chips()}
-const EFL=[['nr','雜訊減少','用多尺度小波分別處理亮度與色彩雜訊：細顆粒和大塊色斑都能去除，同時盡量保留邊緣與紋理。'],['cst','色彩空間轉換 (CST)','把影像從「輸入色彩空間＋Gamma」轉成「輸出色彩空間＋Gamma」。可獨立使用，也可放在 LUT 前面，把照片先轉成 LUT 需要的空間。'],['glare','眩光','讓畫面的亮部散發光芒：可做出柔和的霧光、十字星芒、圓形光斑或從光源中心灑落的聖光，營造夢幻、璀璨的氛圍。'],['haze','濛霧','在遠處或霧氣較濃的地方加入霧氣，營造空氣感：預設用暗通道估計霧的分布，也可切換成依深度圖計算。'],['dof','景深模糊','依深度圖模糊焦點以外的區域，突顯主體。'],['dehaze','去朦朧','去除霧氣讓畫面更通透：預設用暗通道先驗，也可切換成依深度圖計算。'],['texture','紋理','加強或柔化中等大小的細節（皮膚、布料、樹葉、岩石），不大幅改變整體明暗與顏色。正值讓質感更清楚，負值可柔膚並保留最細的紋路。'],['clarity','清晰度','加強或柔化中間調的局部對比，讓質感更立體；亮部與暗部會自動保護，避免過曝與死黑。負值會變成柔霧感。'],['sharp','銳利度','亮度通道的銳利化：可調強度、半徑、細節與遮色。'],['vig','暈影','在照片四周加入漸層，可變暗、變亮或染色，引導視線。'],['ca','色差','模擬鏡頭邊緣的折射色散：紅、綠、藍三色依不同倍率縮放，可拖移畸變中心。'],['lim','波形限制','限制波形的最小／最大值：把暗部往上提、亮部往下壓，影響範圍內的拉動量由強漸弱。'],['ramp','色彩漸層節點','把亮度、飽和度、深度或法線，依漸層上的節點對應成顏色。可新增／刪除／移動節點，並設定顏色與插值方式。'],['relight','重新打光','用深度圖與法線圖重新打光，可新增多盞燈並在預覽圖上拖曳燈泡。'],['grain','顆粒','模擬底片的銀鹽顆粒：可調強度、尺寸、不規則度，以及隨亮度變化的顆粒量與彩色顆粒，營造類比質感。'],['lut','LUT','上傳 .cube 3D LUT 檔案，並設定 LUT 的輸入／輸出色彩空間與 Gamma。'],['cmatch','色彩匹配','上傳一張參考照片，以 Lab 統計色彩轉移，把目前照片的色調與色彩氛圍調整成接近參考照片。'],['vhs','VHS 錄影帶','模擬老式錄影機畫質：色彩溢散、水平拖影、追蹤失真、掃描線與雜訊，並可加上日期／REC 攝影機資訊。降低解析度縮放時，輸出照片的解析度也會真的變小；移除效果後即恢復原本畫質。']];let efSel=null;
+const EFL=[['dsoft','暗柔光','用黑色圖層以柔光混合疊在照片上，加深中間調、讓畫面更沉穩濃郁；可分別保護暗部與亮部。'],['nr','雜訊減少','用多尺度小波分別處理亮度與色彩雜訊：細顆粒和大塊色斑都能去除，同時盡量保留邊緣與紋理。'],['cst','色彩空間轉換 (CST)','把影像從「輸入色彩空間＋Gamma」轉成「輸出色彩空間＋Gamma」。可獨立使用，也可放在 LUT 前面，把照片先轉成 LUT 需要的空間。'],['glare','眩光','讓畫面的亮部散發光芒：可做出柔和的霧光、十字星芒、圓形光斑或從光源中心灑落的聖光，營造夢幻、璀璨的氛圍。'],['haze','濛霧','在遠處或霧氣較濃的地方加入霧氣，營造空氣感：預設用暗通道估計霧的分布，也可切換成依深度圖計算。'],['dof','景深模糊','依深度圖模糊焦點以外的區域，突顯主體。'],['dehaze','去朦朧','去除霧氣讓畫面更通透：預設用暗通道先驗，也可切換成直接用深度圖當透射率。'],['texture','紋理','加強或柔化中等大小的細節（皮膚、布料、樹葉、岩石），不大幅改變整體明暗與顏色。正值讓質感更清楚，負值可柔膚並保留最細的紋路。'],['clarity','清晰度','加強或柔化中間調的局部對比，讓質感更立體；亮部與暗部會自動保護，避免過曝與死黑。負值會變成柔霧感。'],['sharp','銳利度','亮度通道的銳利化：可調強度、半徑、細節與遮色。'],['vig','暈影','在照片四周加入漸層，可變暗、變亮或染色，引導視線。'],['ca','色差','模擬鏡頭邊緣的折射色散：紅、綠、藍三色依不同倍率縮放，可拖移畸變中心。'],['lim','波形限制','限制波形的最小／最大值：把暗部往上提、亮部往下壓，影響範圍內的拉動量由強漸弱。'],['ramp','色彩漸層節點','把亮度、飽和度、深度或法線，依漸層上的節點對應成顏色。可新增／刪除／移動節點，並設定顏色與插值方式。'],['relight','重新打光','用深度圖與法線圖重新打光，可新增多盞燈並在預覽圖上拖曳燈泡。'],['grain','顆粒','模擬底片的銀鹽顆粒：可調強度、尺寸、不規則度，以及隨亮度變化的顆粒量與彩色顆粒，營造類比質感。'],['lut','LUT','上傳 .cube 3D LUT 檔案，並設定 LUT 的輸入／輸出色彩空間與 Gamma。'],['cmatch','色彩匹配','上傳一張參考照片，以 Lab 統計色彩轉移，把目前照片的色調與色彩氛圍調整成接近參考照片。'],['vhs','VHS 錄影帶','模擬老式錄影機畫質：色彩溢散、水平拖影、追蹤失真、掃描線與雜訊，並可加上日期／REC 攝影機資訊。降低解析度縮放時，輸出照片的解析度也會真的變小；移除效果後即恢復原本畫質。']];let efSel=null;
 {const d=document.createElement('div');d.id='mdl';d.innerHTML='<div id="mdlc" role="dialog" aria-modal="true" aria-label="新增效果"><div id="mdlh"><b>新增效果</b><button id="mdlx" aria-label="關閉">✕</button></div><div id="mdll"></div><div id="mdlf"><button id="mdlok" class="pri" disabled>確定</button></div></div>';document.body.appendChild(d);
-const L_=$('#mdll'),CATS=[['光線與氛圍',['glare','relight','vig','haze','dehaze','texture','clarity','sharp']],['鏡頭模擬',['ca','grain','vhs','dof']],['工具',['nr','cst','lim','ramp','cmatch','lut']]],EM=Object.fromEntries(EFL.map(q=>[q[0],q]));
+const L_=$('#mdll'),CATS=[['光線與氛圍',['glare','dsoft','relight','vig','haze','dehaze','texture','clarity','sharp']],['鏡頭模擬',['ca','grain','vhs','dof']],['工具',['nr','cst','lim','ramp','cmatch','lut']]],EM=Object.fromEntries(EFL.map(q=>[q[0],q]));
 CATS.forEach(([cn,ts])=>{const g=document.createElement('div');g.className='mcat';const h=document.createElement('button');h.type='button';h.className='mch';h.setAttribute('aria-expanded','true');h.innerHTML='<span>'+cn+'</span><b class="mcv"></b>';
 const bd=document.createElement('div'),inn=document.createElement('div');bd.className='mcb';inn.className='mci';bd.appendChild(inn);
 h.onclick=()=>{const c=g.classList.toggle('cl');h.setAttribute('aria-expanded',String(!c))};
@@ -2455,7 +2483,7 @@ function pxUI(){const b=$('#pxb');b.classList.toggle('hid',!BP);b.classList.togg
 $('#pxb').onclick=()=>{if(!BP)return;proxyOn=!proxyOn;useBmp(proxyOn?BP:BF);pxUI();hint(proxyOn?'Proxy 預覽：開（'+iw+'×'+ih+'）':'Proxy 預覽：關（原圖 '+iw+'×'+ih+'）');setTimeout(()=>hint(''),1800)};
 // 啟動
 // ---- 預設集（Preset）：只存滑桿／選項調整，不含照片、遮罩、需深度圖的效果 ----
-const PRE_T=['nr','r2l','cst','glare','vig','ca','grain','lim','ramp','cmatch','vhs','texture','clarity','sharp','lut','dehaze','haze'];
+const PRE_T=['dsoft','nr','r2l','cst','glare','vig','ca','grain','lim','ramp','cmatch','vhs','texture','clarity','sharp','lut','dehaze','haze'];
 const preOk=m=>PRE_T.includes(m.type)&&!needsD(m)&&!needsN(m),preOkX=x=>!!x&&PRE_T.includes(x.type)&&!((x.type=='dehaze'||x.type=='haze')&&x.dm==1)&&!(x.type=='ramp'&&x.src>=2);
 async function dlPreset(){try{const g=cp(L[0]),wm=!!($('#dlpmc')&&$('#dlpmc').checked),lay=wm?L.slice(1).map(l=>{const o=cp(l);delete o.ci;return o}):null;
 const glob={p:g.p,hsl:g.hsl,hx:g.hx,cgb:g.cgb,cgbl:g.cgbl,cgr:g.cgr,cg:g.cg,cv:g.cv},files=[],pm=[];
@@ -2945,7 +2973,7 @@ v.textContent='';v.appendChild(inp);inp.focus();inp.select()});
 </script><script>
 (function(){
 const S=(d,z)=>'<svg viewBox="0 0 24 24" width="'+(z||30)+'" height="'+(z||30)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
-const IC={nr:'<path d="M3 12l2-5 2 10 2-8 2 6 2-3"/><path d="M13 12h8"/>',cst:'<path d="M4 8h13M14 5l3 3-3 3"/><path d="M20 16H7M10 13l-3 3 3 3"/>',glare:'<path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+const IC={dsoft:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/>',nr:'<path d="M3 12l2-5 2 10 2-8 2 6 2-3"/><path d="M13 12h8"/>',cst:'<path d="M4 8h13M14 5l3 3-3 3"/><path d="M20 16H7M10 13l-3 3 3 3"/>',glare:'<path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
 r2l:'<path d="M3 20C9 20 9 7 21 7"/><path d="M3 4v16h18" opacity=".45"/>',haze:'<path d="M3 8h18M3 12h12M6 16h15M3 20h9"/>',
 dof:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2.5 3"/>',
 dehaze:'<path d="M3 17l5-6 4 4 3-3 6 5"/><circle cx="17" cy="7" r="2"/>',
@@ -2963,14 +2991,14 @@ cmatch:'<rect x="3" y="5" width="11" height="11" rx="2"/><rect x="10" y="9" widt
 vhs:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/>'};
 let efDet=null;const p=document.querySelector('#p-ef'),pn=document.querySelector('#panel');
 const grid=document.createElement('div');grid.id='efgrid';grid.className='ftiles';
-const bar=document.createElement('div');bar.id='efbar';bar.innerHTML='<button class="ib" aria-label="返回效果列表">'+S('<path d="M15 5l-7 7 7 7"/>',24)+'</button><b></b>';
+const bar=document.createElement('div');bar.id='efbar';bar.innerHTML='<button class="ib" aria-label="返回效果列表">'+S('<path d="M15 5l-7 7 7 7"/>',24)+'</button><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b><span class="efr" style="display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto"></span>';
 p.prepend(bar);p.prepend(grid);document.querySelector('#addmod').parentNode.classList.add('hid');
 function mvFx(m,d){const k=mods.indexOf(m),j=k+d;if(k<0||j<0||j>=mods.length)return;const f=new Map();[...grid.children].forEach(c=>c.dataset.id&&f.set(c.dataset.id,c.getBoundingClientRect()));[mods[k],mods[j]]=[mods[j],mods[k]];modRender();render();commit();
 [...grid.children].forEach(c=>{const o=f.get(c.dataset.id);if(!o||!c.animate)return;const r=c.getBoundingClientRect(),dx=o.left-r.left,dy=o.top-r.top;if(!dx&&!dy)return;c.style.zIndex=2;const a=c.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'});a.onfinish=a.oncancel=()=>{c.style.zIndex=''}})}
 function openFx(id){efDet=id;fxSel=id;modRender();pn.scrollTop=0}
 bar.firstChild.onclick=()=>{efDet=null;modRender();pn.scrollTop=0};window.efBack=()=>{if(efDet!=null){efDet=null;modRender();pn.scrollTop=0}};
 function sync(){if(efDet!=null&&!mods.some(m=>m.id==efDet))efDet=null;p.classList.toggle('det',efDet!=null);
-const cur=mods.find(m=>m.id==efDet);bar.querySelector('b').textContent=cur?fxName(cur):'';grid.innerHTML='';
+const cur=mods.find(m=>m.id==efDet);bar.querySelector('b').textContent=cur?fxName(cur):'';mkPick(cur,bar.querySelector('.efr'));grid.innerHTML='';
 mods.forEach((m,i)=>{const b=document.createElement('div');b.className='ftile efT'+(m.on?'':' off');b.dataset.id=m.id;b.setAttribute('role','button');b.tabIndex=0;b.innerHTML=S(IC[m.type]||IC.glare)+'<span></span>';b.lastChild.textContent=fxName(m);b.onclick=()=>openFx(m.id);
 const mk=(c,ic,lab,fn,dis)=>{const x=document.createElement('button');x.className='efb '+c;x.innerHTML=ic;x.setAttribute('aria-label',lab);x.disabled=!!dis;x.onclick=e=>{e.stopPropagation();fn()};b.appendChild(x)};
 mk('e1',m.on?ICO.eye:ICO.eyeoff,m.on?'隱藏效果':'顯示效果',()=>{m.on^=1;modRender();render();commit()});
@@ -4017,6 +4045,10 @@ document.body.appendChild(m);m.style.left=Math.max(8,Math.min(e.clientX,innerWid
 #pcus button::before{z-index:1;width:9px;height:9px;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.6);transform:translate(-50%,-50%) scale(0);transition:transform .22s ease}
 #pcus button.on::after{transform:translate(-50%,-50%) scale(0);transition:transform .2s ease}
 #pcus button.on::before{transform:translate(-50%,-50%) scale(1);transition:transform .24s ease-out .18s}
+</style>
+<style>
+/* 遮罩動作按鈕放大 */
+#mmode{gap:4px}#mmode button{min-height:56px;padding:0 14px;border-radius:14px}#mmode button svg{width:34px;height:34px}#mmode button span{font-size:16px}
 </style>
 </body></html>
 
